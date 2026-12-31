@@ -40,7 +40,9 @@ mit csinálnak a részei (a képen a program angol feliratai látszanak, a magya
 [PolyForm Noncommercial License 1.0.0, kiegészítő feltételekkel](LICENSE.hu.md): bármilyen nem kereskedelmi
 célra szabadon használható, módosítható és továbbadható; kereskedelmi célra nem. A tap fájlokra nem vonatkozik: azok
 közkincsek (CC0 1.0). A jw.org-ról letöltött anyag, a
-generált fájlok és a játékból készült felvételek nem terjeszthetők, és aki a kódot olyasmiben adja tovább, ami jw.org
+generált fájlok és a játékból készült felvételek nem terjeszthetők. **Ez kifejezetten a CustomsForge-ra is vonatkozik: a
+generált DLC-fájlokat (`.psarc`) oda sem szabad feltölteni, és ott sem szabad megosztani**, ahogy más, egyéni dalokat
+gyűjtő oldalon sem. Aki a kódot olyasmiben adja tovább, ami jw.org
 anyaggal dolgozik, annak ezt szintén ki kell mondania. A kóddal felhasznált minden más jogvédett műért a felhasználó
 felel. A program minden indításkor megmutatja ugyanezeket
 a feltételeket (és egy linket a teljes licencre).
@@ -52,6 +54,14 @@ csomagold ki bárhová, és kattints duplán a `start.cmd` fájlra (lásd „Has
 [`CHANGELOG.md`](CHANGELOG.md). A kicsomagolt mappában ez a szöveg `README.html`-ként (`README.hu.html`,
 `README.de.html`) is megvan, böngészőben megnyitható; a kiadás minden Markdown fájlja mellett ott van egy ilyen HTML
 oldal.
+
+## A Rocksmith felkészítése az egyéni DLC-kre
+
+Az elkészült énekek egyéni DLC-k (custom DLC, CDLC). A Rocksmith 2014 Remastered ilyen fájlokat magától nem tölt be:
+előbb képessé kell tenni a fogadásukra. **Ennek a lépéseit mindenkinek el kell végeznie a saját gépén**, különben az énekek
+nem jelennek meg a játékban. A program ezt nem végzi el helyetted. A rendszeredhez (PC vagy Mac) való, aktuális leírást a
+[CustomsForge](https://customsforge.com/) oldalán keresd meg. Az oldalt csak a leírásokhoz és az eszközökhöz használd: a
+generált DLC-fájlokat ott sem szabad megosztani (lásd „Licenc”).
 
 ## Bemeneti anyag (nincs a repositoryban)
 
@@ -209,7 +219,8 @@ kimarad, ha az eredménye már megvan, így a futás megszakítható és megism�
 
 Az elkészült csomagok nyelvenként egy mappába kerülnek, `data/V<verzió>/dlc/<lang>/` (a magyar kiadásnál
 `dlc/H/`; config: `rocksmith.dlc_dir`), a fájlnevükben a program verziójával (`<név>_V<verzió>_p.psarc`);
-másold innen az összes `.psarc` fájlt a Rocksmith 2014 `dlc` mappájába.
+másold innen az összes `.psarc` fájlt a Rocksmith 2014 `dlc` mappájába (a játéknak be kell tudnia tölteni az egyéni
+DLC-ket, lásd „A Rocksmith felkészítése az egyéni DLC-kre”).
 A csomagok a kiválasztott platformokra készülnek: PC (`_p.psarc`, alapértelmezett) és/vagy Mac (`_m.psarc`) - a ⚙ Packages gomb
 melletti **Package for** jelölőnégyzetek (a START-hoz legalább egy kell), a `--platforms pc,mac` kapcsoló a `make_all.py` /
 `build_dlc.py` parancsokon, vagy a `rocksmith.platforms` a `sjj_config.json`-ban. A Mac csomagokat a játékban nem próbáltuk ki. Alattuk egy további jelölőnégyzet, a **Short-scale bass** (alapból ki; `--bass-short-scale` a `make_all.py`-n, `rocksmith.bass_short_scale` a `sjj_config.json`-ban) a rövid skálájú basszusgitárnak való: a basszusszólamok fogásai ilyenkor olyan kézre készülnek, amely a 7. bund alatt is négy bundot ér el (hosszú menzúrán hármat), az ujjrendes szólamok (`bass_melody_expr`, `bass_arp`, `bass_walk_expr`, `bass_arp_expr`, `bass_arp_high`, `bass_arp_high_expr`) pedig ott bundonként egy ujjat írnak a Simandl-féle 1-2-4 helyett. Ez adja a magas arpeggiók (`bass_arp_high`, `bass_arp_high_expr`) bundhatárát is: rövid menzúrán 19, egyébként 21 bund. A jelölőnégyzet melletti ⓘ ikon mindezt elmagyarázza az ablakban (rámutatva súgóbuborék, kattintásra kis ablak).

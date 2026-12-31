@@ -40,7 +40,9 @@ die sagt, was jeder Teil tut (das Bild zeigt die englischen Beschriftungen des P
 [PolyForm Noncommercial License 1.0.0 mit Zusatzbedingungen](LICENSE.de.md): frei für jede
 nichtkommerzielle Nutzung, Änderung und Weitergabe; keine kommerzielle Nutzung. Für die Tap-Dateien gilt sie nicht:
 Sie sind gemeinfrei (CC0 1.0). Das von jw.org heruntergeladene
-Material, die erzeugten Dateien und Aufnahmen aus dem Spiel dürfen nicht verbreitet werden, und wer den Code in etwas
+Material, die erzeugten Dateien und Aufnahmen aus dem Spiel dürfen nicht verbreitet werden. **Das gilt ausdrücklich auch
+für CustomsForge: Die erzeugten DLC-Dateien (`.psarc`) dürfen auch dort weder hochgeladen noch geteilt werden**, ebenso
+wenig auf anderen Seiten für Custom Songs. Wer den Code in etwas
 weitergibt, das mit Material von jw.org arbeitet, muss das ebenfalls sagen. Für jedes andere urheberrechtlich
 geschützte Werk, das mit dem Code verwendet wird, ist der Nutzer verantwortlich. Das Programm zeigt
 dieselben Bedingungen (und einen Link zur vollständigen Lizenz) bei jedem Start.
@@ -51,6 +53,14 @@ Die einsatzbereiten Releases liegen in [`dist/`](dist/): Lade `sjj-rocksmith-<Ve
 an einen beliebigen Ort und doppelklicke auf `start.cmd` (siehe „Benutzung“). Was sich in jedem Release geändert hat:
 [`CHANGELOG.md`](CHANGELOG.md). Der entpackte Ordner enthält diesen Text als `README.html` (`README.hu.html`,
 `README.de.html`) zum Öffnen im Browser; neben jeder Markdown-Datei des Releases liegt eine solche HTML-Seite.
+
+## Rocksmith für Custom DLC vorbereiten
+
+Die erzeugten Lieder sind Custom DLC (CDLC). Rocksmith 2014 Remastered lädt solche Dateien nicht von sich aus: Das Spiel
+muss zuerst dafür vorbereitet werden. **Diese Schritte muss jeder auf dem eigenen Computer ausführen**, sonst erscheinen
+die Lieder nicht im Spiel. Das Programm nimmt dir das nicht ab. Die aktuelle Anleitung für dein System (PC oder Mac)
+findest du auf [CustomsForge](https://customsforge.com/). Nutze die Seite nur für die Anleitungen und Werkzeuge: Die
+erzeugten DLC-Dateien dürfen auch dort nicht geteilt werden (siehe „Lizenz“).
 
 ## Eingangsmaterial (nicht im Repository)
 
@@ -210,7 +220,8 @@ kann):
 
 Die fertigen Pakete werden pro Sprache in einen Ordner verschoben, `data/V<Version>/dlc/<lang>/` (`dlc/H/` für die
 ungarische Ausgabe; Config `rocksmith.dlc_dir`), ihre Dateinamen mit der Programmversion versehen
-(`<Name>_V<Version>_p.psarc`); kopiere alle `.psarc`-Dateien von dort in den `dlc`-Ordner von Rocksmith 2014.
+(`<Name>_V<Version>_p.psarc`); kopiere alle `.psarc`-Dateien von dort in den `dlc`-Ordner von Rocksmith 2014
+(das Spiel muss Custom DLC laden können, siehe „Rocksmith für Custom DLC vorbereiten“).
 Die Pakete werden für die gewählten Plattformen gebaut: PC (`_p.psarc`, Standard) und/oder Mac (`_m.psarc`) - die
 Kontrollkästchen **Package for** neben dem Knopf ⚙ Packages (START braucht mindestens eines), `--platforms pc,mac` bei `make_all.py` /
 `build_dlc.py` oder `rocksmith.platforms` in `sjj_config.json`. Mac-Pakete wurden im Spiel nicht getestet. Ein weiteres Kontrollkästchen darunter, **Short-scale bass** (standardmäßig aus; `--bass-short-scale` bei `make_all.py`, `rocksmith.bass_short_scale` in `sjj_config.json`), ist für einen Bass mit kurzer Mensur: die Bassstimmen werden dann für eine Hand gegriffen, die auch unterhalb des 7. Bundes vier Bünde umfasst (bei langer Mensur drei), und die Stimmen mit Fingersatz (`bass_melody_expr`, `bass_arp`, `bass_walk_expr`, `bass_arp_expr`, `bass_arp_high`, `bass_arp_high_expr`) schreiben dort einen Finger pro Bund statt Simandls 1-2-4. Sie bestimmt auch die Bundgrenze der hohen Arpeggien (`bass_arp_high`, `bass_arp_high_expr`): 19 Bünde bei kurzer Mensur, sonst 21. Das ⓘ-Symbol neben dem Kontrollkästchen erklärt das alles im Fenster (ein Tooltip beim Darüberfahren, ein kleines Fenster beim Klick). Ein

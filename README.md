@@ -38,7 +38,8 @@ GitHub shows only its source; hover or click the red numbers) and a page that sa
 
 [PolyForm Noncommercial License 1.0.0 with additional terms](LICENSE.md): free for any noncommercial use, change and
 redistribution; no commercial use. The tap files are not covered by it: they are public domain (CC0 1.0). The material downloaded from jw.org, the generated files and recordings of the
-game must not be distributed, and whoever passes on the code in something that works with jw.org material must say so
+game must not be distributed. **This explicitly includes CustomsForge: do not upload or share the generated DLC files
+(`.psarc`) there either**, nor on any other custom-song site. Whoever passes on the code in something that works with jw.org material must say so
 too. For any other copyrighted work used with the code, its user is responsible. The program shows the same terms (and a link to the full license) at every start.
 
 ## Download
@@ -47,6 +48,14 @@ The ready-to-use releases are in [`dist/`](dist/): download `sjj-rocksmith-<vers
 double-click `start.cmd` (see "Usage"). What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
 The unpacked folder holds this text as `README.html` (`README.hu.html`, `README.de.html`) to open in a browser; every
 Markdown file of the release has such an HTML page next to it.
+
+## Preparing Rocksmith for custom DLC
+
+The generated songs are custom DLC (CDLC). Rocksmith 2014 Remastered does not load such files by itself: it has to be made
+able to accept them first. **Everyone has to carry out these steps on their own computer**, otherwise the songs do not
+appear in the game. The program does not do this for you. Look up the current instructions for your system (PC or Mac) on
+[CustomsForge](https://customsforge.com/). Use that site only for the instructions and tools: the DLC files you generate
+must not be shared there (see "License").
 
 ## Input material (not in the repository)
 
@@ -200,7 +209,8 @@ when its result is already there, so the run can be interrupted and repeated):
 | `build` | `.rs2dlc` projects and the Rocksmith packages | `data/V<version>/dlc/H/*.psarc` |
 
 The finished packages are moved into one folder per language, `data/V<version>/dlc/<lang>/` (`dlc/H/` for the
-Hungarian edition; config `rocksmith.dlc_dir`), their file names tagged with the program version (`<name>_V<version>_p.psarc`); copy all `.psarc` files from there into the `dlc` folder of Rocksmith 2014.
+Hungarian edition; config `rocksmith.dlc_dir`), their file names tagged with the program version (`<name>_V<version>_p.psarc`); copy all `.psarc` files from there into the `dlc` folder of Rocksmith 2014
+(the game must be able to load custom DLC, see "Preparing Rocksmith for custom DLC").
 Packages are built for the platforms you choose: PC (`_p.psarc`, the default) and/or Mac (`_m.psarc`) - the **Package for**
 checkboxes beside the ⚙ Packages button (START needs at least one), `--platforms pc,mac` on `make_all.py` / `build_dlc.py`, or
 `rocksmith.platforms` in `sjj_config.json`. Mac packages are not tested in the game. A fourth checkbox under them, **Short-scale bass** (off by default; `--bass-short-scale` on `make_all.py`, `rocksmith.bass_short_scale` in `sjj_config.json`), is for a bass with a short scale: the bass parts are then fretted for a hand that spans four frets also below the 7th fret (on a long scale: three), and the fingered ones (`bass_melody_expr`, `bass_arp`, `bass_walk_expr`, `bass_arp_expr`, `bass_arp_high`, `bass_arp_high_expr`) write one finger per fret instead of Simandl's 1-2-4 there. It also sets the fret limit of the high arpeggios (`bass_arp_high`, `bass_arp_high_expr`): 19 frets on a short scale, 21 otherwise. The ⓘ icon next to the checkbox explains all this in the window (a tooltip on hover, a small window on a click).
