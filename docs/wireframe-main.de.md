@@ -13,7 +13,7 @@ Dialogen in `tools/sjjgui/dialogs.py`. Die Beschriftungen des Fensters zeigt der
 ## Bildschirmablauf
 
 1. **Vereinbarung -> Voraussetzungen -> Sprache -> Download resources -> Liedliste -> START -> Open Rocksmith folder.**
-   Bei jedem Start kommt zuerst die Vereinbarung zur persönlichen Nutzung ([wireframe-agreement.de.html](wireframe-agreement.de.html));
+   Bei jedem Start kommt zuerst die Vereinbarung zur persönlichen Nutzung ([wireframe-agreement.de.html](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.de.html));
    lehnt man sie ab, endet das Programm. Dann werden die Voraussetzungen geprüft; sind alle nötigen erfüllt, werden die
    Sprachschaltflächen aktiviert (die zuletzt gewählte Sprache wird wiederhergestellt). Eine Sprache, deren Material
    noch nicht heruntergeladen ist, aktiviert nur „Download resources“; ist es da, erscheint die Liedliste, START baut
@@ -61,7 +61,7 @@ Dialogen in `tools/sjjgui/dialogs.py`. Die Beschriftungen des Fensters zeigt der
    Arrangement-Vorschau neu (`make_all.py --to-step align`), ohne die langsamen Prüfungen und das Verpacken: zum erneuten Anhören
    direkt nach der Korrektur einer Tap-Datei. Braucht das Material und mindestens ein ausgewähltes Lied.
 9. **⚙ Packages** und **Package for** (eine Zeile) - ⚙ Packages öffnet den modalen Paket-Editor
-   ([package-editor-wireframe.de.html](package-editor-wireframe.de.html)); seine Abdeckungstexte stammen aus den
+   ([package-editor-wireframe.de.html](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.de.html)); seine Abdeckungstexte stammen aus den
    erzeugten Berichten der gewählten Sprache. Das Speichern eines geänderten Layouts löscht nur die erzeugten Dateien
    der geänderten Pakete, schreibt die Paketdatei des Benutzers und baut die Paketspalten neu auf (Anmerkung 18).
    Deaktiviert, solange ein Job, das Tap-Fenster oder eine Kalibrierung läuft. Package for: PC und/oder Mac (die Pakete
@@ -103,7 +103,7 @@ Eine Zeile pro Lied (1-164) der gewählten Sprache. Die Zeilenfarbe ist ihr Stat
 16. **Tap File** - ✔, wenn das Lied eine Tap-Datei hat, ✘, wenn nicht; ein Klick (Handcursor) öffnet das Tap-Fenster
     des Liedes: die Aufnahme wird im Hintergrund geladen, dann wird Continue / Edit / Start over gefragt, wenn es schon
     Taps gibt. Bei einem Audioausgang ohne Tap-Kalibrierung öffnet sich zuerst das Kalibrierfenster. Siehe den
-    Wireframe zum Tappen ([wireframe-tapping.de.html](wireframe-tapping.de.html)). Die Liste wird aktualisiert, wenn
+    Wireframe zum Tappen ([wireframe-tapping.de.html](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.de.html)). Die Liste wird aktualisiert, wenn
     das Tap-Fenster schließt.
 17. **Play** - ▶, wenn die Arrangement-Vorschau des Liedes existiert (nicht bei veralteten Taps); ein Klick spielt sie im Panel ab
     (Anmerkung 13).

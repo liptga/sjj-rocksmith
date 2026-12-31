@@ -182,9 +182,8 @@ def test_release_builds_the_zip_and_tags_without_a_commit(repo, capsys):
         assert z.read('sjj-rocksmith-9.9.9/start.cmd') == START_CMD.encode()     # CRLF kept for cmd.exe
         assert z.getinfo('sjj-rocksmith-9.9.9/android/gradlew').external_attr >> 16 == 0o100755
     assert 'sjj-rocksmith-9.9.9/tools/sjj_gui.py' in names
-    assert 'sjj-rocksmith-9.9.9/CHANGELOG.md' in names
-    assert {'sjj-rocksmith-9.9.9/README.md', 'sjj-rocksmith-9.9.9/README.html',
-            'sjj-rocksmith-9.9.9/CHANGELOG.html'} <= names
+    assert {'sjj-rocksmith-9.9.9/README.html', 'sjj-rocksmith-9.9.9/CHANGELOG.html'} <= names
+    assert not any(n.endswith('.md') for n in names)                                 # the pages replace them
     assert not any('dev_only' in n or '/tests/' in n for n in names)
     assert git(repo, 'log', '-1', '--format=%s').strip() == 'notes'                  # no commit of its own
     assert git(repo, 'ls-files', 'dist') == ''
@@ -210,7 +209,7 @@ def test_no_git_only_builds_the_zip(repo, capsys):
         total = len(z.namelist())
         page = z.read('sjj-rocksmith-9.9.9/README.html').decode()
         assert z.getinfo('sjj-rocksmith-9.9.9/README.html').compress_type == zipfile.ZIP_DEFLATED
-    assert 'sjj-rocksmith-9.9.9/README.md' in names
+    assert 'sjj-rocksmith-9.9.9/README.md' not in names
     assert page.startswith('<!doctype html>')
     assert 'dirty is fine' in page
     assert git(repo, 'log', '--format=%s').split('\n')[0] == 'init'
@@ -292,6 +291,39 @@ def test_links_are_rewritten_across_directories():
     assert 'lang="hu"' in pages['README.hu.html']
 
 
+def test_github_pages_links_are_relative_in_the_pages():
+    docs = {**DOCS, 'README.md': f'[picture]({MR.PAGES_URL}docs/wireframe-main.html#a)\n',
+            'docs/wireframe-main.md': f'[picture]({MR.PAGES_URL}docs/wireframe-main.html)\n'}
+    pages = MR.html_pages(docs, docs.get)
+    assert 'href="docs/wireframe-main.html#a"' in pages['README.html']
+    assert 'href="../docs/wireframe-main.html"' in pages['docs/wireframe-main-callouts.html']
+
+
+def test_pictures_name_the_pages_instead_of_the_md_files():
+    docs = {**DOCS, 'docs/wireframe-main.html': '<a href="../README.md">r</a> <code>wireframe-main.md</code> '
+                                                '<code>plan.md</code>',
+            'docs/wireframe-tapping.html': '<p>nothing to change</p>'}
+    assert MR.picture_pages(set(docs), docs.get, MR.page_names(docs, docs)) == {
+        'docs/wireframe-main.html': '<a href="../README.html">r</a> <code>wireframe-main-callouts.html</code> '
+                                    '<code>plan.md</code>'}
+
+
+def test_markdown_links_html_files_by_their_github_pages_address():
+    """GitHub shows a relative link to an .html file as source code, so it must be a PAGES_URL link to a tracked file."""
+    every = set(MR.tracked())
+    assert '.nojekyll' in every                                     # Pages serves the files as they are
+    found = 0
+    for md in (f for f in every if re.fullmatch(r'(README|docs/).*\.md', f)):
+        for target in re.findall(r'\]\(([^)\s]+)\)', (MR.ROOT / md).read_text(encoding='utf-8')):
+            path = target.split('#')[0]
+            if path.startswith(MR.PAGES_URL):
+                assert path[len(MR.PAGES_URL):] in every, (md, target)
+                found += 1
+            else:
+                assert ABSOLUTE.match(path) or not path.endswith('.html'), (md, target)
+    assert found
+
+
 def test_a_dead_link_becomes_text():
     pages = MR.html_pages(DOCS, DOCS.get)
     readme = pages['README.html']
@@ -361,8 +393,13 @@ def test_pages_of_the_real_repository():
         assert md[:-3] + ('-callouts.html' if md[:-3] + '.html' in files else '.html') in pages, md
     assert {'README.html', 'README.hu.html', 'README.de.html', 'LICENSE.html', 'calibration/LICENSES.html',
             'docs/wireframe-main-callouts.html', 'docs/package-editor-wireframe-callouts.html'} <= set(pages)
+    pictures = MR.picture_pages(files, read, MR.page_names(files, every))
+    assert 'href="../LICENSE.html"' in pictures['docs/wireframe-agreement.html']
+    assert not any(MR.PAGES_URL in text for text in pages.values())
+    files -= mds                                                    # not in the zip: nothing may link them
     dirs = {d for f in files for d in MR._parents(posixpath.dirname(f))}
-    for page, text in pages.items():
+    shown = {**{f: read(f) for f in files if MR.WIREFRAMES.fullmatch(f)}, **pages, **pictures}
+    for page, text in shown.items():
         here = posixpath.dirname(page)
         for ref in REF.findall(text):
             ref = unquote(html.unescape(ref)).split('#')[0].split('?')[0]

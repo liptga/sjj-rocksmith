@@ -12,7 +12,7 @@ pedig a `tools/sjjgui/dialogs.py`-ban. Az ablak feliratait a drótváz úgy muta
 ## Képernyőfolyamat
 
 1. **Megállapodás -> Követelmények -> Nyelv -> Download resources -> Dallista -> START -> Open Rocksmith folder.**
-   Minden indításkor a személyes használati megállapodás jön először ([wireframe-agreement.hu.html](wireframe-agreement.hu.html));
+   Minden indításkor a személyes használati megállapodás jön először ([wireframe-agreement.hu.html](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.hu.html));
    ha elutasítod, a program véget ér. Ezután a követelmények ellenőrzése következik; ha minden kötelező teljesül, a
    nyelvgombok engedélyezettek lesznek (az utoljára választott nyelv visszaáll). Az a nyelv, amelynek az anyaga még nincs
    letöltve, csak a „Download resources” gombot engedélyezi; ha megvan, megjelenik a dallista, a START megépíti a
@@ -57,7 +57,7 @@ pedig a `tools/sjjgui/dialogs.py`-ban. Az ablak feliratait a drótváz úgy muta
    hangsáv hangját (`make_all.py --to-step align`), a lassú ellenőrzéseket és a csomagolást kihagyva: ha egy tap fájl
    javítása után rögtön újra meg akarod hallgatni. Kell hozzá az anyag és legalább egy kijelölt ének.
 9. **⚙ Packages** és **Package for** (egy sorban) - a ⚙ Packages megnyitja a modális csomagszerkesztőt
-   ([package-editor-wireframe.hu.html](package-editor-wireframe.hu.html)); a lefedettségi szövegei a választott nyelv
+   ([package-editor-wireframe.hu.html](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.hu.html)); a lefedettségi szövegei a választott nyelv
    generált jelentéseiből jönnek. Egy megváltoztatott elrendezés mentése csak a megváltozott csomagok generált fájljait
    törli, megírja a felhasználó csomagfájlját, és újraépíti a csomagoszlopokat (18. megjegyzés). Le van tiltva, amíg egy
    feladat, a tap ablak vagy egy kalibrálás fut. Package for: PC és/vagy Mac (a `_p.psarc` / `_m.psarc` csomagok),
@@ -99,7 +99,7 @@ szürke `no taps`, lila `stale taps`; minden második sor háttere szürke.
 16. **Tap File** - ✔, ha az énekhez van tap fájl, ✘, ha nincs; egy kattintás (kéz kurzor) megnyitja az ének tap
     ablakát: a felvétel a háttérben töltődik be, aztán Continue / Edit / Start over kérdés jön, ha már vannak tapek.
     Olyan hangkimeneten, amelynek nincs tap kalibrációja, először a kalibráló ablak nyílik meg. Lásd a tappolás
-    drótvázát ([wireframe-tapping.hu.html](wireframe-tapping.hu.html)). A lista frissül, amikor a tap ablak bezárul.
+    drótvázát ([wireframe-tapping.hu.html](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.hu.html)). A lista frissül, amikor a tap ablak bezárul.
 17. **Play** - ▶, ha az ének arrangement-előnézete megvan (elavult tapeknél nem); egy kattintás lejátssza a panelben
     (13. megjegyzés).
 18. **Csomagoszlopok** - egy oszlop minden beállított csomagnak, a beállítás sorrendjében, a csomag nevével a fejlécben

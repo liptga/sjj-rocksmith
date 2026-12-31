@@ -50,11 +50,11 @@ die das EPUB nicht enthält oder mit falschem Zeilenumbruch bietet.
 öffnen, GitHub zeigt nur ihren Quelltext; mit der Maus auf die roten Zahlen zeigen oder sie anklicken) und eine Seite,
 die sagt, was jeder Teil tut (das Bild zeigt die englischen Beschriftungen des Programms, die Erklärungen sind deutsch):
 
-* die Vereinbarung zur persönlichen Nutzung: [beschriftetes Bild](docs/wireframe-agreement.de.html), [was jeder Teil tut](docs/wireframe-agreement.de.md);
-* das Hauptfenster: [beschriftetes Bild](docs/wireframe-main.de.html), [was jeder Teil tut](docs/wireframe-main.de.md);
-* das Tap-Fenster und die Tap-Kalibrierung: [beschriftetes Bild](docs/wireframe-tapping.de.html), [was jeder Teil tut](docs/wireframe-tapping.de.md);
-* der Paket-Editor: [beschriftetes Bild](docs/package-editor-wireframe.de.html), [was jeder Teil tut](docs/package-editor-wireframe.de.md);
-* [die Standardpakete und ihre Töne](docs/default-packages.de.html) (die Pakete, die mit dem Programm kommen, im Detail).
+* die Vereinbarung zur persönlichen Nutzung: [beschriftetes Bild](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.de.html), [was jeder Teil tut](docs/wireframe-agreement.de.md);
+* das Hauptfenster: [beschriftetes Bild](https://liptga.github.io/sjj-rocksmith/docs/wireframe-main.de.html), [was jeder Teil tut](docs/wireframe-main.de.md);
+* das Tap-Fenster und die Tap-Kalibrierung: [beschriftetes Bild](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.de.html), [was jeder Teil tut](docs/wireframe-tapping.de.md);
+* der Paket-Editor: [beschriftetes Bild](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.de.html), [was jeder Teil tut](docs/package-editor-wireframe.de.md);
+* [die Standardpakete und ihre Töne](https://liptga.github.io/sjj-rocksmith/docs/default-packages.de.html) (die Pakete, die mit dem Programm kommen, im Detail).
 
 ## Haftungsausschluss
 
@@ -83,7 +83,8 @@ Lade `sjj-rocksmith-<Version>.zip` vom [neuesten Release](https://github.com/lip
 (nicht die „Source code“-Archive), entpacke es
 an einen beliebigen Ort und doppelklicke auf `start.cmd` (siehe „Benutzung“). Was sich in jedem Release geändert hat:
 [`CHANGELOG.md`](CHANGELOG.md). Der entpackte Ordner enthält diesen Text als `README.html` (`README.hu.html`,
-`README.de.html`) zum Öffnen im Browser; neben jeder Markdown-Datei des Releases liegt eine solche HTML-Seite.
+`README.de.html`) zum Öffnen im Browser; im Zip ist jedes Dokument eine HTML-Seite statt der Markdown-Datei, und die Links
+funktionieren ohne Internet.
 
 ## Rocksmith für Custom DLC vorbereiten
 
@@ -149,10 +150,10 @@ Notenerkennung usw.): siehe `docs/technicalDecisions.md`, wo alles festgehalten 
 ## Schnellstart: alles mit einem Befehl
 
 **Windows-Fenster (`start.cmd`)**: prüft Python, installiert die Pakete und öffnet `tools/sjj_gui.py`
-([beschriftetes Bild des Fensters](docs/wireframe-main.de.html), [was jeder Teil tut](docs/wireframe-main.de.md)). Seine linke
+([beschriftetes Bild des Fensters](https://liptga.github.io/sjj-rocksmith/docs/wireframe-main.de.html), [was jeder Teil tut](docs/wireframe-main.de.md)). Seine linke
 Seite, von oben nach unten:
 
-* Vereinbarung zur persönlichen Nutzung (bei jedem Start; sie öffnet sich in der Sprache von Windows, wenn diese Ungarisch oder Deutsch ist, sonst auf Englisch, und eine Auswahlliste schaltet zwischen Englisch, Ungarisch und Deutsch um; [beschriftetes Bild](docs/wireframe-agreement.de.html),
+* Vereinbarung zur persönlichen Nutzung (bei jedem Start; sie öffnet sich in der Sprache von Windows, wenn diese Ungarisch oder Deutsch ist, sonst auf Englisch, und eine Auswahlliste schaltet zwischen Englisch, Ungarisch und Deutsch um; [beschriftetes Bild](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.de.html),
   [was jeder Teil tut](docs/wireframe-agreement.de.md));
 * **Requirements**: Wwise, .NET SDK, Git, Smart App Control (Mindestversionen, ein Infodialog mit Installationshilfe -
   anklickbare Links, ein Copy-Knopf pro Befehl - und eine Auswahl ihres Speicherorts); optionale Zeilen für ein
@@ -354,7 +355,7 @@ Die Toneinsätze eines Liedes werden einmal nach Gehör getappt und in `data/mp3
 Zwei Werkzeuge:
 
 * **PC**: das Tap-Fenster des Hauptfensters (`start.cmd`): Klicke in der Spalte **Tap File** eines Liedes auf ✔ / ✘
-  ([beschriftetes Bild des Tap- und des Kalibrierungsfensters](docs/wireframe-tapping.de.html),
+  ([beschriftetes Bild des Tap- und des Kalibrierungsfensters](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.de.html),
   [was jeder Teil tut](docs/wireframe-tapping.de.md)).
   Ein Lied ohne Taps öffnet sich am Anfang; ein Lied mit Taps fragt zuerst: **Continue** (2 s vor dem letzten Tap),
   **Edit** (am Anfang), **Start over** oder Cancel. Es ist der Tap-Bildschirm des Telefons (Spektrogramm mit der
@@ -565,7 +566,7 @@ lassen, daher sind die Arrangements auf mehrere vollständige Songs je Nummer (P
 unterschieden durch die Farbe des Covers (und ein Wort im Titel). Jedes Paket hat einen Namen, eine eigene Farbe und je
 Instrument eine geordnete Liste von Arrangements; ein Arrangement ist eine Variante *und* ein Ton. Der Standardsatz
 (`tools/sjjrs/packages_default.json`, 17 Pakete; `Variante:Ton`, zuerst Haupt und Bonus, dann die Reserven; ausführlich,
-mit dem Tonkatalog und der Zahl der Lieder je Eintrag: [die Standardpakete und ihre Töne](docs/default-packages.de.html)):
+mit dem Tonkatalog und der Zahl der Lieder je Eintrag: [die Standardpakete und ihre Töne](https://liptga.github.io/sjj-rocksmith/docs/default-packages.de.html)):
 
 | Paket | Lead | Rhythmus | Bass | Ordner / DLC-Schlüssel / Titel (H) |
 |---|---|---|---|---|
@@ -634,7 +635,7 @@ Gesangs nennt den Ton jedes Arrangements (z. B. „clean“, „akustisch, gezup
 | 21 | `bass_twobeat` | knapper, druckvoller Two-Beat-Bass | Folk Rock der 70er |
 | 22 | `bass_round` | runder, offener Bass | Pop Rock der 80er |
 
-**Paketeinstellung und -Editor** ([beschriftetes Bild](docs/package-editor-wireframe.de.html),
+**Paketeinstellung und -Editor** ([beschriftetes Bild](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.de.html),
 [was jeder Teil tut](docs/package-editor-wireframe.de.md)). Die Aufteilung ist eine Einstellungsdatei: die eigene
 `data/packages.json` (Pfad: `rocksmith.packages_file` in `sjj_config.json`; rechnerspezifisch, wird nicht
 weitergegeben) oder, wenn sie fehlt, der eingebaute Standard. Sie enthält nur die Pakete (beliebig viele, mindestens
@@ -817,7 +818,7 @@ Arbeitsverzeichnis, einer fehlenden Release-Notiz oder einer Version, die schon 
 daher für jedes Release `VERSION`. Das Zip enthält nur von git verfolgte Dateien: den Python-Code, den die Skripte von
 start.cmd importieren oder starten (keine Tests, keine Entwicklungshelfer wie `render.py`), die Android-Quellen ohne
 ihre Tests, die verfolgten Dateien von `data/` (Tap-Dateien, Hashes der Aufnahmen), `start.cmd`, `requirements.txt`,
-`VERSION`, `sjj_config.json`, `LICENSE.md`, diese README mit ihren Übersetzungen, dem Übersichtsdiagramm und den
+`VERSION`, `sjj_config.json`, die Lizenz und diese README mit ihren Übersetzungen (jedes Dokument als HTML-Seite), dem Übersichtsdiagramm und den
 beschrifteten Bildern der Fenster (`docs/wireframe-*`, `docs/package-editor-wireframe.*`, `docs/default-packages.*`) sowie die
 Release-Notizen. Es wird nichts gepusht: `git push --follow-tags`.
 

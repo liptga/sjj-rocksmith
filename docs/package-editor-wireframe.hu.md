@@ -6,7 +6,7 @@
 írja le (`tools/sjjgui/packageeditor.py`, modell: `tools/sjjgui/packageedit.py`). Az ablak feliratait, a változatok és
 hangzások leírásait a kép úgy mutatja, ahogy a program (angolul) kiírja.
 
-Az ablak jelölt képe a [package-editor-wireframe.hu.html](package-editor-wireframe.hu.html) (böngészőben nyisd meg - a
+Az ablak jelölt képe a [package-editor-wireframe.hu.html](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.hu.html) (böngészőben nyisd meg - a
 GitHub csak a forrását mutatja; egy „i” fölé víve megjelenik egy változat leírása vagy egy hangzás stílusa, a színes
 téglalap fölé víve a lebegő állapota). Ez a fájl azt írja le, mit csinál az ablak minden része.
 
@@ -51,7 +51,7 @@ A 2. revízió (2026-11-26) öt ponton változtatta meg az első változatot:
    sound of old country and gospel records. Style: 70s country rock.”). A szöveg a katalógusban a hangzás
    `description`-je. Egy hangzást a fa egy változatsorára húzva beáll a csomag hangzása az adott változathoz; a másik
    hangszer változatára ejtve nem történik semmi (a gitárhangzások a leadhez és a ritmushoz, a basszushangzások a
-   basszushoz illenek). Az [alapcsomagok és hangzásaik](default-packages.hu.html) oldala (a kép végéről linkelve)
+   basszushoz illenek). Az [alapcsomagok és hangzásaik](https://liptga.github.io/sjj-rocksmith/docs/default-packages.hu.html) oldala (a kép végéről linkelve)
    minden hangzást felsorol a jelfeldolgozási láncával, Volume-jával és stílusával (énekcímek nélkül). A hangzás
    `Volume`-ja egy dB-ben megadott erősítés, amelyet a játék a hangzás kimenetére alkalmaz, és hogy egy hangzás milyen
    hangos, az egész láncon múlik (egy tiszta erősítő 1-2-es gainnel sokkal halkabb, mint egy túlvezérelt ugyanazzal a
@@ -123,7 +123,7 @@ A 2. revízió (2026-11-26) öt ponton változtatta meg az első változatot:
    kulcsot mutatja, amelyet a csomag mentéskor kap. A helyei üresen indulnak, ezért az első csomag arrangementjeit
    játssza, amíg változatokat nem ejtenek bele.
 9. **Mentés megerősítése**, lásd lent a Save-et.
-10. **Az alapcsomag-készlet**: az [alapcsomagok és hangzásaik](default-packages.hu.html) táblázata, a kép végéről
+10. **Az alapcsomag-készlet**: az [alapcsomagok és hangzásaik](https://liptga.github.io/sjj-rocksmith/docs/default-packages.hu.html) táblázata, a kép végéről
     linkelve. Tizenhét, a színéről elnevezett csomag, stílusonként egy (Blue, Orange, Yellow, Red, Purple, Brown, Green, Teal, White, Lavender, Khaki, Olive, Pink, Mint, Coral, Lime, Slate). Mindegyik egy lead, két rhythm és két bass
     arrangementet sorol fel (fő és bónusz), utánuk tartalékokat, amelyek ott kerülnek sorra, ahol egy fő vagy bónusz
     nem készül el egy énekhez, vagy az ének egy másik arrangementjével egyenértékűként kiesett. Egy csomag soha nem

@@ -6,7 +6,7 @@
 das echte Fenster (`tools/sjjgui/packageeditor.py`, Modell `tools/sjjgui/packageedit.py`). Die Beschriftungen des
 Fensters sowie die Beschreibungen der Varianten und Sounds zeigt das Bild so, wie das Programm sie (englisch) ausgibt.
 
-Das kommentierte Bild des Fensters ist [package-editor-wireframe.de.html](package-editor-wireframe.de.html) (im Browser
+Das kommentierte Bild des Fensters ist [package-editor-wireframe.de.html](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.de.html) (im Browser
 öffnen - GitHub zeigt nur den Quelltext; über einem „i“ schweben zeigt die Beschreibung einer Variante oder den Stil
 eines Sounds, über dem Farbrechteck seinen Hover-Zustand). Diese Datei beschreibt, was jeder Teil davon tut.
 
@@ -53,7 +53,7 @@ geändert:
    attack, the sound of old country and gospel records. Style: 70s country rock.“). Der Text ist die `description` des
    Sounds im Katalog. Zieht man einen Sound auf eine Variantenzeile des Baums, wird der Sound des Pakets für die Variante
    gesetzt; das Ablegen auf eine Variante des anderen Instruments bewirkt nichts (Gitarrensounds passen zu Lead und
-   Rhythm, Bass-Sounds zum Bass). Die Seite [die Standardpakete und ihre Sounds](default-packages.de.html) (vom
+   Rhythm, Bass-Sounds zum Bass). Die Seite [die Standardpakete und ihre Sounds](https://liptga.github.io/sjj-rocksmith/docs/default-packages.de.html) (vom
    Ende des Bildes verlinkt) listet jeden Sound mit seiner Signalkette, Volume und Stil (ohne Liednamen). Das `Volume`
    eines Sounds ist ein Gain in dB, den das Spiel auf die Ausgabe des Sounds anwendet, und wie laut ein Sound ist, hängt
    von der ganzen Kette ab (ein cleaner Verstärker bei Gain 1-2 ist viel leiser als ein angezerrter bei gleichem Volume);
@@ -130,7 +130,7 @@ geändert:
    Ordner- / Dateischlüssel zeigt den Schlüssel, den das Paket beim Speichern bekommt. Seine Slots beginnen leer, es
    spielt also die Arrangements des ersten Pakets, bis Varianten abgelegt werden.
 9. **Bestätigung beim Speichern**, siehe unten Save.
-10. **Der Standard-Paketsatz**: die Tabelle [die Standardpakete und ihre Sounds](default-packages.de.html), vom
+10. **Der Standard-Paketsatz**: die Tabelle [die Standardpakete und ihre Sounds](https://liptga.github.io/sjj-rocksmith/docs/default-packages.de.html), vom
     Ende des Bildes verlinkt. Siebzehn nach ihren Farben benannte Pakete, eines je Stil (Blue, Orange, Yellow, Red, Purple, Brown, Green, Teal, White, Lavender, Khaki, Olive, Pink, Mint, Coral, Lime, Slate). Jedes listet ein Lead-,
     zwei Rhythm- und zwei Bass-Arrangements (Haupt und Bonus) und danach Reserven, die dort einspringen, wo ein Haupt-
     oder Bonuseintrag für ein Lied nicht gebaut wird oder als gleichwertig mit einem anderen Arrangement des Liedes

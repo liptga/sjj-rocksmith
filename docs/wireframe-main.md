@@ -11,7 +11,7 @@ row contents in `tools/sjjgui/songs.py` and the dialogs in `tools/sjjgui/dialogs
 ## Screen flow
 
 1. **Agreement -> Requirements -> Language -> Download resources -> Song list -> START -> Open Rocksmith folder.**
-   At every start the personal-use agreement comes first ([wireframe-agreement.html](wireframe-agreement.html));
+   At every start the personal-use agreement comes first ([wireframe-agreement.html](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.html));
    declining it ends the program. Then the requirements are checked; when every required one is met, the language
    buttons are enabled (the last chosen language is restored). A language whose resources are not downloaded yet
    enables only "Download resources"; once they are there the song list appears, START builds the selected songs and
@@ -54,7 +54,7 @@ row contents in `tools/sjjgui/songs.py` and the dialogs in `tools/sjjgui/dialogs
    align`), skipping the slow checks and packaging: for listening again right after fixing a tap file. It needs the
    resources and at least one selected song.
 9. **⚙ Packages** and **Package for** (one row) - ⚙ Packages opens the modal package editor
-   ([package-editor-wireframe.html](package-editor-wireframe.html)); its coverage texts come from the generated reports
+   ([package-editor-wireframe.html](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.html)); its coverage texts come from the generated reports
    of the chosen language. Saving a changed layout deletes only the generated files of the changed packages, writes the
    user's package file and rebuilds the package columns (callout 18). Disabled while a job, the tap window or a
    calibration runs. Package for: PC and/or Mac (the `_p.psarc` / `_m.psarc` packages), remembered. START needs at
@@ -90,7 +90,7 @@ One row per song (1-164) of the chosen language. The row colour is its status: g
 16. **Tap File** - ✔ when the song has a tap file, ✘ when not; a click (hand cursor) opens the song's tap window: the
     recording is loaded in the background, then Continue / Edit / Start over is asked when it already has taps. On an
     audio output without a tap calibration the calibration window opens first. See the tapping wireframe
-    ([wireframe-tapping.html](wireframe-tapping.html)). The list is refreshed when the tap window closes.
+    ([wireframe-tapping.html](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.html)). The list is refreshed when the tap window closes.
 17. **Play** - ▶ when the song's arrangement preview exists (not for stale taps); a click plays it in the panel (callout 13).
 18. **Package columns** - one column per configured package, in configuration order, headed by the package's name (the
     wireframe shows the built-in default set: Blue, Orange, Yellow, Red, Purple, Brown, Green, Teal, White, Lavender, Khaki, Olive, Pink, Mint, Coral, Lime, Slate). A cell shows the

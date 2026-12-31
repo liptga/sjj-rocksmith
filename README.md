@@ -49,11 +49,11 @@ a wrong line break.
 **Pictures of the windows.** Every window of the program has an annotated picture (an HTML file: open it in a browser,
 GitHub shows only its source; hover or click the red numbers) and a page that says what every part of it does:
 
-* the personal-use agreement: [annotated picture](docs/wireframe-agreement.html), [what every part does](docs/wireframe-agreement.md);
-* the main window: [annotated picture](docs/wireframe-main.html), [what every part does](docs/wireframe-main.md);
-* the tap window and the tap calibration: [annotated picture](docs/wireframe-tapping.html), [what every part does](docs/wireframe-tapping.md);
-* the package editor: [annotated picture](docs/package-editor-wireframe.html), [what every part does](docs/package-editor-wireframe.md);
-* [the default packages and their tones](docs/default-packages.html) (the packages that come with the program, in detail).
+* the personal-use agreement: [annotated picture](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.html), [what every part does](docs/wireframe-agreement.md);
+* the main window: [annotated picture](https://liptga.github.io/sjj-rocksmith/docs/wireframe-main.html), [what every part does](docs/wireframe-main.md);
+* the tap window and the tap calibration: [annotated picture](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.html), [what every part does](docs/wireframe-tapping.md);
+* the package editor: [annotated picture](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.html), [what every part does](docs/package-editor-wireframe.md);
+* [the default packages and their tones](https://liptga.github.io/sjj-rocksmith/docs/default-packages.html) (the packages that come with the program, in detail).
 
 ## Disclaimer
 
@@ -77,8 +77,8 @@ too. For any other copyrighted work used with the code, its user is responsible.
 Download `sjj-rocksmith-<version>.zip` from the [latest release](https://github.com/liptga/sjj-rocksmith/releases/latest)
 (not the "Source code" archives), unzip it anywhere and
 double-click `start.cmd` (see "Usage"). What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
-The unpacked folder holds this text as `README.html` (`README.hu.html`, `README.de.html`) to open in a browser; every
-Markdown file of the release has such an HTML page next to it.
+The unpacked folder holds this text as `README.html` (`README.hu.html`, `README.de.html`) to open in a browser; the zip has
+every document as an HTML page instead of the Markdown file, and its links work without internet.
 
 ## Preparing Rocksmith for custom DLC
 
@@ -140,10 +140,10 @@ Why timing is tapped and not estimated from the audio (chroma DTW, a karaoke vid
 ## Quick start: everything in one command
 
 **Windows window (`start.cmd`)**: checks Python, installs the packages and opens `tools/sjj_gui.py`
-([annotated picture of the window](docs/wireframe-main.html), [what every part does](docs/wireframe-main.md)). Its left
+([annotated picture of the window](https://liptga.github.io/sjj-rocksmith/docs/wireframe-main.html), [what every part does](docs/wireframe-main.md)). Its left
 side, from top to bottom:
 
-* personal-use agreement (at every start; it opens in the language of Windows if that is Hungarian or German, else in English, and a dropdown switches between English, Hungarian and German; [annotated picture](docs/wireframe-agreement.html),
+* personal-use agreement (at every start; it opens in the language of Windows if that is Hungarian or German, else in English, and a dropdown switches between English, Hungarian and German; [annotated picture](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.html),
   [what every part does](docs/wireframe-agreement.md));
 * **Requirements**: Wwise, .NET SDK, Git, Smart App Control (minimum versions, an info dialog with install help - clickable links,
   a Copy button per command - and a chooser for their location); optional rows for a Java 17-21 JDK and the Android SDK 36,
@@ -330,7 +330,7 @@ The note onsets of a song are tapped by ear, once, and kept in `data/mp3/sjjm_H_
 Two tools:
 
 * **PC**: the tap window of the main window (`start.cmd`): click the ✔ / ✘ in the **Tap File** column of a song
-  ([annotated picture of the tap and calibration windows](docs/wireframe-tapping.html),
+  ([annotated picture of the tap and calibration windows](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.html),
   [what every part does](docs/wireframe-tapping.md)).
   A song without taps opens at the start; a song with taps first asks **Continue** (2 s before the last tap),
   **Edit** (at the start), **Start over** or Cancel. It is the phone's tap screen (spectrogram with the green "now"
@@ -527,7 +527,7 @@ are spread over several complete songs per number (packages), one per style, tol
 (and a word in the title). Every package has a name, a colour of its own and, per instrument, an ordered list of
 arrangements; an arrangement is a variant *and* a tone. The default set (`tools/sjjrs/packages_default.json`, 17
 packages; `variant:tone`, main and bonus first, then the reserves; in detail, with the tone catalogue and how often each
-entry is used: [the default packages and their tones](docs/default-packages.html)):
+entry is used: [the default packages and their tones](https://liptga.github.io/sjj-rocksmith/docs/default-packages.html)):
 
 | Package | Lead | Rhythm | Bass | Folder / DLC key / title (H) |
 |---|---|---|---|---|
@@ -596,7 +596,7 @@ tone of every arrangement (e.g. "clean", "acoustic, picked").
 | 21 | `bass_twobeat` | tight, punchy two-beat bass | 70s folk rock |
 | 22 | `bass_round` | round, open bass | 80s pop rock |
 
-**Package configuration and editor** ([annotated picture](docs/package-editor-wireframe.html),
+**Package configuration and editor** ([annotated picture](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.html),
 [what every part does](docs/package-editor-wireframe.md)). The layout is a configuration file: your own
 `data/packages.json` (path: `rocksmith.packages_file` in `sjj_config.json`; machine-specific, not shared) or, when it is
 missing, the built-in default. It holds only the packages (any number, at least one: name, colour, folder, DLC-key
@@ -765,7 +765,7 @@ Write the `## <version>` section of `CHANGELOG.md` first and commit everything: 
 release note, or a version that already has its zip or tag, so bump `VERSION` for every release. The zip holds only
 git-tracked files: the Python code that start.cmd's scripts import or start (no tests, no development helpers such
 as `render.py`), the Android sources without their tests, the tracked files of `data/` (tap files, recording hashes),
-`start.cmd`, `requirements.txt`, `VERSION`, `sjj_config.json`, `LICENSE.md`, this README with its translations, the overview
+`start.cmd`, `requirements.txt`, `VERSION`, `sjj_config.json`, the license and this README with their translations (every document as an HTML page), the overview
 diagram and the annotated pictures of the windows (`docs/wireframe-*`, `docs/package-editor-wireframe.*`,
 `docs/default-packages.html`), and the
 release notes. Nothing is pushed:

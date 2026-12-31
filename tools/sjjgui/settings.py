@@ -15,7 +15,7 @@ def license_page(lang='en'):
     """The license (LICENSE.md, or its translation LICENSE.hu.md / LICENSE.de.md) as an HTML page (a .md file would
     not open in a browser); returns its path.
 
-    A release zip ships the page next to the .md (tools/md2html.py, with links to its translations): that one is
+    A release zip ships the page instead of the .md (tools/md2html.py, with links to its translations): that one is
     opened. Elsewhere (a git checkout) the .md is rendered into data/LICENSE[.lang].html with md2html, or, when its
     markdown-it-py is not installed, written as plain text."""
     sfx = '' if lang == 'en' else '.' + lang

@@ -14,11 +14,14 @@ generated from them) can ever slip in:
   their tones (docs/default-packages.html);
 * the tracked files of data/ (the hand-made tap files and the recordings' hash files) and of calibration/ (the tap
   calibration material the tap apps play, see tools/make_calibration.py);
-* generated, not tracked: an HTML page next to every released Markdown file (tools/md2html.py, so a browser shows
-  it): README.html, README.hu.html, README.de.html, CHANGELOG.html, LICENSE.html, calibration/LICENSES.html and
+* generated, not tracked: an HTML page in place of every released Markdown file (tools/md2html.py, so a browser shows
+  it; the .md itself is not in the zip): README.html, README.hu.html, README.de.html, CHANGELOG.html, LICENSE.html, calibration/LICENSES.html and
   the window pictures' callout pages. A callout file X.md whose X.html is the (tracked) picture itself gets the page
   X-callouts.html (docs/wireframe-main-callouts.html). The pages link each other: a relative link to a released .md
   points to its page, one to another released file or folder stays, one to anything not released becomes plain text.
+  The .md files link the window pictures by their GitHub Pages address (PAGES_URL: GitHub shows a relative .html link as
+  source code); in the pages these links are relative again, so they work offline and show this version's pictures.
+  The pictures' own references to .md files are turned to the pages too (picture_pages).
   A page name that is a tracked file stops the release. Building needs markdown-it-py (a development dependency).
 
 A release needs its notes, a `## <version>` section in CHANGELOG.md, a clean working tree and a version not released yet (no zip
@@ -45,9 +48,11 @@ NAME = 'sjj-rocksmith'
 DIST = 'dist'
 CHANGELOG = 'CHANGELOG.md'
 CALIBRATION = 'calibration'
+PAGES_URL = 'https://liptga.github.io/sjj-rocksmith/'         # GitHub Pages: the root of the public branch
 TOP_FILES = ('start.cmd', 'requirements.txt', 'VERSION', 'sjj_config.json', 'LICENSE.md', 'LICENSE.hu.md', 'LICENSE.de.md', 'README.md', 'README.hu.md',
              'README.de.md', CHANGELOG, 'docs/overview.png', 'docs/overview.hu.png', 'docs/overview.de.png')
 WIREFRAMES = re.compile(r'docs/((wireframe-[\w-]+|package-editor-wireframe)(\.(hu|de))?\.(html|md)|default-packages(\.(hu|de))?\.html)')
+MD_REF = re.compile(r'(href="|<code>)([^"<>:]+\.md)("|</code>)')
 ANDROID_TESTS = 'android/app/src/test/'
 EXECUTABLE = {'android/gradlew'}
 
@@ -197,6 +202,12 @@ def _parents(d):
     return out
 
 
+def local_links(text, page_md):
+    """The Markdown text of page_md with its links to PAGES_URL made relative to its folder."""
+    up = '../' * page_md.count('/')
+    return text.replace(f']({PAGES_URL}', f']({up}')
+
+
 def html_pages(released, read, tracked=None):
     """{page path: HTML} of every released .md (see page_names / page_link); tracked defaults to released."""
     try:
@@ -205,8 +216,23 @@ def html_pages(released, read, tracked=None):
         sys.exit('the release renders the Markdown files with markdown-it-py: pip install markdown-it-py')
     released = set(released)
     names = page_names(released, released if tracked is None else tracked)
-    return {page: md2html.render(read(md), lang=md2html.lang_of(md), link=page_link(md, released, names))
+    return {page: md2html.render(local_links(read(md), md), lang=md2html.lang_of(md), link=page_link(md, released, names))
             for md, page in names.items()}
+
+
+def picture_pages(released, read, names):
+    """{path: HTML} of the released window pictures that name a released .md (a link, or a file name in <code>), with
+    the name of its page (names, see page_names) instead."""
+    out = {}
+    for f in sorted(released):
+        if not WIREFRAMES.fullmatch(f) or not f.endswith('.html'):
+            continue
+        link = page_link(f, released, names)
+        text = read(f)
+        new = MD_REF.sub(lambda m: m[1] + (link(m[2]) or m[2]) + m[3], text)       # noqa: B023 (used at once)
+        if new != text:
+            out[f] = new
+    return out
 
 
 def zip_path(version):
@@ -260,9 +286,12 @@ def main(argv=None):
     every = tracked()
     files = release_files(every, read)
     pages = html_pages(files, read, every)
-    write_zip(out, files, version, pages)
+    pictures = picture_pages(set(files), read, page_names(files, every))
+    files = [f for f in files if not f.endswith('.md') and f not in pictures]
+    generated = {**pages, **pictures}
+    write_zip(out, files, version, generated)
     rel = out.relative_to(ROOT).as_posix()
-    print(f'{rel}: {len(files) + len(pages)} files ({len(pages)} generated HTML pages), '
+    print(f'{rel}: {len(files) + len(generated)} files ({len(pages)} generated HTML pages), '
           f'{out.stat().st_size / 1e6:.1f} MB')
     if a.no_git:
         return 0

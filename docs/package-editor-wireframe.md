@@ -5,7 +5,7 @@
 **Revision 2 is implemented** (2026-11-27); this file and the picture describe
 the real window (`tools/sjjgui/packageeditor.py`, model `tools/sjjgui/packageedit.py`).
 
-The annotated picture of the window is [package-editor-wireframe.html](package-editor-wireframe.html) (open it in a
+The annotated picture of the window is [package-editor-wireframe.html](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.html) (open it in a
 browser - GitHub shows only its source; hover an "i" for a variant's description or a tone's style, hover the colour
 rectangle for its hover state). This file describes what every part of it does.
 
@@ -47,7 +47,7 @@ Revision 2 (2026-11-26) changed the first version in five points:
    a small vintage tube bass amp into a 1x15: warm, woody, short notes with a soft attack, the sound of old country and
    gospel records. Style: 70s country rock."). The text is the tone's `description` in the catalogue. Dragging a tone onto a variant row of the tree sets that package's tone for the variant;
    dropping it on a variant of the other instrument does nothing (guitar tones fit lead and rhythm, bass tones bass).
-   The page [the default packages and their tones](default-packages.html) (linked from the end of the picture) lists
+   The page [the default packages and their tones](https://liptga.github.io/sjj-rocksmith/docs/default-packages.html) (linked from the end of the picture) lists
    every tone with its signal chain, Volume and style (no song names).
    A tone's `Volume` is a gain in dB that the game applies to the tone's output, and how loud a tone is depends on the
    whole chain (a clean amp at gain 1-2 is far quieter than a driven one at the same Volume); the catalogue's volumes
@@ -117,7 +117,7 @@ Revision 2 (2026-11-26) changed the first version in five points:
    chosen yet", 'Colour: too close to the colour of "Blue"'). The folder / file key line shows the key the package will
    get when saved. Its slots start empty, so it plays the first package's arrangements until variants are dropped in.
 9. **Save confirmation**, see Save below.
-10. **The default package set**: the table of [the default packages and their tones](default-packages.html), linked
+10. **The default package set**: the table of [the default packages and their tones](https://liptga.github.io/sjj-rocksmith/docs/default-packages.html), linked
     from the end of the picture. Seventeen packages named after their colours, one per style (Blue, Orange, Yellow, Red, Purple, Brown, Green, Teal, White, Lavender, Khaki, Olive, Pink, Mint, Coral, Lime, Slate). Each lists one lead,
     two rhythm and two bass arrangements (main and bonus) and reserves after them, used where a main or bonus is not
     built for a song or was dropped as equivalent to another arrangement of the song. No package plays the same

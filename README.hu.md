@@ -49,11 +49,11 @@ tartalmaz, vagy hibás sortöréssel közöl.
 a GitHub csak a forrását mutatja; vidd az egeret a piros számokra, vagy kattints rájuk) és egy oldal, amely elmondja,
 mit csinálnak a részei (a képen a program angol feliratai látszanak, a magyarázatok magyarok):
 
-* a személyes használati megállapodás: [feliratozott kép](docs/wireframe-agreement.hu.html), [mit csinálnak a részei](docs/wireframe-agreement.hu.md);
-* a főablak: [feliratozott kép](docs/wireframe-main.hu.html), [mit csinálnak a részei](docs/wireframe-main.hu.md);
-* a tapablak és a tap kalibráció: [feliratozott kép](docs/wireframe-tapping.hu.html), [mit csinálnak a részei](docs/wireframe-tapping.hu.md);
-* a csomagszerkesztő: [feliratozott kép](docs/package-editor-wireframe.hu.html), [mit csinálnak a részei](docs/package-editor-wireframe.hu.md);
-* [az alapértelmezett csomagok és hangzásaik](docs/default-packages.hu.html) (a programmal érkező csomagok részletesen).
+* a személyes használati megállapodás: [feliratozott kép](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.hu.html), [mit csinálnak a részei](docs/wireframe-agreement.hu.md);
+* a főablak: [feliratozott kép](https://liptga.github.io/sjj-rocksmith/docs/wireframe-main.hu.html), [mit csinálnak a részei](docs/wireframe-main.hu.md);
+* a tapablak és a tap kalibráció: [feliratozott kép](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.hu.html), [mit csinálnak a részei](docs/wireframe-tapping.hu.md);
+* a csomagszerkesztő: [feliratozott kép](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.hu.html), [mit csinálnak a részei](docs/package-editor-wireframe.hu.md);
+* [az alapértelmezett csomagok és hangzásaik](https://liptga.github.io/sjj-rocksmith/docs/default-packages.hu.html) (a programmal érkező csomagok részletesen).
 
 ## Jogi nyilatkozat
 
@@ -82,8 +82,8 @@ Töltsd le az `sjj-rocksmith-<verzió>.zip` fájlt a [legfrissebb kiadásból](h
 (ne a „Source code” csomagokat),
 csomagold ki bárhová, és kattints duplán a `start.cmd` fájlra (lásd „Használat”). Mi változott az egyes kiadásokban:
 [`CHANGELOG.md`](CHANGELOG.md). A kicsomagolt mappában ez a szöveg `README.html`-ként (`README.hu.html`,
-`README.de.html`) is megvan, böngészőben megnyitható; a kiadás minden Markdown fájlja mellett ott van egy ilyen HTML
-oldal.
+`README.de.html`) van meg, böngészőben megnyitható; a zipben minden dokumentum HTML oldal a Markdown fájl helyett, és a
+hivatkozásai internet nélkül is működnek.
 
 ## A Rocksmith felkészítése az egyéni DLC-kre
 
@@ -146,10 +146,10 @@ Hogy miért tappolt az időzítés, és miért nem a hangból becsült (chroma D
 ## Gyors kezdés: minden egy paranccsal
 
 **Windows-ablak (`start.cmd`)**: ellenőrzi a Pythont, telepíti a csomagokat, és megnyitja a `tools/sjj_gui.py`-t
-([az ablak feliratozott képe](docs/wireframe-main.hu.html), [mit csinálnak a részei](docs/wireframe-main.hu.md)).
+([az ablak feliratozott képe](https://liptga.github.io/sjj-rocksmith/docs/wireframe-main.hu.html), [mit csinálnak a részei](docs/wireframe-main.hu.md)).
 A bal oldala fentről lefelé:
 
-* személyes használati megállapodás (minden indításkor; a Windows nyelvén nyílik meg, ha az magyar vagy német, különben angolul, és egy legördülő lista váltja az angol, magyar és német között; [feliratozott kép](docs/wireframe-agreement.hu.html),
+* személyes használati megállapodás (minden indításkor; a Windows nyelvén nyílik meg, ha az magyar vagy német, különben angolul, és egy legördülő lista váltja az angol, magyar és német között; [feliratozott kép](https://liptga.github.io/sjj-rocksmith/docs/wireframe-agreement.hu.html),
   [mit csinálnak a részei](docs/wireframe-agreement.hu.md));
 * **Requirements**: Wwise, .NET SDK, Git, Smart App Control (minimális verziók, egy infóablak telepítési segítséggel -
   kattintható linkek, parancsonként egy Copy gomb - és egy helyválasztó); opcionális sorok egy Java 17-21 JDK-hoz és
@@ -348,7 +348,7 @@ Egy ének hangkezdeteit fül alapján, egyszer tappolják, és a `data/mp3/sjjm_
 Két eszköz:
 
 * **PC**: a főablak (`start.cmd`) tapablaka: kattints egy ének **Tap File** oszlopában a ✔ / ✘ jelre
-  ([a tap- és a kalibrációs ablak feliratozott képe](docs/wireframe-tapping.hu.html),
+  ([a tap- és a kalibrációs ablak feliratozott képe](https://liptga.github.io/sjj-rocksmith/docs/wireframe-tapping.hu.html),
   [mit csinálnak a részei](docs/wireframe-tapping.hu.md)). A tapok nélküli
   ének az elejénél nyílik meg; a tapokkal rendelkező ének először rákérdez: **Continue** (2 s-mal az utolsó tap
   előtt), **Edit** (az elejénél), **Start over** vagy Cancel. Ez a telefon tapképernyője (spektrogram a zöld „most”
@@ -556,7 +556,7 @@ arrangementek énekszámonként több teljes dalban (csomagban) vannak szétoszt
 cím egy szava) különbözteti meg őket. Minden csomagnak van neve, saját színe és hangszerenként egy sorrendbe rakott
 arrangementlistája; egy arrangement egy változat *és* egy hangzás. Az alapkészlet (`tools/sjjrs/packages_default.json`,
 17 csomag; `változat:hangzás`, elöl a fő és a bónusz, utána a tartalékok; részletesen, a hangzáskatalógussal és azzal,
-hogy melyik elem hány énekben szerepel: [az alapcsomagok és hangzásaik](docs/default-packages.hu.html)):
+hogy melyik elem hány énekben szerepel: [az alapcsomagok és hangzásaik](https://liptga.github.io/sjj-rocksmith/docs/default-packages.hu.html)):
 
 | Csomag | Szóló | Ritmus | Basszus | Mappa / DLC-kulcs / cím (H) |
 |---|---|---|---|---|
@@ -625,7 +625,7 @@ hangzását megnevezi (pl. „tiszta”, „akusztikus, pengetve”).
 | 21 | `bass_twobeat` | feszes, ütős kétütemes basszus | 70-es évek folk rockja |
 | 22 | `bass_round` | kerek, nyitott basszus | 80-as évek pop rockja |
 
-**Csomagbeállítás és -szerkesztő** ([feliratozott kép](docs/package-editor-wireframe.hu.html),
+**Csomagbeállítás és -szerkesztő** ([feliratozott kép](https://liptga.github.io/sjj-rocksmith/docs/package-editor-wireframe.hu.html),
 [mit csinálnak a részei](docs/package-editor-wireframe.hu.md)). Az elrendezés egy beállítófájl: a saját
 `data/packages.json` (útvonala: `rocksmith.packages_file` a `sjj_config.json`-ban; gépenkénti, nem megosztott), vagy ha
 nincs ilyen, a beépített alapértelmezés. Csak a csomagok vannak benne (tetszőleges számú, legalább egy: név, szín,
@@ -805,7 +805,7 @@ tiszta, ha hiányzik a kiadási jegyzet, vagy ha a verziónak már van zipje vag
 a `VERSION`-t. A zip csak git által követett fájlokat tartalmaz: azt a Python-kódot, amelyet a start.cmd szkriptjei
 importálnak vagy elindítanak (tesztek és fejlesztői segédeszközök, például a `render.py` nélkül), az Android
 forrásokat a tesztjeik nélkül, a `data/` követett fájljait (tap fájlok, a felvételek hash-ei), a `start.cmd`, a
-`requirements.txt`, a `VERSION`, az `sjj_config.json`, a `LICENSE.md` fájlt, ezt a README-t a fordításaival, az áttekintő
+`requirements.txt`, a `VERSION`, az `sjj_config.json`, a licencet és ezt a README-t a fordításaikkal (minden dokumentumot HTML oldalként), az áttekintő
 diagrammal és az ablakok feliratozott képeivel (`docs/wireframe-*`, `docs/package-editor-wireframe.*`, `docs/default-packages.*`), valamint a kiadási jegyzeteket. Semmi nem kerül feltöltésre: `git push --follow-tags`.
 
 ## Részvétel a projektben
