@@ -1,0 +1,75 @@
+lead strings=6 capo=0 info=[('folded', 0), ('highest_fret', 15), ('notes', 16), ('range', (72, 79))]
+N 0 1 72 4 13
+N 1 2 74 4 15
+N 2 3 76 5 12
+N 3 4 77 5 13
+N 4 5 79 5 15
+N 5 6 77 5 13
+N 6 7 76 5 12
+N 7 8 74 4 15
+N 8 9 72 4 13
+N 9 10 74 4 15
+N 10 11 76 5 12
+N 11 12 77 5 13
+N 12 13 79 5 15
+N 13 14 77 5 13
+N 14 15 76 5 12
+N 15 16 72 4 13
+bass strings=4 capo=0 info=[('chords', 0), ('drop_d', False), ('events', 8), ('folded', 1), ('highest_fret', 3), ('notes', 8), ('octave_shift', -12)]
+N 0 2 36 1 3
+N 2 4 31 0 3
+N 4 6 31 0 3
+N 6 8 38 2 0
+N 8 10 36 1 3
+N 10 12 29 0 1
+N 12 14 31 0 3
+N 14 16 36 1 3
+rhythm strings=6 capo=0 info=[('barre_templates', 0), ('capo', 0), ('chords', 4), ('cost_by_capo', [2.71, 3.7, 3.49, 2.44, 4.51, 2.59]), ('distinct_chords', 4), ('voicings_simplified', 0)]
+S 0 1 0 0
+S 1 2 0 0
+S 2 3 0 0
+S 3 4 0 0
+S 4 5 1 1
+S 5 6 1 1
+S 6 7 1 1
+S 7 8 1 1
+S 8 9 2 2
+S 9 10 2 2
+S 10 11 2 2
+S 11 12 2 2
+S 12 13 3 3
+S 13 14 3 3
+S 14 15 3 3
+S 15 16 3 3
+T 'C' (-1, 3, 2, 0, 1, 0) (-1, 3, 2, -1, 1, -1) False
+T 'G7' (-1, -1, -1, 0, 0, 1) (-1, -1, -1, -1, -1, 1) False
+T 'F/A' (-1, 0, 3, 2, -1, -1) (-1, -1, 2, 1, -1, -1) False
+T 'Cmaj7' (-1, 3, 2, 0, 0, 0) (-1, 2, 1, -1, -1, -1) False
+R 0 4 0
+R 4 8 1
+R 8 12 2
+R 12 16 3
+rhythm_simple strings=6 capo=0 info=[('barre_templates', 0), ('capo', 0), ('chords', 4), ('cost_by_capo', [2.96, 3.94, 3.66, 3.59, 4.77, 2.91]), ('distinct_chords', 3), ('voicings_simplified', 0)]
+S 0 1 0 0
+S 1 2 0 0
+S 2 3 0 0
+S 3 4 0 0
+S 4 5 1 1
+S 5 6 1 1
+S 6 7 1 1
+S 7 8 1 1
+S 8 9 2 2
+S 9 10 2 2
+S 10 11 2 2
+S 11 12 2 2
+S 12 13 0 3
+S 13 14 0 3
+S 14 15 0 3
+S 15 16 0 3
+T 'C' (-1, 3, 2, 0, 1, 0) (-1, 3, 2, -1, 1, -1) False
+T 'G' (3, 2, 0, 0, 0, -1) (2, 1, -1, -1, -1, -1) False
+T 'F' (1, 0, 3, -1, -1, -1) (1, -1, 2, -1, -1, -1) False
+R 0 4 0
+R 4 8 1
+R 8 12 2
+R 12 16 0

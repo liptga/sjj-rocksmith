@@ -1,0 +1,36 @@
+length=17 pickup=1 first_ts=(4, 4) repeat=False verses=2 lines=[(Fraction(0, 1), Fraction(9, 1)), (Fraction(9, 1), Fraction(17, 1))]
+M 0 0 0 1 (4, 4) 0 True 0 1
+M 1 1 1 4 (4, 4) 0 False 0 5
+M 2 2 5 4 (4, 4) 0 False 0 9
+M 3 3 9 4 (4, 4) 0 True 0 13
+M 4 4 13 4 (4, 4) 0 False 0 17
+rh 0 1 (67,) 0 1 0 [(1, ('Pi', 'single')), (2, ('Pi', 'single'))]
+rh 1 2 (72,) 0 1 1 [(1, ('la00', 'single')), (2, ('la00', 'single'))]
+rh 2 3 (74,) 0 1 1 [(1, ('la01', 'single')), (2, ('la01', 'single'))]
+rh 3 4 (76,) 0 1 1 [(1, ('la02', 'single')), (2, ('la02', 'single'))]
+rh 4 5 (77,) 0 1 1 [(1, ('la03', 'single')), (2, ('la03', 'single'))]
+rh 5 6 (79,) 0 1 2 [(1, ('sz0', 'begin')), (2, ('sz0', 'begin'))]
+rh 6 7 (77,) 0 1 2 [(1, ('sz1', 'middle')), (2, ('sz1', 'middle'))]
+rh 7 8 (76,) 0 1 2 [(1, ('sz2', 'end')), (2, ('sz2', 'end'))]
+rh 8 9 (74,) 0 1 2 [(1, ('sz3', 'single')), (2, ('sz3', 'single'))]
+rh 9 10 (72,) 0 1 3 [(1, ('la20', 'single')), (2, ('la20', 'single'))]
+rh 10 11 (74,) 0 1 3 [(1, ('la21', 'single')), (2, ('la21', 'single'))]
+rh 11 12 (76,) 0 1 3 [(1, ('la22', 'single')), (2, ('la22', 'single'))]
+rh 12 13 (77,) 0 1 3 [(1, ('la23', 'single')), (2, ('la23', 'single'))]
+rh 13 14 (79,) 0 1 4 [(1, ('la30', 'single')), (2, ('la30', 'single'))]
+rh 14 15 (77,) 0 1 4 [(1, ('la31', 'single')), (2, ('la31', 'single'))]
+rh 15 16 (76,) 0 1 4 [(1, ('la32', 'single')), (2, ('la32', 'single'))]
+rh 16 17 (72,) 0 1 4 [(1, ('la33', 'single')), (2, ('la33', 'single'))]
+lh 0 1 (43,) 1 1 0 []
+lh 1 3 (48,) 1 1 1 []
+lh 3 5 (43,) 1 1 1 []
+lh 5 7 (43,) 1 1 2 []
+lh 7 9 (38,) 1 1 2 []
+lh 9 11 (48,) 1 1 3 []
+lh 11 13 (41,) 1 1 3 []
+lh 13 15 (43,) 1 1 4 []
+lh 15 17 (48,) 1 1 4 []
+C 1 0 0 '' 'C'
+C 5 7 7 '7' 'G7'
+C 9 5 9 '' 'F/A'
+C 13 0 0 'maj7' 'Cmaj7'

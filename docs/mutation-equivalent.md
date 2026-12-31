@@ -1,0 +1,1059 @@
+# Equivalent mutants
+
+Mutants that no test can kill, with the reason. `tests/mutation_report.py` reads this file and counts the
+mutants listed here as done, so a regenerated mutation report (`docs/mutation-report.md` + `docs/mutation-steps/`) does not list them again.
+
+One line per mutant (or per group of mutants of the same kind), exactly in this form:
+
+    - `<mutant>` - <why no input can tell it from the original>
+
+`<mutant>` is the first column of a step file's mutant table: the mutmut name for Python
+(`sjjrs.chords.x_evaluate__mutmut_3`) and `Class.method ~ Mutator ~ source line` for the Android app
+(stable when lines move; it changes when the line itself changes, and then the mutant must be judged again anyway).
+
+## Python
+- `tap_check.x_write_summary__mutmut_26` - ensure_ascii=None is falsy, so json.dumps behaves exactly as with False
+- `sjjrs.chords.x_parse_suffix__mutmut_7` - the default 'XXXX' contains no character any later pattern reacts to
+- `sjjrs.chords.x_parse_suffix__mutmut_19` - the next regex removes parentheses and whitespace as well
+- `sjjrs.chords.x_parse_suffix__mutmut_55` - the pattern is anchored with ^, so count=1 changes nothing
+- `sjjrs.chords.x_parse_suffix__mutmut_59` - the pattern is anchored with ^, so count=2 changes nothing
+- `sjjrs.chords.x_parse_suffix__mutmut_82` - the pattern is anchored with ^, so count=1 changes nothing
+- `sjjrs.chords.x_parse_suffix__mutmut_84` - a leftover 'aug' does not influence any later pattern (the '+' is still stripped)
+- `sjjrs.chords.x_parse_suffix__mutmut_85` - the 'XXXX' replacement is ignored by every later pattern
+- `sjjrs.chords.x_parse_suffix__mutmut_86` - the pattern is anchored with ^, so count=2 changes nothing
+- `sjjrs.chords.x_parse_suffix__mutmut_104` - the pattern is anchored with ^, so count=1 changes nothing
+- `sjjrs.chords.x_parse_suffix__mutmut_107` - the 'XXXX' replacement is ignored by every later pattern
+- `sjjrs.chords.x_parse_suffix__mutmut_108` - the pattern is anchored with ^, so count=2 changes nothing
+- `sjjrs.chords.x_parse_suffix__mutmut_172` - 9 and the default both map to interval 2
+- `sjjrs.chords.x_parse_suffix__mutmut_176` - 2 and the default both map to interval 2
+- `sjjrs.chords.x_parse_suffix__mutmut_191` - sixth is only tested for truthiness
+- `sjjrs.chords.x_parse_suffix__mutmut_328` - fifth is never 9, and fifth == 8 is covered by the second clause anyway (the condition was simplified)
+- `sjjrs.chords.x_parse_suffix__mutmut_260` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_261` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_264` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_265` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_268` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_269` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_273` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x_parse_suffix__mutmut_274` - any kind other than 'fifth' takes the same ext branch
+- `sjjrs.chords.x__evaluate__mutmut_29` - pos only enters max(0, pos - 3) and is set whenever something is fretted; 0 and 1 both give 0
+- `sjjrs.chords.x__evaluate__mutmut_140` - frets equal to 0 add nothing to the sum
+- `sjjrs.chords.x_find_voicing__mutmut_2` - no spec found whose best shape differs between max_fret 12 and 13 (cheap shapes are found low on the neck)
+- `sjjrs.chords.x_best_capo__mutmut_6` - with no weights every cost is 0 / tot = 0 for any tot
+- `sjjrs.tap_fix.x_theil_sen__mutmut_15` - triu_indices with k=0 adds only the diagonal pairs, whose dq = 0 is filtered out by `ok`
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_3` - the dtype only matters for unsigned input, and theil_sen converts to float itself; the rest is float arithmetic
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_5` - same as mutmut_3 (default dtype)
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_8` - same as mutmut_3 (t)
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_10` - same as mutmut_3 (t, default dtype)
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_32` - the Theil-Sen intercept is the median of t - slope*q, so median(resid) is 0 (up to rounding) and resid - median equals resid + median
+- `sjjrs.tap_fix.x_find_outliers__mutmut_3` - the residuals t - prediction are float whatever the input dtype (NaN predictions are float)
+- `sjjrs.tap_fix.x_find_outliers__mutmut_5` - same as mutmut_3 (default dtype)
+- `sjjrs.tap_fix.x_find_outliers__mutmut_8` - same as mutmut_3 (t)
+- `sjjrs.tap_fix.x_find_outliers__mutmut_10` - same as mutmut_3 (t, default dtype)
+- `sjjrs.tap_fix.x_find_outliers__mutmut_85` - assigning None to an element of a bool array stores False
+- `sjjrs.tap_fix.x_window_counts__mutmut_3` - only comparisons against the edges; same result for any numeric dtype
+- `sjjrs.tap_fix.x_window_counts__mutmut_5` - same as mutmut_3 (default dtype)
+- `sjjrs.tap_fix.x_drop_extra_tap__mutmut_3` - q is only used for its length and local_predictions' q-differences are taken from float taps/positions in practice; delete/subtraction results are float
+- `sjjrs.tap_fix.x_drop_extra_tap__mutmut_5` - same as mutmut_3 (default dtype)
+- `sjjrs.tap_fix.x_drop_extra_tap__mutmut_8` - taps are only deleted from and compared through float subtractions / _shape (which converts)
+- `sjjrs.tap_fix.x_drop_extra_tap__mutmut_10` - same as mutmut_8 (default dtype)
+- `sjjrs.tap_fix.x_drop_extra_tap__mutmut_47` - float ones are truthy like bool ones in the `active[j]` test
+- `sjjrs.tap_fix.x_drop_extra_tap__mutmut_49` - same as mutmut_47 (default dtype)
+- `sjjrs.tapcheck.x_onset_peaks__mutmut_32` - `- 1e-9` instead of `+ 1e-9` changes the normalisation by a relative 1e-9 only (and 0/-1e-9 is -0.0, no peaks, as before)
+- `sjjrs.tapcheck.x_onset_peaks__mutmut_53` - `max(2, ...)`: the distance is int(0.15 / fo) = 12 frames for any realistic sr/hop, and find_peaks peaks are never adjacent anyway
+- `sjjrs.tapcheck.x__nearest__mutmut_3` - an integer ts array only meets float peaks in subtractions, which give floats
+- `sjjrs.tapcheck.x__nearest__mutmut_5` - same as mutmut_3 (default dtype)
+- `sjjrs.tapcheck.x__nearest__mutmut_8` - without the lower clip bound i=0 makes lo=pk[-1], which is never nearer than hi=pk[0] for a time before the first peak
+- `sjjrs.tapcheck.x_best_shift__mutmut_11` - times are only added to float shifts, which gives floats whatever the dtype
+- `sjjrs.tapcheck.x_best_shift__mutmut_13` - same as mutmut_11 (default dtype)
+- `sjjrs.tapcheck.x_best_shift__mutmut_24` - `step / 3` stop margin: arange still ends at the same last shift (float length rounds up to the same count)
+- `sjjrs.tapcheck.x_active_start__mutmut_6` - librosa's rms default hop_length is 512, the same as the explicit value
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_45` - with exactly two inliers the Theil-Sen line already passes through them (a random search over 200000 inputs found no case where the refit changes the slope), so skipping the refit gives the same result
+- `sjjrs.tap_fix.x_fit_paragraph__mutmut_46` - same as mutmut_45 (>= 3 skips the refit for exactly two inliers)
+- `leadsheet.x_quads__mutmut_46` - `<= 0.01` for the left edge: every point rounds to the left x (distance <= 0.005) or to the right x (distance >= 3), so no distance can be exactly 0.01
+- `leadsheet.x_quads__mutmut_47` - `< 1.01` for the left edge: same reason, no point lies between 0.005 and 3 from the left x
+- `leadsheet.x_quads__mutmut_54` - same as mutmut_46 for the right edge
+- `leadsheet.x_quads__mutmut_55` - same as mutmut_47 for the right edge
+- `leadsheet.x_curves__mutmut_47` - `round(start[1], None)` is `round(start[1])`, which equals `round(start[1], 0)` as a dict key (5.0 == 5, same hash)
+- `leadsheet.x_curves__mutmut_49` - `round(start[1], )` is `round(start[1])`: same as mutmut_47
+- `leadsheet.x_parse_system__mutmut_128` - `(e['font'] or 'XXXX')`: `'BoldItalic' in 'XXXX'` is False just like in `''`, so a missing font never counts as bold italic either way
+- `leadsheet.x_parse_system__mutmut_94` - `t['d'][+1]` is `t['d'][1]`, which is the last element of the two-element list that the `len == 2` guard makes sure of
+- `leadsheet.x_parse_system__mutmut_362` - `courtesy[0][2] != 'XXnXX'`: the guard is redundant, `read_keysig` stops at a natural (it is no `#`/`b`) and returns 0, which skips the branch the same way
+- `leadsheet.x_parse_system__mutmut_363` - `courtesy[0][2] != 'N'`: same as mutmut_362
+- `leadsheet.x_parse_system__mutmut_374` - `courtesy[0][0] - 2` as the clef x of `read_keysig`: the first accidental is then 2 instead of 1 right of it, far below the 20 limit, and nothing is skipped as `x < clef_x`
+- `leadsheet.x_parse_system__mutmut_408` - `12 + 9 * len(naturals)`: the bound is never reached for a second or third natural (the first is < 12 after the bar and each next one < 8 after the previous, so < 20 / < 28), so 20 vs 21 cannot matter
+- `leadsheet.x_lyric_lines__mutmut_74` - `e['font'] or 'XXXX'`: the fallback string is only searched for 'BoldItalic', which is in neither the empty string nor 'XXXX'
+- `leadsheet.x_place_syllables__mutmut_6` - `float('INF')`: Python parses 'INF' case-insensitively, it is the same infinity
+- `leadsheet.x_place_syllables__mutmut_28` - `best` rows one column longer (`N + 2`): the extra column is never read
+- `leadsheet.x_place_syllables__mutmut_31` - `best` one row more (`S + 2`): the extra row is never read
+- `leadsheet.x_place_syllables__mutmut_35` - `best[0]` of 1.0 instead of 0.0: adds the same constant to every finite entry, so the minima and the backtracking equalities are unchanged
+- `leadsheet.x_place_syllables__mutmut_37` - `best[0]` one entry longer: the extra entry is never read
+- `leadsheet.x_place_syllables__mutmut_81` - `j >= i` in the backtracking loop: at `j == i` `best[i][i-1]` is INF and `best[i][i]` finite, so the equality is already false
+- `leadsheet.x__time_sigs__mutmut_45` - `t['d'][+1]` is the last element of the two-element list the `len == 2` guard makes sure of
+- `leadsheet.x__triplet_xs__mutmut_22` - `e['font'] or 'XXXX'`: 'BoldItalic' is in neither the empty string nor 'XXXX'
+- `leadsheet.x__is_lyric_text__mutmut_25` - `e['font'] or 'XXXX'`: same as _triplet_xs mutmut_22
+- `leadsheet.x__courtesy_key__mutmut_52` - `courtesy[0][0] - 2` as the clef x of `read_keysig`: the first accidental is then 2 instead of 1 right of it, far below the 20 limit, and nothing is skipped as `x < clef_x`
+- `leadsheet.x__set_keys__mutmut_1` - `key_now = ""`: the fifths are an int, unequal to both None and ""; were they None, the mutant would only set `ms[0].key` to None, its default
+- `leadsheet.x__voice_events__mutmut_18` - `sum(...)` started at int 0 instead of Fr(0): the sum of Fractions is the same value and compares equal to `full`
+- `leadsheet.x__set_lengths__mutmut_29` - `sum(...)` started at int 0: only an empty measure gets int 0 instead of Fr(0), which compares, subtracts and prints ('0') the same
+- `leadsheet.x__set_lengths__mutmut_31` - `event_length(e, None)`: the bar length is only read for a whole-measure rest '∑', which this branch excludes
+- `leadsheet.x__place_lyric_row__mutmut_10` - `prev_joined = None`: only its truth value is read (`_syllable_position`)
+- `leadsheet.x__m21_barlines__mutmut_7` - `direction='START'`: music21's Repeat lower-cases the direction ('start')
+- `leadsheet.x__m21_barlines__mutmut_17` - `direction='END'`: same, lower-cased to 'end'
+- `leadsheet.x__m21_barlines__mutmut_29` - `Barline('DOUBLE')`: music21 lower-cases the bar type ('double')
+- `leadsheet.x__m21_barlines__mutmut_36` - `Barline('FINAL')`: same, 'final'
+- `leadsheet.x__m21_note__mutmut_12` - `'FLAT'`: music21's Accidental name setter lower-cases it ('flat')
+- `leadsheet.x__m21_note__mutmut_15` - `'NATURAL'`: same, 'natural'
+- `leadsheet.x__m21_note__mutmut_18` - `'SHARP'`: same, 'sharp'
+- `leadsheet.x__m21_note__mutmut_56` - `applyRaw=None`: with `syllabic` given, music21 (this version) keeps the same text, syllabic and rawText as with applyRaw=True (checked for 'a', 'a-', '-a')
+- `leadsheet.x__m21_events__mutmut_4` - `slash_run = None`: only its truth value is read (`_m21_element`)
+- `leadsheet.x__m21_measure__mutmut_13` - `measures[i - 1].system if True`: the previous system is only read when `i != 0` (`_m21_head` adds the system break for i == 0 anyway)
+- `leadsheet.x__m21_measure__mutmut_18` - `mm.insert(obj)`: a fresh clef / key / time / layout object has offset 0, which the one-argument insert uses
+- `leadsheet.x__m21_measure__mutmut_44` - `m.length <= full`: when equal, the padding set is 0.0, music21's default
+- `leadsheet.x__m21_voltas__mutmut_19` - `part.insert(bracket)`: a fresh RepeatBracket has offset 0, which the one-argument insert uses
+- `leadsheet.x_build_m21__mutmut_30` - `sc.insert(part)`: the fresh Part has offset 0, which the one-argument insert uses
+- `leadsheet.x_build_song__mutmut_67` - `key_now = ""` instead of `None`: the first system's `fifths` (an int) differs from both
+- `leadsheet.x_build_song__mutmut_108` - `now = None` before the loop: `measures[0].ts` is always set just above, so `now` is overwritten in the first iteration
+- `leadsheet.x_build_song__mutmut_109` - `now = song.measures[1].ts`: same, overwritten by `m.ts or now` with the truthy `measures[0].ts` (a one-measure song raises, which the single-measure test kills)
+- `leadsheet.x_build_song__mutmut_140` - `sum(..., )` without `Fr(0)` in the slash-voice choice: `0 + Fraction` compares equal to `Fr(0) + Fraction`
+- `leadsheet.x_build_song__mutmut_158` - `sum(..., )` without `Fr(0)` in `m.length`: an int 0 equals `Fr(0)` and every later use is numeric
+- `leadsheet.x_build_song__mutmut_160` - `event_length(e, None)` in `m.length`: `full` is only read for a `∑` rest, and the branch is taken only when no `∑` is present
+- `leadsheet.x_volta_marks__mutmut_26` - the initial `text` only ever reaches `re.findall(r"\d+", text)`, and `XXXX` holds no digit, so no input changes the numbers
+- `leadsheet.x_direction_rows__mutmut_17` - `(e['font'] or 'XXXX')`: a missing font becomes 'XXXX' instead of '', and neither contains 'BoldItalic', so the glyph is dropped either way
+- `leadsheet.x_attach_text__mutmut_62` - `prev_joined = False` -> `None`: the variable is only used in truthiness tests (`prev_joined and joined`, `if prev_joined`), where None and False behave the same.
+- `leadsheet.x_build_m21__mutmut_63` - `Repeat(direction='START')`: music21 lower-cases the direction
+- `leadsheet.x_build_m21__mutmut_73` - `Repeat(direction='END')`: music21 lower-cases the direction
+- `leadsheet.x_build_m21__mutmut_85` - `Barline('DOUBLE')`: music21 lower-cases the type
+- `leadsheet.x_build_m21__mutmut_92` - `Barline('FINAL')`: music21 lower-cases the type
+- `leadsheet.x_build_m21__mutmut_96` - `slash_run = None` at the start: only read as `not slash_run`, None behaves like False
+- `leadsheet.x_build_m21__mutmut_122` - `m21_duration(e, None)` for a slash: `full` is only read for a `∑` rest, and a slash never is one
+- `leadsheet.x_build_m21__mutmut_155` - accidental 'FLAT': music21 lower-cases the accidental name
+- `leadsheet.x_build_m21__mutmut_158` - accidental 'NATURAL': music21 lower-cases the accidental name
+- `leadsheet.x_build_m21__mutmut_161` - accidental 'SHARP': music21 lower-cases the accidental name
+- `leadsheet.x_build_m21__mutmut_169` - `m21_duration(e, None)` for a note: `full` is only read for a `∑` rest, and a note never is one
+- `leadsheet.x_build_m21__mutmut_199` - `applyRaw=None` in `note.Lyric`: gives the same text and syllabic as `applyRaw=True` for every text/syllabic combination
+- `leadsheet.x_build_m21__mutmut_208` - `slash_run = None` after a non-slash: only read as `not slash_run`, None behaves like False
+- `leadsheet.x_build_m21__mutmut_216` - always inserts the Fraction `t`: music21 converts offsets with `opFrac`, so float and Fraction give the same offset
+- `leadsheet.x_build_m21__mutmut_219` - `t.denominator / 3` is always truthy, so always `float(t)`: `opFrac` gives the same offset
+- `leadsheet.x_build_m21__mutmut_276` - `m.length <= full`: at equality `paddingLeft = float(full - m.length)` is 0.0, the default
+- `leadsheet.x_build_m21__mutmut_306` - `part.insert(spanner.RepeatBracket(...))` without the offset 0: a new spanner's offset is 0
+- `leadsheet.x_build_m21__mutmut_322` - `sc.insert(part)` without the offset 0: a new part's offset is 0
+- `leadsheet.x_build_m21__mutmut_63` - music21 lower-cases the Repeat direction
+- `leadsheet.x_build_m21__mutmut_73` - music21 lower-cases the Repeat direction
+- `leadsheet.x_build_m21__mutmut_85` - music21 lower-cases the Barline type
+- `leadsheet.x_build_m21__mutmut_92` - music21 lower-cases the Barline type
+- `leadsheet.x_build_m21__mutmut_96` - `slash_run` is only tested with `not`, None and False are the same
+- `leadsheet.x_build_m21__mutmut_208` - `slash_run` is only tested with `not`, None and False are the same
+- `leadsheet.x_build_m21__mutmut_122` - `full` is read by `m21_duration` only for the full-measure rest '∑'; a slash has another char
+- `leadsheet.x_build_m21__mutmut_169` - `full` is read by `m21_duration` only for the full-measure rest '∑'; a note is never one
+- `leadsheet.x_build_m21__mutmut_155` - music21 lower-cases the accidental name
+- `leadsheet.x_build_m21__mutmut_158` - music21 lower-cases the accidental name
+- `leadsheet.x_build_m21__mutmut_161` - music21 lower-cases the accidental name
+- `leadsheet.x_build_m21__mutmut_199` - `applyRaw` changes nothing when `syllabic` is passed (checked with texts like 'a-', '-a', 'a b')
+- `leadsheet.x_build_m21__mutmut_216` - `insert` runs the offset through `opFrac`, so a Fraction and its float are stored the same
+- `leadsheet.x_build_m21__mutmut_219` - `insert` runs the offset through `opFrac`, so a Fraction and its float are stored the same
+- `leadsheet.x_build_m21__mutmut_276` - with `length == full` the padding would be `float(0)`, the default `paddingLeft` of 0.0
+- `leadsheet.x_build_m21__mutmut_306` - `part.insert(spanner)` without the offset uses the spanner's own offset, which is 0
+- `leadsheet.x_build_m21__mutmut_322` - `sc.insert(part)` without the offset uses the part's own offset, which is 0
+- `leadsheet.x_build_m21__mutmut_27` - `mm.insert(layout.SystemLayout(...))` without the offset 0: a new element's own offset is 0
+- `leadsheet.x_build_m21__mutmut_36` - `mm.insert(clef.TrebleClef())` without the offset 0: a new element's own offset is 0
+- `leadsheet.x_build_m21__mutmut_42` - `mm.insert(key.KeySignature(m.key))` without the offset 0: a new element's own offset is 0
+- `leadsheet.x_build_m21__mutmut_49` - `mm.insert(meter.TimeSignature(...))` without the offset 0: a new element's own offset is 0
+- `leadsheet.x_build_m21__mutmut_217` - always `float(t)` (`or True`): music21's `opFrac` turns the float of a triplet time back into the same Fraction
+- `leadsheet.x_build_m21__mutmut_220` - `% 4` instead of `% 3` only switches between `float(t)` and the Fraction `t`, which `opFrac` makes the same offset
+- `leadsheet.x_build_m21__mutmut_27` - `mm.insert(element)` without the offset uses the element's own offset, which is 0 for a fresh one
+- `leadsheet.x_build_m21__mutmut_36` - same as 27 (TrebleClef)
+- `leadsheet.x_build_m21__mutmut_42` - same as 27 (KeySignature)
+- `leadsheet.x_build_m21__mutmut_49` - same as 27 (TimeSignature)
+- `leadsheet.x_build_m21__mutmut_217` - `insert` normalises the offset with `opFrac`, so float(t) and t store the same
+- `leadsheet.x_build_m21__mutmut_220` - same as 217 (float vs Fraction of the same value)
+- `leadsheet.x_extract__mutmut_14` - `encoding='UTF-8'` is the same codec as `'utf-8'` (Python normalises the name).
+- `tap_check.x__plot_notemap__mutmut_38` - `.000001` is the same float as `1e-6`
+- `tap_check.x_process_song__mutmut_169` - `encoding=None` for `_marks_fixed.txt`: the content is pure ASCII (times and digits), so the codec does not matter.
+- `tap_check.x_process_song__mutmut_171` - same as 169 (encoding left out).
+- `tap_check.x_process_song__mutmut_175` - `'UTF-8'` is the same codec as `'utf-8'` (Python normalises the name).
+- `tap_check.x_process_song__mutmut_177` - `encoding=None` for the fixes json: mutation runs in WSL/Linux where the default encoding is UTF-8, so it is the same codec.
+- `tap_check.x_process_song__mutmut_179` - same as 177 (encoding left out).
+- `tap_check.x_process_song__mutmut_182` - `ensure_ascii=None` is falsy, the same as `False` (fixes json).
+- `tap_check.x_process_song__mutmut_192` - `'UTF-8'` is the same codec as `'utf-8'`.
+- `tap_check.x_process_song__mutmut_194` - same as 177 for the report json (UTF-8 default on Linux).
+- `tap_check.x_process_song__mutmut_196` - same as 194 (encoding left out).
+- `tap_check.x_process_song__mutmut_199` - same as 182 for the report json.
+- `tap_check.x_process_song__mutmut_209` - `'UTF-8'` is the same codec as `'utf-8'`.
+- `tap_check.x_write_index__mutmut_101` - `encoding=None` is the UTF-8 default on Linux, where mutmut runs.
+- `tap_check.x_write_index__mutmut_110` - `'UTF-8'` is the same codec as `'utf-8'`.
+- `tap_check.x_main__mutmut_60` - `default=None` of `--gen` left out: argparse's default is already None.
+- `tap_check.x_main__mutmut_81` - same for `--out`.
+- `tap_check.x_main__mutmut_90` - same for `--marks-root`.
+- `sjjpdf.text.x_fix_accents__mutmut_89` - a dropped accent always has a letter after it, so `i + 1 < len` and `i + 2 < len` agree whenever `flat[i + 1]` is in `drop`.
+- `sjjpdf.page.xǁPageǁ__init____mutmut_248` - `if left and right` -> `or`: x0/x1 are the min/max x of the very points `left`/`right` are filtered from, so both lists are never empty and the condition is always true.
+- `sjjpdf.m21out.x_chord_kind__mutmut_137` - `k0.replace('sus4', '')` -> `replace('sus4', 'XXXX')`: the replacement has no digit, so the `\d` search that follows sees exactly the digits the original leaves.
+- `sjjpdf.lyrics.x_share_refrain_pickup__mutmut_49` - `shared = False` -> `None`: only tested with `if shared:`, where both are falsy.
+- `sjjpdf.lyrics.x_stack_consensus__mutmut_4` - `float('INF')` is the same value as `float('inf')` (parsing is case-insensitive).
+- `sjjpdf.lyrics.x_stack_consensus__mutmut_61` - `len(cur) > 1` -> `>= 1`: single-word columns have one slot, which the `len(slots) < 2` check below skips anyway.
+- `sjjpdf.lyrics.x_stack_consensus__mutmut_65` - same for the last column.
+- `sjjpdf.lyrics.x_stack_consensus__mutmut_113` - `default=-1` -> `-2`: `before` is only compared with `index[id(best)] >= 0`, true for both.
+- `sjjpdf.lyrics.x_takes_hyphen__mutmut_9` - `"XX’'XX"` still contains both apostrophes; the extra `X` is a letter, already accepted by `isalpha()`.
+- `sjjpdf.model.xǁStaffǁdist__mutmut_1` - (`<=` -> `<` at the top edge) `y == top` falls through to `min(abs(y - top), abs(y - bottom))`, which is 0 as well.
+- `sjjpdf.model.xǁStaffǁdist__mutmut_2` - same at the bottom edge.
+- `sjjpdf.page.x_parse_timesig__mutmut_27` - `not upper or not lower` -> `and`: with one row empty, `int('')` raises ValueError, which the `try` turns into the same `None`.
+- `sjj_extract.x_parse_system__mutmut_133` - (also `_134`) the `'start'` label of the first boundary is never compared with anything, only `'start-repeat'` is.
+- `sjj_extract.x_parse_system__mutmut_256` - (also `_257`, `_258`, `_259`, `_270`) which start-signature accidentals are excluded from the key-change candidates: those glyphs sit left of every later measure's `start_x - 0.5`, which `parse_keysig` filters out anyway.
+- `sjj_extract.x_parse_system__mutmut_456` - (also `_458`) the merged chord-stem copy's `x1` / `w` are never read afterwards (only `x0`, `y0`, `y1`).
+- `sjj_extract.x_parse_system__mutmut_560` - (also `_561`, `_593`, `_952`, `_790`) `<` -> `<=` at a threshold that needs a float difference of exactly 0.3 / 0.4 / 4.0 between two page coordinates around 90 (`y0 + 0.3 == h.y`, `|o.y - h.y| == 0.4`, `|dd| == 4`): differences of such floats are multiples of 2**-46 and never equal the decimal constant.
+- `sjj_extract.x_parse_system__mutmut_570` - `2` -> `3` as the cost class of "stem passes outside the head": only the order of the classes 0 < 1 < 2 is used.
+- `sjj_extract.x_parse_system__mutmut_643` - `l.y0 < min(ys) - st.sp` -> `<=`: with `y0 == min - sp` the up score is `u + 5` or `u` and the down score at least `5 + 5` or `5`; both orders give the same `up` for every `u` that is possible there.
+- `sjj_extract.x_parse_system__mutmut_664` - (also `_665`) `'L'` label of `normal_side`: heads on the left side sit left of those on the right, so `min(x)` of all heads equals `min(x)` of the left ones.
+- `sjj_extract.x_parse_system__mutmut_694` - (also `_695`) `Counter.most_common(None)` / `(2)` still start with the most common element.
+- `sjj_extract.x_parse_system__mutmut_765` - (also `_886`, `_916`, `_1035`) the start value `9` / `99` of `bd` is only compared with values that are smaller anyway (`< 4`, `< 26`, `< 65`, `< 20`).
+- `sjj_extract.x_parse_system__mutmut_797` - `2 ** n` -> `2 * n`: n is 1 or 2 (flags), both give 2 and 4.
+- `sjj_extract.x_parse_system__mutmut_964` - (also `_965`, `_983`) the dot limit 15: the branch only sets `limit` for `dx < 15`, and `dx < limit` then needs `dx < 15` again; `<= 15`, `< 16` as outer bound or `limit = 16` change nothing.
+- `sjj_extract.x_parse_system__mutmut_993` - (also `_994`, `_1000`) the twin penalty 50 -> 51, or +1 for non-twins: only compared with other events' `dx` (< 15) and the start value 99, so the order never changes.
+- `sjj_extract.x_parse_system__mutmut_1013` - the merged dot columns are integers, so `> 1.2` and `>= 1.2` agree.
+- `sjj_extract.x_parse_system__mutmut_1059` - (also `_1064`) the explicit `(3, 2)` for a triplet is what the general formula `(n, 2 ** (n.bit_length() - 1))` gives for n = 3.
+- `sjj_extract.x_parse_system__mutmut_1130` - `e.x - g.x` -> `e.x + g.x` as the `min` key: the same order of the events.
+- `sjjpdf.rhythm.x_seq__mutmut_1` - the `hw` parameter of `seq` is not used in its body.
+- `sjjpdf.rhythm.x_check_xorder__mutmut_37` - `<` -> `<=` in the last `elif`: equal times are taken by `if ta == tb`.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_36` - `seq` does not read its `hw`.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_118` - `seq` does not read its `hw`.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_121` - `seq` does not read its `hw`.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_131` - `check_xorder` does not read its `hw`.
+- `sjjpdf.rhythm.x__combine__mutmut_44` - `check_xorder` does not read its `hw`.
+- `sjjpdf.rhythm.x__solve_measure__mutmut_27` - `hw` only reaches `check_xorder` / `seq` through `_combine`, which ignore it.
+- `sjjpdf.rhythm.x__solve_measure__mutmut_69` - same as `_27`.
+- `sjjpdf.rhythm.x__solve_measure__mutmut_128` - `xmap_solve` does not read its `hw`.
+- `sjjpdf.rhythm.x__solve_measure__mutmut_137` - `check_xorder` does not read its `hw`.
+- `sjjpdf.rhythm.x__solve_measure__mutmut_161` - `e.staff != stf`: the loop runs over both staves, so the union of the groups is the same events and the same overlaps are counted.
+- `sjjpdf.rhythm.x__solve_measure__mutmut_162` - `vv != v`: x-map voices are only 1 and 2 and the loop runs over both, so the union is the same.
+- `sjjpdf.rhythm.x_column_solve__mutmut_131` - `tk <= t2`: `t2 = (tk // q + 1) * q` is always greater than `tk`.
+- `sjjpdf.rhythm.x_assign_voices__mutmut_5` - `e.staff != stf`: both staves are looped, each with its own `last`, so every event is placed the same.
+- `sjjpdf.rhythm.x_assign_voices__mutmut_34` - `len(grp) == 1 and False`: a single event only uses `prefs[0]`, the first list in both cases.
+- `sjjpdf.rhythm.x_assign_voices__mutmut_65` - `len(prefs) - 2`: later events get `[3, 4, 2, 1]` instead of `[4, 3, 2, 1]`, but the first three already took voices 1-3 or left only 4 and 5 (30 000 random groups found no difference).
+- `sjjpdf.rhythm.x_assign_voices__mutmut_68` - `last.get(v, None)`: an unused voice at onset 0 is then missing from `exact` but is the first of `free` in the same order.
+- `sjjpdf.rhythm.x_assign_voices__mutmut_70` - same as `_68` (`get(v,)` returns `None`).
+- `sjjpdf.rhythm.x_assign_voices__mutmut_81` - `< on` for `free`: voices with `last == on` are in `exact`, which is tried first.
+- `sjjpdf.song.x_build_song__mutmut_83` - `key=None`: only `stf == 0` items are used, and their order by bar is the same as by `(stf, bar)`.
+- `sjjpdf.song.x_build_song__mutmut_85` - same as `_83`.
+- `sjjpdf.song.x_build_song__mutmut_235` - `key_now = 1` before the accidentals: bar 0 always has a key and overwrites it.
+- `sjjpdf.curves.x_attach_curves__mutmut_7` - `first_x` default is only read when a head was found, i.e. when `evs` is not empty.
+- `sjjpdf.curves.x_attach_curves__mutmut_10` - same as `_7`.
+- `sjjpdf.curves.x_attach_curves__mutmut_70` - `done = None` is falsy like `False`.
+- `sjjpdf.curves.x_attach_curves__mutmut_72` - `A or B`: with one of them empty the double loop does nothing.
+- `sjjpdf.lyrics.x__number_lyric_rows__mutmut_6` - `default` of `max()` only applies to empty `words`, where `fsz` is never read.
+- `sjjpdf.lyrics.x__number_lyric_rows__mutmut_51` - `99` -> `100`: both far above the limit.
+- `sjj_extract.x_parse_system__mutmut_134` - the `'start'` label of the first boundary is never compared with anything, only `'start-repeat'` is.
+- `sjj_extract.x_parse_system__mutmut_226` - (also `_227`, `_228`, `_229`, `_240`) which start-signature accidentals are excluded from the key-change candidates: those glyphs sit left of every later measure's `start_x - 0.5`, which `parse_keysig` filters out anyway.
+- `sjj_extract.x_parse_system__mutmut_426` - (also `_428`) the merged chord-stem copy's `x1` / `w` are never read afterwards (only `x0`, `y0`, `y1`).
+- `sjj_extract.x_parse_system__mutmut_540` - (also `_550`) the cost class `2` -> `3` / the side rank `1` -> `2`: only the order of the values is used.
+- `sjj_extract.x_parse_system__mutmut_530` - (also `_531`, `_563`, `_760`, `_922`) `<` -> `<=` at a threshold that needs a float difference of exactly 0.3 / 0.4 / 4.0 on page coordinates around 90 (`|o.y - h.y| == 0.4`, `|dd| == 4`, `|o.y - d.y| == 0.3`); such differences are multiples of 2**-46 and never equal the decimal constant. (`_530` / `_531` are killed through a searched float in `test_left_stem_inside_class_edges`, listed here only if the re-run still shows them.)
+- `sjj_extract.x_parse_system__mutmut_613` - `l.y0 < min(ys) - st.sp` -> `<=`: with `y0 == min - sp` the up score is `u + 5` or `u` and the down score at least `5 + 5` or `5`; both orders give the same `up` for every `u` possible there.
+- `sjj_extract.x_parse_system__mutmut_634` - (also `_635`) the `'L'` label of `normal_side`: heads on the left side sit left of those on the right, so `min(x)` of all heads equals `min(x)` of the left ones.
+- `sjj_extract.x_parse_system__mutmut_665` - `Counter.most_common(2)` still starts with the most common element.
+- `sjj_extract.x_parse_system__mutmut_735` - (also `_856`, `_886`, `_1005`) the start value `9` / `99` of `bd` is only compared with values that are smaller anyway.
+- `sjj_extract.x_parse_system__mutmut_767` - `2 ** n` -> `2 * n`: n is 1 or 2 (flags), both give 2 and 4.
+- `sjj_extract.x_parse_system__mutmut_934` - (also `_935`, `_953`) the dot limit 15: the branch only sets `limit` for `dx < 15`, and `dx < limit` needs `dx < 15` again.
+- `sjj_extract.x_parse_system__mutmut_963` - (also `_970`) the twin penalty 50 -> 51: only compared with other events' `dx` (< 15) and the start value 99.
+- `sjj_extract.x_parse_system__mutmut_983` - the merged dot columns are integers, so `> 1.2` and `>= 1.2` agree.
+- `sjj_extract.x_parse_system__mutmut_1029` - (also `_1034`) the explicit `(3, 2)` for a triplet is what the general formula gives for n = 3.
+- `sjj_extract.x_parse_system__mutmut_1100` - `e.x - g.x` -> `e.x + g.x` as the `min` key: the same order of the events.
+- `sjjpdf.rhythm.x_check_xorder__mutmut_28` - (also `_37`) `>` -> `>=` / `<` -> `<=` in the `elif` branches: they sit behind `if ta == tb`, so equal times never get there.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_33` - (also `_36`, `_117`, `_118`, `_121`) `seq(..., hw)` without or with `None` for `hw`: `seq` does not use its `hw`.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_41` - (also `_131`, `x__combine__mutmut_44`, `x__solve_measure__mutmut_27`, `_69`, `_128`, `_137`) `hw` -> `None` for `check_xorder` / `xmap_solve` / `_combine`: none of them reads `hw`.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_54` - `(v1 and v2)` -> `(v1 or v2)`: with only one voice known and no ambiguous event every mask leaves one voice empty (`if not w1 or not w2: continue`), so no two-voice solution is added either way.
+- `sjjpdf.rhythm.x_solve_staff__mutmut_58` - `len(amb) > 1` -> `>= 1`: one ambiguous event and nothing else is a single event, which is always `distinct`.
+- `sjjpdf.rhythm.x_column_solve__mutmut_48` - `[:5]` -> `[:6]`: a sixth candidate end costs `2 * 5` for the ends it skips, exactly what the last column pays at the end for the ends after it (`2 * sum(ts[-1] < en < L)`); fuzzing several hundred big bars found no difference (the later columns only get costlier).
+- `sjjpdf.rhythm.x__solve_measure__mutmut_149` - `Lc < ts_len` -> `<=` inside the `else` of `0 if Lc == ts_len`: the equal case never gets there.
+- `sjjpdf.lyrics.x__number_lyric_rows__mutmut_3` - (also `_6`) `default=9.7` of `max()`: it only applies to an empty `words`, where `fsz` is never read.
+- `sjjpdf.lyrics.x__number_lyric_rows__mutmut_41` - (also `_51`) `else 99` -> `100`: both are far above the limit the gap is compared with.
+- `sjjpdf.rhythm.x_sanitize_voices__mutmut_9` - `e.staff == stf` -> `!=`: the loop runs over both staves, so every event is still handled with the events of its own staff.
+- `sjjpdf.rhythm.x_sanitize_voices__mutmut_15` - `placed = False` -> `None`: only tested with `not placed`.
+- `sjjpdf.song.x_build_song__mutmut_23` - `key_now = 1` at the start: the first system always sets `key_now` (`not all_measures`) before it is read.
+- `sjjpdf.song.x_build_song__mutmut_94` - `0 < mi` -> `0 <= mi`: `info['key'][(0, 0)]` is the key just stored in `key_now`, so `f != key_now` is false for bar 0.
+- `sjjpdf.song.x_build_song__mutmut_126` - `ts = None` before the loop: bar 0 always has `ts` (defaulted to 4/4) and sets it in the first iteration.
+- `sjjpdf.song.x_build_song__mutmut_234` - (also `_235`) `key_now = None` / `1` before the accidentals: bar 0 always has a key, so it is overwritten before it is read.
+- `sjjpdf.song.x_build_song__mutmut_247` - `e.staff == stf` -> `!=` in the accidental memo: both staves are walked, each with a memo of its own either way.
+- `sjj_rs.x_process_song__mutmut_255`, `sjj_rs.x_process_song__mutmut_350` - `encoding='UTF-8'` is the same codec as `'utf-8'` (codec names are case-insensitive).
+- `sjj_rs.x_process_song__mutmut_567` - `encoding='UTF-8'` is the same codec as `'utf-8'`.
+- `sjj_rs.x_process_song__mutmut_557` - `ensure_ascii=None` is falsy, the same as `False` (report json).
+- `sjj_rs.x_write_summary__mutmut_26` - `ensure_ascii=None` is falsy, the same as `False` (summary json).
+- `sjj_rs.x__stored_if_current__mutmut_15` - `encoding='UTF-8'` is the same codec as `'utf-8'`.
+- `sjj_rs.x__stored_if_current__mutmut_13` - `encoding=None` is the UTF-8 default on Linux, where mutmut runs.
+- `sjj_rs.x_write_index__mutmut_97` - the default `{'bass': 0}` is only used for a `k in ...` key test, its value is never read.
+- `sjj_rs.x_write_results__mutmut_116` - `row(r, None)` instead of `row(r, False)`: `why` is only tested for truthiness, `None` is falsy like `False`.
+- `sjj_rs.x_main__mutmut_57` - dropping `default=None` of `--gen`: argparse's default is already `None`.
+- `sjj_rs.x_main__mutmut_70` - dropping `default=None` of `--out`: argparse's default is already `None`.
+- `sjj_rs.x_main__mutmut_79` - dropping `default=None` of `--marks-root`: argparse's default is already `None`.
+- `sjj_rs.x_main__mutmut_149` - `encoding='UTF-8'` is the same codec as `'utf-8'` (summary mode report read).
+- `sjj_rs.x_main__mutmut_239` - `encoding='UTF-8'` is the same codec as `'utf-8'` (final report read).
+- `sjj_rs.x_main__mutmut_161`, `sjj_rs.x_main__mutmut_241` - `encoding='UTF-8'` is the same codec as `'utf-8'` (summary mode / final report read).
+- `sjj_rs.x_process_song__mutmut_153` - `y44 = ""` instead of `None` without audio: `y44` is only read under `if audio` (the `else` assignment only keeps linters from flagging a possibly-unbound name).
+- `sjj_rs.x_process_song__mutmut_401` - `ensure_ascii=None` is falsy, the same as `False` (report json).
+- `svg_score.x_shape_hash__mutmut_4` - `encode('UTF-8')` is the same codec as `'utf-8'`.
+- `svg_score.x_parse_styles__mutmut_12` - `st.text or 'XXXX'` only matters for a missing text, and neither `''` nor `'XXXX'` contains a CSS rule.
+- `svg_score.x_parse_svg__mutmut_122` - `<=` instead of `<` at 0.0006: no float `m[0]` has `abs(m[0] - 0.998)` exactly equal to the float 0.0006 (checked +-200 ulps around the boundary).
+- `svg_score.x_parse_svg__mutmut_128` - same for `abs(m[3] + 0.998) <= 0.0006`.
+- `svg_score.x_parse_svg__mutmut_152` - the default of `st.get('fill', ...)` is only compared with `'none'`, so any default other than `'none'` gives the same result.
+- `svg_score.x_parse_svg__mutmut_154` - the default of `st.get('fill', ...)` is only compared with `'none'`, so any default other than `'none'` gives the same result.
+- `svg_score.x_parse_svg__mutmut_157` - the default of `st.get('fill', ...)` is only compared with `'none'`, so any default other than `'none'` gives the same result.
+- `svg_score.x_parse_svg__mutmut_158` - the default of `st.get('fill', ...)` is only compared with `'none'`, so any default other than `'none'` gives the same result.
+- `svg_score.x_match_page__mutmut_32` - `+= 2` instead of `+= 1`: every vote is scaled by the same factor, so the most common offset is unchanged (the count itself is discarded).
+- `svg_score.x_match_page__mutmut_35` - `most_common(None)` followed by `[0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_match_page__mutmut_36` - `most_common(None)` / `most_common(2)` followed by `[0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_build_dictionary__mutmut_11` - `most_common(None)` followed by `[0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_build_dictionary__mutmut_12` - `most_common(2)` followed by `[0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_build_dictionary__mutmut_40` - `<= 0.05` instead of `< 0.05`: the sizes are rounded to one decimal, so their difference is 0 or about 0.1, never exactly 0.05.
+- `svg_score.x_build_dictionary__mutmut_45` - `most_common(None)` followed by `[0][0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_build_dictionary__mutmut_46` - `most_common(2)` followed by `[0][0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_build_dictionary__mutmut_50` - `most_common(None)` followed by `[0][0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.x_build_dictionary__mutmut_51` - `most_common(2)` followed by `[0][0]`: the first element is the same as with `most_common(1)`.
+- `svg_score.xǁSvgPageǁ_major_seventh__mutmut_19` - the value of `after` when there is no third glyph is only compared with `'ˆ'`, so any other placeholder gives the same result.
+- `svg_score.xǁSvgPageǁget_drawings__mutmut_97` - `c[0] in 'XXMCZXX'`: `c[0]` is one character, and M, C and Z are all still in the string
+- `svg_score.x_jwpub_svgs__mutmut_34` - `'UTF-8'` and `'utf-8'` name the same codec
+- `svg_score.x_extract_parallel__mutmut_51`, `_85` - `'UTF-8'` and `'utf-8'` name the same codec
+- `svg_score.xǁSvgPageǁget_text__mutmut_1` - the default `mode` is only compared with `'dict'`; any other string behaves the same
+- `svg_score.xǁSvgPageǁget_text__mutmut_2` - the default `mode` is only compared with `'dict'`; any other string behaves the same
+- `svg_score.x_jwpub_svgs__mutmut_20` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_21` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_23` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_24` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_26` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_27` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_29` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_jwpub_svgs__mutmut_30` - SQLite keywords, table and column names and LIKE are case-insensitive, so the changed-case query is the same
+- `svg_score.x_extract_parallel__mutmut_78` - `ensure_ascii=None` is falsy, the same as `False`
+- `svg_score.x_extract_parallel__mutmut_85` - `'UTF-8'` and `'utf-8'` name the same codec
+- `make_calibration.x__bars__mutmut_23` - the separator of the join never adds or removes a ':', so the test is the same
+- `make_calibration.x__track__mutmut_8` - `time=0` is mido's default for a meta message
+- `make_calibration.x_make_midi__mutmut_4` - `type=1` is mido's default MidiFile type
+- `make_calibration.x_make_midi__mutmut_5` - 480 is mido's default ticks_per_beat and TPB is 480
+- `make_calibration.x_tempo_map__mutmut_14` - the initial prev_tick is only read after the first pass has overwritten it
+- `make_calibration.x_render__mutmut_53` - numpy treats any negative reshape dimension (-2) as the unknown one, same as -1
+- `make_calibration.x_render__mutmut_100` - numpy treats any negative reshape dimension (-2) as the unknown one, same as -1
+- `make_calibration.x_lag_s__mutmut_22` - `mode='full'` is scipy's default for correlate
+- `make_calibration.x_lag_s__mutmut_23` - `mode='full'` is scipy's default for correlate
+- `make_calibration.x_lag_s__mutmut_34` - `mode='full'` is scipy's default for correlation_lags
+- `make_calibration.x_onset_median_s__mutmut_19` - `float('INF')` is the same value as `float('inf')`
+- `make_calibration.x_check_piece__mutmut_64` - `MAX_ONSET_MEDIAN_S * 1001` only reaches the `:.0f` message: 10.01 prints as "10" like 10.0
+- `make_calibration.x_beat_scores__mutmut_31` - the JSON written by beat_tightness is ASCII-only (json.dumps escapes), so the default encoding reads it identically
+- `make_calibration.x_beat_scores__mutmut_33` - `'UTF-8'` is the same codec as `'utf-8'`
+- `make_calibration.x_ode__mutmut_209` - the drums Part's program is never written: make_midi skips program_change on the drum channel
+- `make_calibration.x_ode__mutmut_219` - same: the drums Part's program (0 to 1) never reaches the MIDI file
+- `make_calibration.x_build__mutmut_75` - marks file is ASCII; the mutant run (WSL) has a UTF-8 default encoding
+- `make_calibration.x_build__mutmut_77` - omitted encoding falls back to the UTF-8 default of the mutant run (WSL)
+- `make_calibration.x_build__mutmut_83` - `'UTF-8'` is the same codec as `'utf-8'`
+- `make_calibration.x_build__mutmut_144` - encoding=None falls back to the UTF-8 default of the mutant run (WSL)
+- `make_calibration.x_build__mutmut_146` - omitted encoding falls back to the UTF-8 default of the mutant run (WSL)
+- `make_calibration.x_build__mutmut_161` - `'UTF-8'` is the same codec as `'utf-8'`
+- `make_calibration.x_build__mutmut_163` - encoding=None falls back to the UTF-8 default of the mutant run (WSL)
+- `make_calibration.x_build__mutmut_165` - omitted encoding falls back to the UTF-8 default of the mutant run (WSL)
+- `make_calibration.x_build__mutmut_172` - `'UTF-8'` is the same codec as `'utf-8'`
+- `make_calibration.x_elise__mutmut_122` - contrabass floor 34 vs 35 differs only for pitch class A# (34 vs 46); elise() has only A and E roots (45, 40 either way)
+- `make_calibration.x_build__mutmut_153` - `ensure_ascii=None` is falsy exactly like `False` (json.dumps only tests its truth)
+- `make_calibration.x_vector_cases__mutmut_97` - `round(x, 4)` vs `round(x, 3)`: the ref values are already ms-rounded and the added offsets have at most 2 decimals, so the sum has at most 3 decimals and both roundings give the same float
+- `beat_tightness.x_spectrum__mutmut_4` - `hop_length=None` makes librosa use its default n_fft//4, which is HOP (256)
+- `beat_tightness.x_spectrum__mutmut_7` - omitting `hop_length` gives librosa's default n_fft//4 = HOP (256)
+- `beat_tightness.x_band_rows__mutmut_9` - no FFT bin lies exactly on 2000 Hz (bin spacing 22050/1024), so `>` and `>=` agree
+- `beat_tightness.x_band_rows__mutmut_11` - no FFT bin lies exactly on 9000 Hz, so `<` and `<=` agree
+- `beat_tightness.x_features__mutmut_26` - `0.0` vs `1.0` for `ref` only applies when `S.size == 0`; then `Pb / ref` and `zeros_like(Pb)` are both empty
+- `beat_tightness.x_features__mutmut_29` - `(ref > 0) or True`: with `ref == 0` the log-flux becomes inf/nan instead of zeros, but every later step (no strong peak, `ac[0] > 0` false) still yields rate/stick/regularity 0.0
+- `beat_tightness.x_features__mutmut_34` - `ref >= 0` differs from `ref > 0` only at `ref == 0` (the 99th percentile of a magnitude is never negative), same degenerate case as mutmut_29
+- `beat_tightness.x_features__mutmut_49` - `np.diff(lp)` defaults to `axis=-1`, which is `axis=1` for the 2-D `lp`
+- `beat_tightness.x_features__mutmut_63` - `(nz.size) or True`: with no non-zero frame `np.median([])` is nan, `loud > nan` is all False, same as `np.zeros(..., bool)`
+- `beat_tightness.x_features__mutmut_69` - `np.zeros(len(loud), None)` has float dtype; `active` is only summed (0) in that branch, which returns early
+- `beat_tightness.x_features__mutmut_71` - `np.zeros(len(loud), )` has float dtype; same as mutmut_69
+- `beat_tightness.x_features__mutmut_100` - `(len(pk)) or True`: with no peaks `pk[flux[pk] > ...]` indexes an empty array and gives an empty array, same as `pk`
+- `beat_tightness.x_drums_stem__mutmut_39` - the `np.clip(y, -1, 1)` bounds only matter before the FLAC write, and soundfile clips out-of-range floats to full scale itself, so the stored samples are identical
+- `beat_tightness.x_drums_stem__mutmut_40` - the `np.clip(y, -1, 1)` bounds only matter before the FLAC write, and soundfile clips out-of-range floats to full scale itself, so the stored samples are identical
+- `beat_tightness.x_drums_stem__mutmut_45` - the `np.clip(y, -1, 1)` bounds only matter before the FLAC write, and soundfile clips out-of-range floats to full scale itself, so the stored samples are identical
+- `beat_tightness.x_drums_stem__mutmut_46` - the `np.clip(y, -1, 1)` bounds only matter before the FLAC write, and soundfile clips out-of-range floats to full scale itself, so the stored samples are identical
+- `beat_tightness.x_drums_stem__mutmut_48` - `subtype='pcm_24'`: soundfile upper-cases the subtype name, same file
+- `beat_tightness.x_song_scores__mutmut_19` - `round(score, 2)` vs `round(score, 1)`: the score read back is already rounded to 1 decimal by `evaluate`, so a second rounding to 2 decimals changes nothing.
+- `beat_tightness.x_write_song_scores__mutmut_33` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_write_song_scores__mutmut_35` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_write_song_scores__mutmut_39` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_write_song_scores__mutmut_41` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_write_song_scores__mutmut_43` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_load_song_scores__mutmut_3` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_load_song_scores__mutmut_7` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_mp3_sha256__mutmut_13` - the read chunk size only changes how the file is split into hash blocks; the sha256 digest is the same
+- `beat_tightness.x_mp3_sha256__mutmut_15` - the read chunk size only changes how the file is split into hash blocks; the sha256 digest is the same
+- `beat_tightness.x_mp3_sha256__mutmut_16` - the read chunk size only changes how the file is split into hash blocks; the sha256 digest is the same
+- `beat_tightness.x_analyze_song__mutmut_42` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_analyze_song__mutmut_44` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_analyze_song__mutmut_53` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_main__mutmut_231` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_main__mutmut_233` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_main__mutmut_246` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `beat_tightness.x_main__mutmut_248` - text encoding of ASCII-only JSON (json.dumps escapes non-ASCII) on a UTF-8 platform: None / 'UTF-8' read and write the same bytes
+- `make_projects.x_ascii_sort__mutmut_12` - `'ASCII'` vs `'ascii'`: Python codec names are case-insensitive, identical behaviour.
+- `make_projects.x_make_project__mutmut_25` - the second element of the default span `[[20.0, 0]]` is never read (only `spans[0][0]`).
+- `make_projects.x_write_project__mutmut_110` - `ensure_ascii=None` is falsy, same as False: identical output.
+- `make_projects.x_write_project__mutmut_118` - text encoding of the comparison read on a UTF-8 platform (WSL): None reads the same text as 'utf-8'.
+- `make_projects.x_write_project__mutmut_120` - `'UTF-8'` vs `'utf-8'`: codec names are case-insensitive.
+- `make_projects.x_write_project__mutmut_123` - text encoding of the write on a UTF-8 platform (WSL): None writes the same bytes as 'utf-8'.
+- `make_projects.x_write_project__mutmut_125` - same as _123: the default encoding is UTF-8 on the mutation platform.
+- `make_projects.x_write_project__mutmut_127` - `'UTF-8'` vs `'utf-8'`: codec names are case-insensitive.
+- `make_projects.x_make_project__mutmut_122` - `folder / ''` is `folder`; blue is the only colour with an empty `sub`, the others have a truthy `sub` anyway.
+- `make_projects.x_main__mutmut_30` - removing `default=None` from `--data`: argparse's default is already None.
+- `make_all.x_step_extract__mutmut_13` - `or True`: `Path.glob` on a missing folder yields nothing, so the count is 0 either way.
+- `make_all.x_lead_numbers__mutmut_6` - `song_numbers(songs, None)`: `total` is only used when `args` is empty, and that case returns earlier.
+- `make_all.x_lead_numbers__mutmut_11` - same as _6 (`total` 1 instead of 0 is never used).
+- `make_all.x_step_leadsheets__mutmut_58` - `or True`: `Path.glob` on a missing folder yields nothing, so `have` is empty either way.
+- `make_all.x_beat_python__mutmut_16` - `ROOT / p` with an absolute `p` is `p` (pathlib drops the left side), so the condition changes nothing.
+- `make_all.x_main__mutmut_80` - `song_numbers(a.songs, None)`: that branch runs only with non-empty `a.songs`, where `total` is never used.
+- `jwpub_paragraph_notes.x_fallback_markers__mutmut_36` - the default duration of a language without the song only matters together with its default empty marker list, and `if mk and ...` already rejects an empty list.
+- `jwpub_paragraph_notes.x_paragraph_notes__mutmut_12` - `markers_lang = ""` instead of `None`: it is only read as `if markers_lang:`, where both are false.
+- `jwpub_paragraph_notes.x_paragraph_notes__mutmut_324` - dropping the `None` default of `next(...)` for `first_bar`: `bars_spanned[0]` comes from `song.measures` itself, so a measure with that `orig` always exists and the default is never used.
+- `jwpub_paragraph_notes.x_cached_paragraph_notes__mutmut_36` - `ensure_ascii=None` is falsy, exactly like `False`, so `json.dumps` output is identical.
+- `jwpub_paragraph_notes.x__write_one__mutmut_38` - 'UTF-8' is the same codec as 'utf-8'; no output differs
+- `svg_lead.x_staff_bands__mutmut_10` - `'XXMLXX'` instead of `'ML'`: `parse_path` only emits the commands M, L, C, Z, and for those single letters the two substring tests agree.
+- `svg_lead.x_staff_bands__mutmut_77` - `<= 0.3` instead of `< 0.3`: the spacing differences are differences of floats on a grid far coarser than that of the float 0.3, so they can never equal it exactly.
+- `svg_lead.x_raster_outline__mutmut_13` - `or 2.0` instead of `or 1.0` only applies when the box has no extent; then every `x - x0` / `y - y0` is 0, so the scale never changes a coordinate.
+- `svg_lead.x_raster_outline__mutmut_49` - `range(9)` adds the t = 0 point, a duplicate of the curve's start point; a repeated vertex does not change the filled polygon.
+- `svg_lead.x_raster_outline__mutmut_118` - `Image.new(..., None)` and `Image.new(..., )` (mutmut_121) both give the default black (0) background, same as the explicit 0.
+- `svg_lead.x_raster_outline__mutmut_121` - see mutmut_118: the default colour of `Image.new` is 0.
+- `svg_lead.x_raster_outline__mutmut_137` - `fill=2` in a 1-bit image: any non-zero fill value is a set pixel, same as 1.
+- `svg_lead.x_raster_outline__mutmut_141` - `np.asarray(im, None)` keeps the dtype PIL gives for a 1-bit image (bool), same as passing `bool`.
+- `svg_lead.x_raster_outline__mutmut_143` - `np.asarray(im, )` is the same call with the default dtype, which is bool for a 1-bit image.
+- `jwpub_paragraph_notes.x__write_one__mutmut_30` - `ensure_ascii=None` is falsy, exactly like `False`, so `json.dumps` output is identical.
+- `svg_lead.x_align__mutmut_9` - `D` gets one extra (never read) row: only rows 0..n are indexed.
+- `svg_lead.x_align__mutmut_15` - `C1` gets one extra (never read) row: only rows 0..n are indexed.
+- `svg_lead.x_align__mutmut_21` - `C2` gets one extra (never read) row: only rows 0..n are indexed.
+- `svg_lead.x_align__mutmut_25` - `D[0] = 0.0` is redundant (`np.zeros`); `D[1] = 0.0` is overwritten by the first loop pass.
+- `svg_lead.x_align__mutmut_76` - at `jj == 0` `C1[i, 0]` is `inf`, so the difference is never below 1e-9 anyway.
+- `svg_lead.x_align__mutmut_80` - differs only when `|D - C1|` is exactly 1e-9 in floating point; the costs are sums of fixed constants and 0/1 values, so no input produces that.
+- `svg_lead.x_align__mutmut_94` - same as mutmut_80 for `|D - C2|`.
+- `svg_lead.x_fix_digit_one__mutmut_41` - `(e['font'] or '')` vs `or 'XXXX'`: both strings fail `startswith(('Serif', 'Caladea'))`, so a missing font is skipped either way.
+- `leadsheet_pdf_check.x_download__mutmut_27` - `.get('PDF', None)` instead of `[]`: only `not files` is tested, None and [] behave the same.
+- `leadsheet_pdf_check.x_download__mutmut_29` - `.get('PDF', )` defaults to None: same as above.
+- `leadsheet_pdf_check.x_pdf_facts__mutmut_10` - `staff` default 0.0 vs 1.0 is only reached when every horizontal line has width 0, and then `w <= staff + 0.1` skips each of them either way (an empty `h` never reads `staff`)
+- `leadsheet_pdf_check.x_xml_facts__mutmut_16` - the default `XXXX` of an ending number has no digits, so `re.findall` gives [] exactly as for the empty string
+- `leadsheet_pdf_check.x_main__mutmut_49` - `--gen` without `default=None`: argparse's default is None anyway.
+- `leadsheet_pdf_check.x_main__mutmut_58` - `--config` without `default=None`: argparse's default is None anyway.
+- `sjjrs.audio.x_rocksmith_ogg__mutmut_8` - `shift > 0` vs `>= 0`: at shift 0 both branches give the unchanged signal (zero columns prepended / `y[:, 0:]`)
+- `sjjrs.audio.x_rocksmith_ogg__mutmut_35` - `range(1, retries + 2)`: the loop raises at `attempt == retries`, so the extra iteration is never reached
+- `sjjrs.audio.x__tone__mutmut_39` - `dur <= 6.0`: at dur 6.0 the release factor `(dur + release - k) / release` is >= 1 for every sample (n is capped at 6 s), so clip gives 1 anyway
+- `sjjrs.audio.x__tone__mutmut_40` - `dur < 7.0`: for dur in [6, 7) the capped length (6 s) keeps `(dur + release - k) / release` >= 1, so the release factor is 1 anyway
+- `sjjrs.audio.x__tone__mutmut_44` - `np.clip(..., None, 1)`: k < dur + release for every sample, so the value is always > 0 and the lower bound never acts
+- `sjjgui.requirements.x_find_wwise__mutmut_15` - `best[0]` and `best[1]` are always None together (a best is only set with a truthy version), so testing either gives the same result.
+- `sjjrs.rsxml.x_perf_bars__mutmut_46` - `1e-6` → `.000001` is the same float literal
+- `sjjrs.rsxml.x_perf_bars__mutmut_110` - `1e-6` → `.000001` is the same float literal
+- `sjjrs.rsxml.x_perf_bars__mutmut_63` - `<= 1e-6` on `abs(sum - B)`: needs a float difference of exactly 1e-6, which float arithmetic near B cannot produce (1e-6 is not a multiple of ulp(B))
+- `sjjrs.rsxml.x_perf_bars__mutmut_78` - `<= 1e-6` on the position gap: same exact-float-equality argument as mutmut_63
+- `sjjrs.rsxml.xǁTimelineǁbar_start_after__mutmut_8` - `>= 1e-6`: needs `abs(bar_pos - pos)` to equal the float 1e-6 exactly, not producible with float positions
+- `sjjrs.rsxml.x__anchors__mutmut_43` - `lo < cur` → `lo <= cur`: with `lo == cur` and the window not holding the span, `hi > cur + 3`, so the candidate range is empty and the single fallback `lo` is used; `default` is never looked at
+- `sjjrs.rsxml.x__anchors__mutmut_49` - `default` in the non-"under the window" branch (49, 50, 52, 53, 54): it is always at or below the lowest candidate (`max(1, hi - 3)`), so the closest-to-default tie-break picks the lowest candidate whatever the exact value
+- `sjjrs.rsxml.x__anchors__mutmut_50` - see mutmut_49 (`or True`: `hi - 3 <= 1` for `hi <= 4`, so `max(1, ..)` is 1 either way)
+- `sjjrs.rsxml.x__anchors__mutmut_52` - see mutmut_49 (`hi - 4` is still below the lowest candidate)
+- `sjjrs.rsxml.x__anchors__mutmut_53` - see mutmut_49 (`hi >= 4`: `hi == 4` gives `max(1, 1)` either way)
+- `sjjrs.rsxml.x__anchors__mutmut_54` - see mutmut_49 (`hi > 5`: `hi == 5` gives default 1, lowest candidate is 2, same pick)
+- `sjjrs.rsxml.x__anchors__mutmut_57` - `n = 1` in `run`: every candidate holds the current span, so skipping its check changes no count (only the non-holding single fallback candidate differs, and it has no rivals)
+- `sjjrs.rsxml.x__anchors__mutmut_81` - `hi - 4` in the candidate range: the extra candidate holds nothing (run 0) and only appears when the range was empty with `hi == lo + 4`, where it equals the fallback `lo`
+- `sjjrs.rsxml.x__structure__mutmut_84` - `first = None`: only tested for truthiness
+- `sjjrs.rsxml.x_instrument_xml__mutmut_114` - `a <= reg.b` in the region test: a region starting at the segment end gets `s_t == e_t`, so the strike window `[s_t - 1e-6, e_t - 1e-6)` is empty and the region is skipped anyway
+- `sjjrs.rsxml.x_instrument_xml__mutmut_165` - `>=` in the hand-shape overlap clamp: with equal end and next start the assignment changes nothing
+- `sjjrs.spectro.x_spectrogram__mutmut_3` - `dtype=None` in `np.asarray(x, ...)`: the signal stays float64 instead of float32, only the precision of the spectrum changes (below the 8-bit colour rounding)
+- `sjjrs.spectro.x_spectrogram__mutmut_5` - `np.asarray(x, )` without dtype: same as above, float precision only
+- `sjjrs.spectro.x_spectrogram__mutmut_37` - `.astype(None)` of the Hann window: float64 instead of float32, precision only
+- `sjjrs.spectro.x_spectrogram__mutmut_83` - `dtype=None` of the `db` buffer: float64 instead of float32, precision only
+- `sjjrs.spectro.x_spectrogram__mutmut_85` - `np.empty((frames, ROWS), )` without dtype: float64 buffer, precision only
+- `sjjrs.spectro.x_spectrogram__mutmut_91` - `range(0, frames, )` without the chunk step: step 1 recomputes overlapping chunks that write the same values, only slower
+- `sjjrs.spectro.x_spectrogram__mutmut_97` - `rfft` without `axis=1`: the default axis is -1, the same axis for a 2-D array
+- `sjjrs.spectro.x_spectrogram__mutmut_132` - `np.clip(..., 0, None)`: `v` is at most 1 (the maximum maps to 1 up to float rounding, absorbed by the rounding to 0..255)
+- `sjjrs.spectro.x_spectrogram__mutmut_140` - `np.clip(..., 0, 2)`: same as above, `v` never exceeds 1
+- `sjjrs.arrange.x_chord_bass_notes__mutmut_8` - `chord_timeline(song, None)`: `simple` is only tested for truthiness, None and False behave the same
+- `sjjrs.arrange.x__melody_stops__mutmut_11` - `chord_timeline(song, None)`: same, None is falsy like False
+- `sjjrs.arrange.x_wants_drop_d__mutmut_5` - `folded_count(song, -12, None, ...)`: `drop_d` is only tested for truthiness
+- `sjjrs.arrange.x_wants_drop_d__mutmut_1` - `max_fret=18` default: the difference of the two folded counts only counts notes between the drop D and the standard low string, which are far below the top fret in both
+- `sjjrs.arrange.x__melody_stops__mutmut_40` - `starts.get(t, None)`: `t` comes from melody_events, so it is always a key of `starts`, the default is never used
+- `sjjrs.arrange.x__melody_stops__mutmut_42` - `starts.get(t)` without default: same, the key is always there
+- `sjjrs.arrange.x__lead_sheet_under__mutmut_10` - `spec.root % 13`: the root is a pitch class 0..11, so `% 13` and `% 12` give the same value
+- `sjjrs.arrange.x_melody_shift__mutmut_2` - counting 2 per outside group: the key `(out(s), s)` only compares, doubling keeps the order
+- `sjjrs.arrange.x_melody_shift__mutmut_25` - `range(0, -62, -12)`: the same shifts 0..-60 as `-61`
+- `sjjrs.arrange.x_build_bass__mutmut_117` - `shape = ""` instead of `None`: always overwritten for `len(ps) > 1`, and a single note takes the `len(ps) < 2` branch either way
+- `sjjrs.arrange.x_build_bass__mutmut_118` - `len(ps) >= 1`: a single pitch ends as the same single note whatever `double_stop_shape` returns
+- `sjjrs.arrange.x_build_bass__mutmut_129` - `len(ps) >= 2`: trimming a pair to one pitch (first of `ps[:-1]`, last of `ps[1:]`) gives the same note as the fallback below
+- `sjjrs.arrange.x_build_bass__mutmut_147` - `ps[ref:]` always: for a non-melody `ref` is 0 and only `ps[ref]` (= `ps[0]`) is used afterwards
+- `sjjrs.arrange.x_build_bass__mutmut_148` - `ps[:2]`: only `ps[0]` is used afterwards, same as `ps[:1]`
+- `sjjrs.arrange.x_build_bass__mutmut_149` - `shape is None and len(ps) < 2`: after the block `shape is None` implies one pitch left and a shape implies two or more, so `or` and `and` agree
+- `sjjrs.arrange.x_build_walk__mutmut_1` - default `max_fret=18`: the walking line stays below pitch 47, no fret above 17 is ever chosen
+- `sjjrs.arrange.x_build_walk__mutmut_3` - `bass_open(None)`: `drop_d` is only tested for truth, `None` and `False` agree
+- `sjjrs.arrange.x_build_walk__mutmut_7` - `chord_timeline(song, None)`: `simple` is only tested for truth
+- `sjjrs.arrange.x_build_walk__mutmut_42` - fifth default `None`: a chord spec always has its fifth (6, 7 or 8) among the tones, the default is never used
+- `sjjrs.arrange.x_build_walk__mutmut_44` - `next(...)` without default: same, never exhausted
+- `sjjrs.arrange.x_build_walk__mutmut_52` - fifth default `8`: same, never used
+- `sjjrs.arrange.x_build_walk__mutmut_90` - `nxt >= root`: the next bass differs from this one as a pitch class, so the two walk pitches are never equal
+- `sjjrs.arrange.x_bass_parts__mutmut_20` - `wants_drop_d(song, )` (limit 17): the gain is a difference of two fold counts that both count the notes above the highest fret alike, so the limit cancels out
+- `sjjrs.arrange.x_bass_parts__mutmut_38` - `max(2, events)`: `folded` is an integer, so `folded <= 0.3 * n` holds only for 0 for both n = 1 and n = 2
+- `sjjrs.arrange.x_strum_times__mutmut_26` - `a <= b`: a beat on a slash's start is dropped here but added back as a slash start (`s < a < e` holds for it)
+- `sjjrs.arrange.x_strum_times__mutmut_30` - `s <= a`: a slash starting at `s` adds `s`, which is in the set already
+- `sjjrs.arrange.x_build_rhythm__mutmut_23` - weights subtracted: every weight is negated, and `best_capo` divides by the (negated) total, so the costs are the same
+- `sjjrs.arrange.x_power_shape__mutmut_14` - `on_e < on_a + 1`: `on_e - on_a` is 5 or -7 (mod 12), never 1
+- `sjjrs.arrange.x_power_shape__mutmut_15` - `on_a - 1`: the difference is 5 or -7, so the comparison gives the same answer
+- `sjjrs.arrange.x_power_shape__mutmut_16` - `on_a + 2`: same, the difference is 5 or -7
+- `sjjrs.arrange.x_power_shape__mutmut_38` - `fingers[s:s - 3]`: for s = 0 or 1 on six strings `[s:s-3]` is the same three slots as `[s:s+3]`
+- `sjjrs.arrange.x_build_rhythm_power__mutmut_3` - `chord_timeline(song, None)`: only truthiness of `simple` is used
+- `sjjrs.arrange.x_build_rhythm_finger__mutmut_4` - `chord_timeline(song, None)`: only truthiness of `simple` is used
+- `sjjrs.arrange.x_build_rhythm_finger__mutmut_10` - `build_rhythm(song, None, ...)`: only truthiness of `simple` is used
+- `sjjrs.arrange.x_build_rhythm_finger__mutmut_97` - `s <= g[0]`: a grid point at `s` fails the `g[0] > s + pl / (2 * g[3])` test anyway
+- `sjjrs.arrange.x_build_rhythm_finger__mutmut_115` - `nb in FINGER_PATTERNS and False`: for nb = 2, 3, 4 the divisibility fallback picks the same pattern
+- `build_dlc.x_main__mutmut_30` - `--data` without `default=None`: argparse default is None anyway
+- `build_dlc.x_main__mutmut_65` - `--dlc-subdir` without `default=None`: argparse default is None anyway
+- `build_dlc.x_main__mutmut_92` - `--jobs` without `default=None`: argparse default is None anyway
+- `build_dlc.x_main__mutmut_88` - `--jobs` with `type=None`: the value is only used as `str(jobs)`, same text as for an int
+- `build_dlc.x_main__mutmut_91` - `--jobs` without `type=int`: same, only `str(jobs)` is used
+- `build_dlc.x_main__mutmut_19` - default platform `['PC']` instead of `['pc']`: parse_platforms lowercases every name
+- `sjjrs.arrange.x_beat_times__mutmut_25` - `t += pl` in the pickup loop: never ends (t only grows), so the run dies with a segfault/out-of-memory instead of a failed assertion; every pickup test already hits it
+- `svg_lead_text.x_split_chord__mutmut_4` - `range(len(token))` instead of `range(1, len(token))`: at i=0 `token[0:]` is the whole token, which already failed `CHORD.match` before the loop
+- `svg_lead_text.x_chord_systems__mutmut_20` - sort key `-2` instead of `-1` for the None group: keys of the other groups are >= 0, so the order is the same
+- `svg_lead_text.x_paragraph_found__mutmut_22` - `range(len(par))` instead of `range(1, len(par))`: k=0 only finds what k=len(row) (or the whole-paragraph-in-one-row check) already finds
+- `verse_check_report.x_system_crop__mutmut_78` - `Image.new('RGBA', size, None)`: PIL treats a missing colour as 0, i.e. the same transparent (0,0,0,0) image
+- `verse_check_report.x_system_crop__mutmut_81` - `Image.new('RGBA', size)` without colour: the default colour is 0, the same transparent image
+- `verse_check_report.x_system_crop__mutmut_84` - shade base colour (1,0,0,0): alpha stays 0, and alpha_composite ignores the colour of a fully transparent pixel
+- `verse_check_report.x_system_crop__mutmut_85` - shade base colour (0,1,0,0): alpha stays 0, so the composite is unchanged
+- `verse_check_report.x_system_crop__mutmut_86` - shade base colour (0,0,1,0): alpha stays 0, so the composite is unchanged
+- `svg_lead_text.x_paragraph_found__mutmut_18` - `range(len(par))` instead of `range(1, len(par))`: k=0 only finds what k=len(row) (or the whole-paragraph-in-one-row check) already finds
+- `verse_check_report.x_system_crop__mutmut_102` - fill red 256 instead of 255: ImageDraw clips channel values to 8 bit, so the pixel is identical
+- `verse_check_report.x_system_crop__mutmut_109` - outline alpha 256 instead of 255: clipped to 255 by ImageDraw, identical pixel
+- `svg_lead_text.x_paragraph_found__mutmut_16` - `range(len(par))` instead of `range(1, len(par))`: k=0 only finds what k=len(row) (or the whole-paragraph-in-one-row check) already finds
+- `check_verse_notes.x_midi__mutmut_26` - `STEP.rindex` instead of `STEP.index`: the seven letters of `STEP` are unique, so both return the same position.
+- `tap_marker.x_trace_report__mutmut_9` - `dtype=None` instead of `dtype=float`: rows are always numbers, so the arrays, percentiles and text are identical
+- `tap_marker.x_trace_report__mutmut_11` - `np.array(c)` without `dtype=float`: same as mutmut_9
+- `tap_marker.xǁTapPlayerǁ_mix_click__mutmut_3` - `trig = -2` instead of `-1`: `trig` is only compared with 0, so any negative value means "no tap in this block"
+- `tap_marker.x_load_song__mutmut_35` - `dtype=None` in `ascontiguousarray`: `sf.read(..., dtype='float32')` already gives float32 and its mean is float32
+- `tap_marker.x_load_song__mutmut_37` - no `dtype` in `ascontiguousarray`: same as mutmut_35
+- `check_rs.x_check_instrument__mutmut_21` - `split('_', )[1]` vs `split('_', 1)[1]`: `kind` is only used with `startswith('bass')`, and the second token starts with 'bass' exactly when the rest after the first underscore does
+- `check_rs.x_check_instrument__mutmut_24` - `split('_', 2)[1]` vs `split('_', 1)[1]`: same reason (only `startswith('bass')` is used)
+- `sjjrs.textmatch.x__blocks_to_ranges__mutmut_4` - `autojunk=None` vs `autojunk=False`: difflib only tests the flag's truthiness
+- `sjjrs.textmatch.x_in_order__mutmut_22` - default `(1, -1)` instead of `(0, -1)` for a range without predecessor: every chain length is shifted by the same 1, so the comparison between chains (and the tie-break by index) is unchanged
+- `sjjrs.textmatch.x_in_order__mutmut_14` - same as `_22` after the dict rewrite of `in_order`: default `(1, -1)` shifts every chain length by 1
+- `sjjrs.textmatch.x_in_order__mutmut_19` - same as `_27` after the rewrite: `best[i] = n + 2`
+- `sjjrs.textmatch.x_in_order__mutmut_27` - `best[i] = n + 2`: chain length k becomes 2k, still strictly monotonic in k, so the longest chain and the tie-breaks are unchanged
+- `tap_marker.x_trace_report__mutmut_50` - `c[i] != c[i - 2]` instead of `c[i - 1]`: with the second clause `c[i-1] != c[i-2]` the condition is true for exactly the same triples (if c[i-1]==c[i-2] then both first clauses agree; otherwise the second clause is already true)
+- `sjjrs.textmatch.x_repair_order__mutmut_25` - `j - 1 < len(out)` only lets j run past the end; the slices and the zip truncate, so the result is the same
+- `sjjrs.textmatch.x_repair_order__mutmut_27` - `j + 1 <= len(out)` only lets j run one past the end; slices and zip truncate, same result
+- `sjjrs.textmatch.x_repair_order__mutmut_38` - `a >= 0`: at a == 0 `(a - 1) in ok` is `-1 in ok`, always false
+- `sjjrs.textmatch.x_repair_order__mutmut_78` - `repair=None` is falsy like `False`
+- `sjjrs.textmatch.x_repair_order__mutmut_94` - `range(a, j + 2)` is cut to the length of `sub` by zip
+- `sjjrs.textmatch.x_repair_order__mutmut_104` - `i = j + 2` only skips index j + 1, a consistent segment the loop would skip anyway
+- `sjjrs.textmatch.x_match_paragraph_with_borrow__mutmut_74` - `sorted(kept, key=None)` orders by the whole tuple instead of the start; `kept` comes from a set, so words with the same start are in arbitrary order anyway and no test can depend on it
+- `sjjrs.textmatch.x_match_paragraph_with_borrow__mutmut_76` - `sorted(kept, )` is the same as `key=None` (see mutmut_74)
+- `sjjrs.score.x_pulse_length__mutmut_21` - `ts[0] > 4` vs `> 3`: a numerator divisible by 3 is either 3 or at least 6, so no value lies between
+- `sjjrs.score.x_locate_song__mutmut_22` - `'UTF-8'` is the same codec as `'utf-8'` (names are case-insensitive)
+- `sjjrs.score.xǁSongScoreǁ_build__mutmut_57` - a `bar.Repeat` always has a `times` attribute, so the `getattr` default is never used
+- `sjjrs.score.xǁSongScoreǁ_build__mutmut_88` - a `SystemLayout` always has `isNew`, the `getattr` default is never used
+- `sjjrs.score.xǁSongScoreǁ_build__mutmut_91` - same: the `getattr` default is never used
+- `sjjrs.score.xǁSongScoreǁ_build__mutmut_95` - same: the `getattr` default is never used
+- `sjjrs.score.xǁSongScoreǁ_build__mutmut_153` - `continue` vs `break` on an empty part: the left hand is the last staff of the loop, and the right hand is never empty
+- `sjjrs.score.xǁSongScoreǁ_read_measure__mutmut_71` - the `next()` default only matters when no tie is found, and then `tkey` is not in `open_ties` either way (prev is None)
+- `sjjrs.score.xǁSongScoreǁ_read_measure__mutmut_100` - `prev.end == start` always holds on the other branch, so `max(prev.end, end)` equals `end` there
+- `sjjrs.score.xǁSongScoreǁ_read_measure__mutmut_135` - same as 141 (the mutant numbering shifted after the simplification): `ly.number or 1` never takes the default
+- `sjjrs.score.xǁSongScoreǁ_read_measure__mutmut_141` - music21 always numbers a lyric, `ly.number or 1` never takes the default
+- `sjjrs.score.xǁSongScoreǁ_read_measure__mutmut_143` - music21 always sets `ly.syllabic`, the `or 'single'` default is never used
+- `sjjrs.score.xǁSongScoreǁ_read_measure__mutmut_144` - same: the `or 'single'` default is never used
+- `sjjrs.jwpub_align.x_book_names__mutmut_12` - `'UTF-8'` is an alias of `'utf-8'`, same decoding
+- `sjjrs.jwpub_align.x_load_manifest_markers__mutmut_8` - `'UTF-8'` is an alias of `'utf-8'`, same decoding
+- `sjjrs.jwpub_align.x_book_names__mutmut_18` - SQLite keywords and identifiers are case-insensitive, same query result
+- `sjjrs.jwpub_align.x_book_names__mutmut_19` - SQLite keywords and identifiers are case-insensitive, same query result
+- `download_mp3.x_main__mutmut_230` - `ensure_ascii=None` is falsy, json.dumps behaves exactly like `ensure_ascii=False`
+- `sjjrs.taps.x_load_taps__mutmut_9` - `n` only reaches the text of a ValueError that `load_taps` swallows when the reference does not fit either, then re-raises its own error
+- `make_release.x_references__mutmut_79` - `range(1, len(parts) + 2)`: the extra index `len(parts)+1` slices `parts[:len+1]`, the same list as `parts[:len]`, so it only repeats an already added module.
+- `compare_editions.x_measure_events__mutmut_24` - `getattr(el, 'tie', )` is `getattr(el, 'tie')`; Note, Rest and Chord all have a `tie` attribute (None), so the default is never used.
+- `compare_editions.x_compare_song__mutmut_37` - `measure_events(ma, None)`: `with_voice` is only tested for truthiness, None and False behave alike.
+- `compare_editions.x_compare_song__mutmut_42` - same as mutmut_37, for the second edition.
+- `sjjrs.lyrics.x_song_markers__mutmut_29` - the default tuple's duration is never read; only its empty list (index 1) is used.
+- `sjjrs.lyrics.x_song_markers__mutmut_55` - the default duration matters only when `own` is non-empty, and the default list is empty.
+- `sjjrs.lyrics.x_song_markers__mutmut_83` - the default duration matters only when `mk` is non-empty, and the default list is empty.
+- `compare_editions.x_main__mutmut_82` - `ensure_ascii=None` is falsy, exactly like `False`: json.dumps only tests its truthiness.
+- `sjjrs.tapsync.x_intro_segment__mutmut_22` - measures have distinct starts, so two candidates never have the same `q_len`; `>` and `>=` pick the same one.
+- `sjjrs.tapsync.x__knot_times__mutmut_26` - at `p == kp[0]` the extrapolation `kt[0] - 0 * spq` equals the interpolated `kt[0]`.
+- `sjjrs.tapsync.x__knot_times__mutmut_39` - at `p == kp[-1]` the extrapolation `kt[-1] + 0 * spq` equals the interpolated `kt[-1]`.
+- `sjjrs.tapsync.x_plan_from_taps__mutmut_250` - the grid positions come out of `grid_positions` already rounded to 6 digits, rounding them to 7 changes nothing (the whole `round` was removed as redundant; this mutant no longer exists).
+- `sjjrs.tapsync.x_intro_segment__mutmut_20` - the former mutmut_22 renumbered after the redundant check was removed: `>` and `>=` differ only for equal `q_len`, i.e. equal measure starts, and then `best` is the same tuple either way.
+- `sjjrs.sourcecache.x_write__mutmut_14` - `ensure_ascii=None` is falsy exactly like `False` in json.dumps (only truthiness is tested), so the output is identical.
+- `find_suspects.x_main__mutmut_49` - `ensure_ascii=None` is falsy exactly like `False` in json.dumps, so the output is identical.
+- `sjjrs.plan.xǁPlanǁtime_at__mutmut_14` - at `p == pos[0]` the extrapolation `times[0] + 0 * sl` equals the interpolated `times[0]`.
+- `sjjrs.plan.xǁPlanǁtime_at__mutmut_15` - for `pos[0] <= p < pos[1]` the extrapolation with the first interval's slope is the same straight line that `np.interp` follows there.
+- `sjjrs.plan.xǁPlanǁtime_at__mutmut_16` - at `p == pos[-1]` the extrapolation `times[-1] + 0 * sh` equals the interpolated `times[-1]`.
+- `sjjrs.plan.xǁPlanǁtime_at__mutmut_53` - `sh <= 1e-3` differs from `sh < 1e-3` only at `sh == 1e-3`, where the assignment `sh = 1e-3` changes nothing.
+- `sjjrs.plan.x_grid_positions__mutmut_5` - with `- 1e-9` the last whole quarter of an exactly whole length is left out of the range, but the segment's end `pos + length` appended right after is the same point (after the 6-digit rounding).
+- `sjjrs.song_fixes.x_equal_chunks__mutmut_8` - the default text `'XXXX'` does not match the verse-number pattern, exactly like `''`.
+- `sjjrs.song_fixes.x_plan_156__mutmut_71` - `VersePlan(..., verse_3, )` leaves `q_hi` at its default `None`, the value passed explicitly.
+- `score2bass.x_assign_frets__mutmut_21` - `static(0)` is `0` either way: the `else` branch gives `0.15 * 0 + 0 = 0`.
+- `score2bass.x_assign_frets__mutmut_62` - in the extra pass over layer 0 the only changed `worst` entries are open-string candidates (0 -> 0.3, the self move), and every move out of an open string already costs at least 0.3, so `max(w, move)` is unchanged.
+- `sjjrs.taphash.x_sha256__mutmut_13` - `fh.read(None)` reads the whole file at once; the digest is the same, only the memory use differs.
+- `sjjrs.taphash.x_sha256__mutmut_15` - the read chunk size (2 MiB) only changes how the file is fed to the hash, not the digest.
+- `sjjrs.taphash.x_sha256__mutmut_16` - the read chunk size (2 MiB) only changes how the file is fed to the hash, not the digest.
+- `sjjpdf.lyrics.x_attach_text__mutmut_3` - the `max(..., default=...)` default only matters for an empty `sys_meta`, and then the loop that reads `total_nverses` never runs.
+- `sjjpdf.lyrics.x_attach_text__mutmut_9` - the `max(..., default=...)` default only matters for an empty `sys_meta`, and then the loop that reads `total_nverses` never runs.
+- `sjjpdf.lyrics.x_attach_text__mutmut_39` - `total_nverses > 1` -> `>= 1`: `prev_k > 1` (an earlier system with several rows) already forces `total_nverses >= 2`.
+- `sjjpdf.lyrics.x_attach_text__mutmut_60` - the 0.01 -> 1.01 tolerance of the row lookup: rows are clustered at least 0.35 * font size (about 3.4 pt) apart and every word's rounded y is itself a member of its row, so no other row is ever within 1.01.
+- `sjjpdf.lyrics.x_attach_text__mutmut_71` - the 0.01 -> 1.01 tolerance of the row lookup: rows are clustered at least 0.35 * font size (about 3.4 pt) apart and every word's rounded y is itself a member of its row, so no other row is ever within 1.01.
+- `sjjpdf.lyrics.x_attach_text__mutmut_61` - `<=` -> `<` on a row lookup bound that is the 0.01 tolerance away from the word's own rounded y: the word is never exactly on the bound.
+- `sjjpdf.lyrics.x_attach_text__mutmut_67` - `<=` -> `<` on a row lookup bound that is the 0.01 tolerance away from the word's own rounded y: the word is never exactly on the bound.
+- `sjjpdf.lyrics.x_attach_text__mutmut_113` - `len(text) > 1` -> `>= 1`: a one-character text that is a hyphen or en dash was already dropped by the standalone-dash `continue` above, so no other one-character text starts or ends with one.
+- `sjjpdf.lyrics.x_attach_text__mutmut_127` - `len(text) > 1` -> `>= 1`: a one-character text that is a hyphen or en dash was already dropped by the standalone-dash `continue` above, so no other one-character text starts or ends with one.
+- `sjjpdf.lyrics.x_attach_text__mutmut_124` - `False` -> `None` (or no default): the value is only ever used as a truth value, and `None` is as false as `False`.
+- `sjjpdf.lyrics.x_attach_text__mutmut_186` - `False` -> `None` (or no default): the value is only ever used as a truth value, and `None` is as false as `False`.
+- `sjjpdf.lyrics.x_attach_text__mutmut_188` - `False` -> `None` (or no default): the value is only ever used as a truth value, and `None` is as false as `False`.
+- `sjjpdf.lyrics.x_attach_text__mutmut_246` - `float('INF')` is the same infinity as `float('inf')` (the string is case-insensitive).
+- `sjjpdf.lyrics.x_attach_text__mutmut_293` - size / initial value of the DP tables: a uniform start offset of the first row shifts every cost alike, and the extra column / row is never read.
+- `sjjpdf.lyrics.x_attach_text__mutmut_295` - size / initial value of the DP tables: a uniform start offset of the first row shifts every cost alike, and the extra column / row is never read.
+- `sjjpdf.lyrics.x_attach_text__mutmut_298` - size / initial value of the DP tables: a uniform start offset of the first row shifts every cost alike, and the extra column / row is never read.
+- `sjjpdf.lyrics.x_attach_text__mutmut_303` - size / initial value of the DP tables: a uniform start offset of the first row shifts every cost alike, and the extra column / row is never read.
+- `sjjpdf.lyrics.x_attach_text__mutmut_306` - size / initial value of the DP tables: a uniform start offset of the first row shifts every cost alike, and the extra column / row is never read.
+- `sjjpdf.lyrics.x_attach_text__mutmut_322` - the 'skip' label: the back-trace treats every label other than 'put' and 'next' as skip, so the string is never compared.
+- `sjjpdf.lyrics.x_attach_text__mutmut_323` - the 'skip' label: the back-trace treats every label other than 'put' and 'next' as skip, so the string is never compared.
+- `sjjpdf.lyrics.x_attach_text__mutmut_362` - `while i > 0` -> `>= 0`: at i == 0 the label is None, which the back-trace treats as skip and steps to -1, ending the loop the same way.
+- `sjjpdf.lyrics.x_attach_text__mutmut_407` - `k < i` -> `<=` (and `k > i` -> `>=`): index i is not in `put` at this point (the loop `continue`s for the placed ones).
+- `sjjpdf.lyrics.x_attach_text__mutmut_412` - `k < i` -> `<=` (and `k > i` -> `>=`): index i is not in `put` at this point (the loop `continue`s for the placed ones).
+- `sjjpdf.lyrics.x_onset_at_x__mutmut_39` - `<=` -> `<` (and `>` -> `>=`) on `centre <= x`: x exactly on a column centre is 0 away and returns before the interpolation.
+- `sjjpdf.lyrics.x_onset_at_x__mutmut_45` - `<=` -> `<` (and `>` -> `>=`) on `centre <= x`: x exactly on a column centre is 0 away and returns before the interpolation.
+- `sjjpdf.lyrics.x_onset_at_x__mutmut_51` - `xb > xa` -> `>=`: a left column centre is <= x and a right one > x, so xb > xa always holds.
+- `sjjpdf.lyrics.x_onset_at_x__mutmut_64` - `limit_denominator(64)` -> 65: a float x - centre is only snapped to a nearby fraction; the 1/64 vs 1/65 grid differs by far less than the eighth the result is rounded to, except on a contrived exact tie.
+- `sjjpdf.lyrics.x_onset_at_x__mutmut_68` - `limit_denominator(64)` -> 65: a float x - centre is only snapped to a nearby fraction; the 1/64 vs 1/65 grid differs by far less than the eighth the result is rounded to, except on a contrived exact tie.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_10` - `f <= left` -> `<`: the `or f == left` alternative picks up exactly the f == left case.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_12` - `left - f` -> `left + f`: f has a power-of-two denominator, so whether the denominator is divisible by 3 is the same for the sum and the difference.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_56` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_57` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_59` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_60` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_67` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_68` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_70` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_hidden_rests__mutmut_71` - float vs Fraction argument: music21 normalises a quarterLength / offset through `opFrac` (a float 0.333.. becomes Fraction(1, 3), a dyadic Fraction becomes a float), so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_19` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_38` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_124` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_135` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_154` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_161` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_168` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_420` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_551` - upper-case string constant: music21 lower-cases justify / barline type / repeat direction / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_242` - the accidental assignment only re-sets the accidental the pitch name already carries (and 'natural' is normalised from any case), so the mutated branch ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_245` - the accidental assignment only re-sets the accidental the pitch name already carries (and 'natural' is normalised from any case), so the mutated branch ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_248` - the accidental assignment only re-sets the accidental the pitch name already carries (and 'natural' is normalised from any case), so the mutated branch ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_250` - the accidental assignment only re-sets the accidental the pitch name already carries (and 'natural' is normalised from any case), so the mutated branch ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_251` - the accidental assignment only re-sets the accidental the pitch name already carries (and 'natural' is normalised from any case), so the mutated branch ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_253` - the accidental assignment only re-sets the accidental the pitch name already carries (and 'natural' is normalised from any case), so the mutated branch ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_24` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_43` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_56` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_86` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_95` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_105` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_112` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_361` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_487` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_519` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_528` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_533` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0.
+- `sjjpdf.m21out.x_build_m21__mutmut_193` - `>` -> `>=` / `<` -> `<=` on equal values: `hidden_rests` of length 0 adds nothing and a padding of 0 is the default.
+- `sjjpdf.m21out.x_build_m21__mutmut_336` - `>` -> `>=` / `<` -> `<=` on equal values: `hidden_rests` of length 0 adds nothing and a padding of 0 is the default.
+- `sjjpdf.m21out.x_build_m21__mutmut_431` - `>` -> `>=` / `<` -> `<=` on equal values: `hidden_rests` of length 0 adds nothing and a padding of 0 is the default.
+- `sjjpdf.m21out.x_build_m21__mutmut_324` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_325` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_326` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_327` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_328` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_329` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjj_extract.x_extract__mutmut_160` - `ensure_ascii=None` is as false as `False` for json.dumps.
+- `sjj_extract.x_extract__mutmut_167` - `'UTF-8'` is the same codec as `'utf-8'` (codec names are case-insensitive).
+- `tap_report_leads.x_fit_residual__mutmut_3` - `np.asarray(x, None)` of a list of floats gives the same values; the polyfit / subtraction work in float anyway.
+- `tap_report_leads.x_fit_residual__mutmut_5` - `np.asarray(q)` without dtype: same as above.
+- `tap_report_leads.x_fit_residual__mutmut_7` - `np.asarray(t, None)`: same as above.
+- `tap_report_leads.x_fit_residual__mutmut_9` - `np.asarray(t)` without dtype: same as above.
+- `tap_report_leads.x_one_song__mutmut_102` - `findings_without_lines` does not use its first argument `n`.
+- `tap_report_leads.x_one_song__mutmut_260` - `Path.glob` of a missing directory yields nothing, so `n_png` is 0 either way.
+- `tap_report_leads.x_one_song__mutmut_276` - `float('INF')` is parsed case-insensitively: the same infinity.
+- `tap_report_leads.x_one_song__mutmut_279` - `np.asarray(taps, None)` of a list of floats keeps float64: the same array.
+- `tap_report_leads.x_one_song__mutmut_281` - `np.asarray(taps)` without dtype: same as above.
+- `tap_report_leads.x_main__mutmut_32` - `default=None` is argparse's default anyway.
+- `tap_report_leads.x_main__mutmut_44` - `default=None` is argparse's default anyway.
+- `tap_report_leads.x_main__mutmut_92` - the `title` key of the error summary dict is never read by `main`.
+- `tap_report_leads.x_main__mutmut_93` - the `title` key of the error summary dict is never read by `main`.
+- `tap_report_leads.x_main__mutmut_94` - the `title` value of the error summary dict is never read by `main`.
+- `tap_report_leads.x_main__mutmut_169` - `'UTF-8'` is the same codec as `'utf-8'`.
+- `svg_lead.x_raster_char__mutmut_15` - only makes the scratch canvas wider; the ink is cropped to its bounding box afterwards.
+- `svg_lead.x_raster_char__mutmut_17` - `box[2] - box[1]` is a wider canvas than needed (box[1] is negative); the ink is cropped afterwards.
+- `svg_lead.x_raster_char__mutmut_29` - `Image.new(..., None)` gives a black (zero) image like `0`.
+- `svg_lead.x_raster_char__mutmut_32` - the default colour of `Image.new` is 0.
+- `svg_lead.x_raster_char__mutmut_36` - one more pixel of blank canvas on the right; the ink is cropped afterwards.
+- `svg_lead.x_raster_char__mutmut_38` - one more pixel of blank canvas below; the ink is cropped afterwards.
+- `svg_lead.x_raster_char__mutmut_39` - a background of 1 is far below the ink threshold 127.
+- `svg_lead.x_raster_char__mutmut_57` - Pillow clips a fill of 256 on an 'L' image to 255.
+- `svg_lead.x_raster_char__mutmut_98` - `astype(None)` makes a float image; its resize and `> 127` threshold give the same bitmap for a 0 / 255 input.
+- `svg_lead.x_raster_char__mutmut_126` - differs only for a resized pixel of exactly 127, which no real glyph needs to hit.
+- `svg_lead.x_raster_char__mutmut_127` - differs only for a resized pixel of exactly 128 (same reason).
+- `svg_lead.x_song_texts__mutmut_22` - SQLite keywords and identifiers are case-insensitive: lower-case SQL is the same query.
+- `svg_lead.x_song_texts__mutmut_23` - the same query in upper case.
+- `svg_lead.x_read_labels__mutmut_77` - a mismatch costs 1 or 2, always above skipping the glyph (0.7), so such a pairing is never chosen.
+- `svg_lead.x_read_labels__mutmut_100` - `most_common(None)[0]` is the same item as `most_common(1)[0]`.
+- `svg_lead.x_read_labels__mutmut_101` - `most_common(2)[0]` is the same item as `most_common(1)[0]`.
+- `svg_lead.x_read_labels__mutmut_104` - `most_common(None)[0][1]` is the same count as `most_common(1)[0][1]`.
+- `svg_lead.x_read_labels__mutmut_105` - `most_common(2)[0][1]` is the same count as `most_common(1)[0][1]`.
+- `svg_lead.x_assemble__mutmut_36` - `resolve_hand` does not use its `ext` argument.
+- `svg_lead.x_assemble__mutmut_58` - `most_common(None)[0][1]` is the same count as `most_common(1)[0][1]`.
+- `svg_lead.x_assemble__mutmut_59` - `most_common(2)[0][1]` is the same count as `most_common(1)[0][1]`.
+- `svg_lead.x_assemble__mutmut_77` - `most_common(None)[0][0]` is the same item as `most_common(1)[0][0]`.
+- `svg_lead.x_assemble__mutmut_78` - `most_common(2)[0][0]` is the same item as `most_common(1)[0][0]`.
+- `svg_lead.x_learn__mutmut_41` - `'UTF-8'` is the same codec as `'utf-8'`.
+- `validate.x_check_file__mutmut_16` - `ts = ""` instead of `None`: `ts` only stays unset before the first time signature, where bar 0 is skipped anyway; with no time signature at all both crash on the comparison.
+- `validate.x_check_file__mutmut_27` - `or` instead of `and`: with two staves the guard is true either way and the loop adds nothing when the lengths are equal; with one staff both crash (`lens[1]` / `parts[1]`).
+- `validate.x_check_file__mutmut_28` - `>= 1` instead of `> 1`: same: a single-staff file raises IndexError in both versions.
+- `validate.x_check_file__mutmut_47` - the loop starting at 1 instead of 0: bar 0 is always skipped (equal or tolerated pickup), so the result is the same.
+- `validate.x_check_file__mutmut_65` - `i - 1 < n`: always true, the first/last-bar guard above already made `i + 1 < n` true.
+- `validate.x_check_file__mutmut_67` - `i + 1 <= n`: always true for the same reason.
+- `validate.x_check_file__mutmut_111` - `s < t < e`: a note starting at `t` is already found by `starting`, which takes precedence over `sounding`.
+- `sjjpdf.m21out.x_build_m21__mutmut_81` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_90` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_100` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_107` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_354` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_480` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_511` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_520` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_525` - `insert(0, x)` -> `insert(x)`: an element without an explicit offset is inserted at its own offset, which is 0 (renumbered after the dead-code removal; same as the older ids).
+- `sjjpdf.m21out.x_build_m21__mutmut_119` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_130` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_149` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_156` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_163` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_237` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_240` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_243` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_413` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_543` - upper-case string constant: music21 lower-cases repeat direction / barline type / accidental name / font style / staff-group symbol, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_188` - `>` -> `>=` / `<` -> `<=` on equal values: `hidden_rests` of length 0 adds nothing and a padding of 0 is the default.
+- `sjjpdf.m21out.x_build_m21__mutmut_331` - `>` -> `>=` / `<` -> `<=` on equal values: `hidden_rests` of length 0 adds nothing and a padding of 0 is the default.
+- `sjjpdf.m21out.x_build_m21__mutmut_424` - `>` -> `>=` / `<` -> `<=` on equal values: `hidden_rests` of length 0 adds nothing and a padding of 0 is the default.
+- `sjjpdf.m21out.x_build_m21__mutmut_246` - the accidental assignment only re-sets the accidental the pitch name already carries, so dropping alter -1 from the tuple ends with the same accidental.
+- `sjjpdf.m21out.x_build_m21__mutmut_291` - `applyRaw=None`: music21's Lyric treats None like True (raw text kept), only an explicit False parses the text.
+- `sjjpdf.m21out.x_build_m21__mutmut_319` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_320` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_321` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_322` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `sjjpdf.m21out.x_build_m21__mutmut_323` - float vs Fraction offset: music21 normalises the offset through `opFrac`, so the stored value is identical.
+- `tap_marker.xǁTapWindowǁwatch_stalls__mutmut_1` - `sampled` is only compared with the float `self.last_tick`; `None` and `""` are both unequal to every float.
+- `tap_marker.xǁTapWindowǁwatch_stalls__mutmut_5` - `trace_done` is never set to a falsy value other than `False`; `None` and `False` both make `not ...` true.
+- `validate.x_check_file__mutmut_76` - `L[i] >= ts_list[i]` instead of `>`: equal bars were already handled by the `==` branch above, so the equal case never reaches this comparison.
+- `beat_tightness.x_separate_drums__mutmut_10` - `mono=None` instead of `mono=False` in `librosa.load`: librosa only tests `if mono:`, so both keep the channels.
+- `leadsheet.x_main__mutmut_63` - `ensure_ascii=None` is falsy, same output as `False`.
+- `leadsheet.x_main__mutmut_70` - codec name `UTF-8` is the same codec as `utf-8`.
+- `svg_lead_text.x_main__mutmut_54` - `bad -=` instead of `+=`: both counts are non-negative, so `bad` is non-zero exactly when their sum is, and only the truthiness of `bad` is used.
+- `sjjrs.webtext.x_parse_xhtml__mutmut_7`, `sjjrs.webtext.x_load__mutmut_11`, `sjjrs.webtext.x_cached_source__mutmut_15`, `sjjrs.webtext.x__write__mutmut_46` - `'UTF-8'` is the same codec as `'utf-8'` (codec names are case-insensitive).
+- `sjjrs.webtext.x_load__mutmut_3`, `sjjrs.webtext.x_cached_source__mutmut_7`, `sjjrs.webtext.x__write__mutmut_34`, `sjjrs.webtext.x__write__mutmut_36` - `encoding=None` / left out is the UTF-8 default of the mutation run (WSL/Linux); on Windows `tests/test_mutation_webtext.py` (non-ASCII text) does tell them apart.
+- `sjjrs.webtext.x__write__mutmut_38` - `ensure_ascii=None` is falsy, the same output as `False`.
+- `sjjrs.webtext.x__get_page__mutmut_27` - `'UTF-8'` is the same codec as `'utf-8'` (codec names are case-insensitive).
+- `sjjrs.webtext.x__get_page__mutmut_16` - `range(retries + 2)`: the last failing attempt (`attempt == retries`) re-raises, so the extra iteration is never reached for any `retries >= 0` (a negative retry count is not a valid input).
+- `svg_score.x__path_element__mutmut_38`, `svg_score.x__path_element__mutmut_44` - `<=` instead of `<` 0.0006: the difference of two floats near 1 is a multiple of 2**-53 and float(0.0006) is not (odd mantissa at 2**-63), so it is never exactly 0.0006.
+- `svg_score.xǁSvgPageǁ_path_type__mutmut_23` - `'XXMCZXX'`: `parse_path` emits only the commands M, L, C and Z, never an X.
+- `svg_score.x_extract_parallel__mutmut_49`, `svg_score.x_extract_parallel__mutmut_79` - `'UTF-8'` is the same codec as `'utf-8'` (codec names are case-insensitive).
+- `svg_score.x_extract_parallel__mutmut_72` - `ensure_ascii=None` is falsy, the same output as `False`.
+- `sjjgui.requirements.x_vtuple__mutmut_2` - starting with `dot = True` and no groups: a first '.' then resets to ([], False), a first digit becomes the group just as without the dot, other text resets; a dot with no groups is never observable.
+- `sjjpdf.rhythm.x__xmap_cost__mutmut_6` - `len_c <= ts_len` in the `elif`: equal lengths are already taken by the `if len_c == ts_len` before it.
+- `sjjpdf.song.x__parse_systems__mutmut_3` - the starting `key_now` is never read: until a system has measures `first` is true and `_apply_signature_changes` sets the key from the system itself.
+- `sjjpdf.song.x__solve_all_measures__mutmut_1` - `ts = None`: the first measure always has a time signature (`build_song` sets 4/4 when none was found), so the loop's `if m.ts` sets `ts` at once.
+- `sjjrs.rsxml.x__hand_shape_spans__mutmut_4` - `a <= reg.b`: a region starting at the segment's end has `s_t == e_t`, so no strike falls in `[s_t, e_t)` and it is skipped anyway.
+- `validate.x__chord_bass_agreement__mutmut_23` - `s < t < e`: a note with `s == t` is in `starting`, which takes precedence over `sounding`.
+
+## Android
+- `WebText.fromCachedEpub ~ EmptyObjectReturnValsMutator ~ return new HashMap<>();` - the only caller reads the returned map (`isEmpty()`, then replaces it by `fetch`), never modifies it, so an immutable empty map behaves the same.
+- `MainActivity.row ~ VoidMethodCallMutator ~ r.setOrientation(LinearLayout.HORIZONTAL);` - HORIZONTAL (0) is the default orientation of a new LinearLayout, so the call changes nothing.
+- `SongIndex.loadText ~ RemoveConditionalMutator_EQUAL_ELSE ~ if (!f.exists()) {` - without the check the read-only `openDatabase` of a missing file throws and the surrounding `catch` returns the same empty map.
+- `SongIndex.loadText ~ VoidMethodCallMutator ~ d.close();` - only releases the SQLite handle; nothing observable (result, files, state) changes within a test or a run.
+- `MainActivity.lambda$startDownload$16 ~ ConditionalsBoundaryMutator ~ while ((r = in.read(buf)) > 0) {` - `read` into a non-empty buffer returns -1 or a positive count, never 0, so `> 0` and `>= 0` loop identically.
+- `MainActivity.readAll ~ ConditionalsBoundaryMutator ~ while ((r = in.read(buf)) > 0) {` - same: `read` into a non-empty buffer never returns 0.
+- `MainActivity.copy ~ ConditionalsBoundaryMutator ~ while ((r = in.read(buf)) > 0) {` - same: `read` into a non-empty buffer never returns 0 (downloadSong uses `copy` too since step 21).
+- `MainActivity.md5 ~ ConditionalsBoundaryMutator ~ while ((r = in.read(buf)) > 0) {` - same: `read` into a non-empty buffer never returns 0.
+- `Player.run ~ ConditionalsBoundaryMutator ~ if (host.clickEnabled() && cl.length > 0) {` - with an empty click array `binarySearch` gives k = 0, so `k < cl.length` is false and no click starts: `> 0` and `>= 0` behave identically.
+- `Player.run ~ RemoveConditionalMutator_ORDER_IF ~ if (host.clickEnabled() && cl.length > 0) {` - same: an empty array falls through the inner `k < cl.length` check.
+- `Player.clickTrigger ~ ConditionalsBoundaryMutator ~ if (k < cl.length && cl[k] < pos + BLOCK * spd) {` - `cl[k] <= pos + BLOCK * spd` only adds the case of a click at the next block's first frame, where the returned trig = BLOCK never equals a loop index and the next block starts that click at i = 0 anyway.
+- `Player.clickTrigger ~ RemoveConditionalMutator_ORDER_IF ~ if (k < cl.length && cl[k] < pos + BLOCK * spd) {` - forcing `cl[k] < pos + BLOCK * spd` true only yields trig >= BLOCK for clicks beyond this block, which never equals a loop index (the `k < cl.length` variant is killed by `PlayerStreamTest`).
+- `Player.heard ~ RemoveConditionalMutator_EQUAL_ELSE ~ if (t == null) {` - without the check `t.getTimestamp(ts)` throws a NullPointerException inside the `try`, whose catch also returns 0.
+- `Player.heard ~ PrimitiveReturnsMutator ~ return 0;` - the method returns a double and `return 0` already is `0.0d`.
+- `MainActivity.tapOffsetMs ~ RemoveConditionalMutator_EQUAL_IF ~ JSONObject entry = key != null ? CalibrationStore.get(prefs(), key) : null;` - `get(prefs, null)` is `optJSONObject(null)`, which is null just like the skipped lookup.
+- `Player.finish ~ VoidMethodCallMutator ~ track.stop();` - `AudioTrack.release()` calls `stop()` itself first, so the explicit call (kept for its try/catch) changes nothing observable.
+- `MainActivity.buildTapBar ~ ConditionalsBoundaryMutator ~ r3.addView(small((ms > 0 ? "+" : "−") + Math.abs(ms), v -> shiftMarks(ms)));` - `ms` only takes the values -50, -10, 10, 50, never 0, so `>` and `>=` agree.
+- `Mp3Decoder.PcmSink.append ~ ConditionalsBoundaryMutator ~ if (n + frames > out.length) {` - at equality `>=` only reallocates to the same size or more; `pcm` is cut to `n` afterwards, so the result is identical.
+- `Mp3Decoder.PcmSink.append ~ MathMutator ~ out = java.util.Arrays.copyOf(out, Math.max(out.length * 2, n + frames));` - (`*` -> `/`) the `max` then yields `n + frames`, which only changes the spare capacity, never the decoded samples (the MEMORY_ERROR run is a detected failure as well).
+- `Mp3Decoder.PcmSink.append ~ RemoveConditionalMutator_ORDER_IF ~ if (n + frames > out.length) {` - growing always only wastes memory (MEMORY_ERROR on the 4 Mi-sample buffer); the samples are unchanged.
+- `Mp3Decoder.feedInput ~ ConditionalsBoundaryMutator ~ if (size < 0) {` - `readSampleData` returns -1 at the end and never 0 (a 0-byte sample does not occur in MediaExtractor output nor in Robolectric's shadow), so `<` and `<=` agree.
+- `Mp3Decoder.feedInput ~ ConditionalsBoundaryMutator ~ if (ib < 0) {` - buffer index 0 is skipped by `<=` only for that loop turn; the next `dequeueInputBuffer` hands out the buffer again, so the decoded samples are the same (only timing differs).
+- `Mp3Decoder.feedInput ~ RemoveConditionalMutator_ORDER_ELSE ~ if (ib < 0) {` - Robolectric's shadow codec always has an input buffer free (it decodes synchronously), so the `ib < 0` branch is not reachable; on a real device it is a retry, which cannot be pinned without a real codec.
+- `Mp3Decoder.decode ~ RemoveConditionalMutator_EQUAL_IF ~ if (!inDone) {` - after the end-of-stream flag the shadow extractor keeps answering -1 and the shadow codec accepts a repeated EOS buffer, so reading once more changes nothing observable.
+- `Mp3Decoder.feedInput ~ BooleanFalseReturnValsMutator ~ return true;` - the same as the `!inDone` mutant: the EOS buffer is queued anyway, a `false` only makes the next turn read again, where the shadow extractor answers -1 and the codec accepts a repeated EOS buffer.
+- `Mp3Decoder.feedInput ~ BooleanTrueReturnValsMutator ~ return false;` - the `ib < 0` return: Robolectric's shadow codec always has an input buffer free, so the line is not reachable in a test (see the `if (ib < 0)` entry).
+- `Mp3Decoder.decode ~ RemoveConditionalMutator_EQUAL_ELSE ~ if (ob == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {` - the Robolectric shadow codec never reports INFO_OUTPUT_FORMAT_CHANGED, so the branch cannot be reached in a test.
+- `Mp3Decoder.decode ~ RemoveConditionalMutator_ORDER_IF ~ } else if (ob >= 0) {` - the shadow codec never answers "try again later" (negative index) once an input was queued, so the else branch is not reachable in a test.
+- `Mp3Decoder.PcmSink.append ~ MathMutator ~ out = java.util.Arrays.copyOf(out, Math.max(out.length * 2, n + frames));` - (`+` -> `-`) differs only when one decoded block exceeds twice the buffer (> 8 Mi samples); the shadow codec splits its output into blocks well below that, so it cannot be fed in a test (a real codec emits blocks of a few thousand samples).
+- `Mp3Decoder.decode ~ VoidMethodCallMutator ~ codec.configure(fmt, null, null, 0);` - Robolectric's shadow MediaCodec does not require configure before start and keeps no readable state; only a real codec fails.
+- `Mp3Decoder.decode ~ VoidMethodCallMutator ~ codec.stop();` - resource cleanup (`release()` stops the codec anyway); the shadow keeps no readable state.
+- `Mp3Decoder.decode ~ VoidMethodCallMutator ~ codec.release();` - resource cleanup with no effect on the returned samples; the shadow keeps no readable state.
+- `Mp3Decoder.decode ~ VoidMethodCallMutator ~ ex.release();` - resource cleanup with no effect on the returned samples; the shadow keeps no readable state.
+- `Player.run ~ RemoveConditionalMutator_EQUAL_ELSE ~ final boolean end = reachedEnd && running;` - the remaining copies are the `finally` copy of the uncaught-Error path, where `reachedEnd` is always false (it is set only just before the sleep, which throws only the caught InterruptedException), so `end` is false whatever either operand is replaced with; the other copies are killed by `PlayerStreamTest`.
+- `Player.run ~ RemoveConditionalMutator_EQUAL_IF ~ final boolean end = reachedEnd && running;` - the remaining copies are (a) the Error-path copy, where `reachedEnd` is false so `end` stays false for `running` -> true, and (b) the normal-completion copy, where `reachedEnd` false means the loop ended through `running = false`, so `end = running` is false as well; the other copies are killed by `PlayerStreamTest`.
+- `Spectrogram.spectrogram ~ MathMutator ~ float[] cos = new float[n / 2];` - the table only becomes larger (`n * 2`); only the first n/2 entries are ever read, so no result changes.
+- `Spectrogram.spectrogram ~ MathMutator ~ float[] sin = new float[n / 2];` - the same as `cos`: only the first n/2 entries are ever read.
+- `Spectrogram.spectrogram ~ MathMutator ~ float[] pw = new float[n / 2];` - `pw` becomes larger (`n * 2`) but only indices below n/2 are written and read.
+- `Spectrogram.spectrogram ~ ConditionalsBoundaryMutator ~ if (v > max) {` - `>=` only reassigns `max` to an equal value.
+- `Spectrogram.fft ~ ConditionalsBoundaryMutator ~ if (j > i) {` - `>=` swaps an element with itself when `rev[i] == i`, a no-op.
+- `TapView.<init> ~ VoidMethodCallMutator ~ paint.setFilterBitmap(true);` - under Robolectric (legacy graphics) a fresh `Paint` already has the filter-bitmap flag set (checked: `new Paint().isFilterBitmap()` is true, flags 1283), so removing the call leaves the same state; only a real device differs.
+- `TapView.<init> ~ VoidMethodCallMutator ~ label.setAntiAlias(true);` - same: under Robolectric a fresh `Paint` is already anti-aliased (`isAntiAlias()` true), so the call cannot be observed.
+- `MainActivity.onActivityResult ~ VoidMethodCallMutator ~ super.onActivityResult(req, result, data);` - `Activity.onActivityResult` is an empty hook (no fragments are used), so the call has no effect.
+- `TapZip.importInto ~ ConditionalsBoundaryMutator ~ while ((r = z.read(buf)) > 0) {` - `ZipInputStream.read` into a non-empty buffer returns -1 at the end of an entry and never 0, so `>= 0` behaves the same.
+- `TapZip.write ~ VoidMethodCallMutator ~ z.closeEntry();` - `putNextEntry` closes the previous entry itself and `ZipOutputStream.close` closes the last one, so the zip bytes are identical.
+- `Jwpub.decrypt ~ ConditionalsBoundaryMutator ~ while ((r = in.read(buf)) > 0) {` - an `InflaterInputStream` read into a non-empty buffer returns -1 at the end, never 0.
+- `Jwpub.extractDb ~ RemoveConditionalMutator_EQUAL_IF ~ if (dest.exists()) {` - `File.delete()` on a missing file is a harmless no-op returning false, so deleting unconditionally changes nothing.
+- `Jwpub.copy ~ ConditionalsBoundaryMutator ~ while ((r = in.read(buf)) > 0) {` - the streams it is used with (zip entry, in-memory, file) return -1 at the end and never 0 for a non-empty buffer.
+- `CalibrationFlow.parseSongScores ~ RemoveConditionalMutator_EQUAL_IF ~ for (int i = 0; names != null && i < names.length(); i++) {` - with no scores `names()` is null; without the check the NPE is caught and `out.clear()` leaves the same empty map.
+- `Spectrogram.spectrogram ~ MathMutator ~ tilt[r] = (float) (3.0 * Math.log(fc / F_LO) / Math.log(2));` - (`fc / F_LO` -> `fc * F_LO`) adds the same constant (6 * log(F_LO) / log 2) to the tilt of every row, so every value and the maximum shift together and `db - (max - RANGE_DB)` is unchanged (up to float rounding).
+- `CalibrationFlow.ended ~ ConditionalsBoundaryMutator ~ if (!results.containsKey(pieces.get(i).stem) && (next < 0 || (next < index && i > index))) {` - (`next < index` -> `<=`, `i > index` -> `>=`) the current piece was just put into `results`, so `i == index` is excluded by the first conjunct and `next` (always a piece without a result) never equals `index`; only the `next < 0` -> `<= 0` variant is observable (killed).
+- `Calibration.nearest ~ ConditionalsBoundaryMutator ~ if (ref[mid] < t) {` - (`<` -> `<=`) with `ref[k] == t` the search only moves the candidate pair from (k-1, k) to (k, k+1); the nearest deviation is the exact 0 at k either way.
+- `Calibration.match ~ EmptyObjectReturnValsMutator ~ return none;` - (all three returns) `Collections.emptyList()` instead of an empty `ArrayList`: the callers only read the list (isEmpty, size, get), nothing adds to it.
+- `Calibration.linearFit ~ MathMutator ~ sxx += (x - mx) * (x - mx);` - (both variants) (x + mx)(x - mx) summed is sum x^2 - n mx^2 = sum (x - mx)^2 because sum x = n mx: the same value up to floating-point rounding.
+- `Calibration.linearFit ~ MathMutator ~ sxy += (xs[i] - mx) * (ys[i] - my);` - (both variants) (x + mx)(y - my) summed is sum xy - n mx my = sum (x - mx)(y - my) because sum y = n my: the same value up to floating-point rounding.
+- `Calibration.overall ~ ConditionalsBoundaryMutator ~ r.ok = r.failing.isEmpty() && r.se != null && r.se <= MAX_SE_MS;` - (`<=` -> `<`) needs a bootstrap standard error of exactly 5.0, which no hand-made input produces.
+- `Calibration.fitResidualMs ~ ConditionalsBoundaryMutator ~ for (int i = 0; names != null && i < names.length(); i++) {` - (`<` -> `<=`) `names.optString(length)` is "", `optJSONObject("")` is null and the loop `continue`s: no effect.
+- `WebText.load ~ RemoveConditionalMutator_EQUAL_IF ~ if (!(v instanceof String) || ((String) v).isEmpty()) {` - without the `instanceof` check a non-string value fails the `(String)` cast with a ClassCastException, which the method's `catch (Exception)` turns into the same `null` (the empty-string variant is killed by `loadIsNullForMissingCorruptOrIncompleteFiles`).
+- `sjjpdf.m21out.x__add_text_boxes__mutmut_12` - `'center'` -> `'CENTER'`: music21 lower-cases this value in its setter (checked: the stored value is the lower-case word), so the upper-case string gives the same object.
+- `sjjpdf.m21out.x__add_text_boxes__mutmut_17` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__add_text_boxes__mutmut_31` - `'right'` -> `'RIGHT'`: music21 lower-cases this value in its setter (checked: the stored value is the lower-case word), so the upper-case string gives the same object.
+- `sjjpdf.m21out.x__add_text_boxes__mutmut_36` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__set_right_barline__mutmut_10` - `direction='end'` -> `'END'`: music21 lower-cases this value in its setter (checked: the stored value is the lower-case word), so the upper-case string gives the same object.
+- `sjjpdf.m21out.x__insert_measure_header__mutmut_12` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__insert_measure_header__mutmut_21` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__insert_measure_header__mutmut_31` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__insert_measure_header__mutmut_38` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__insert_measure_header__mutmut_50` - `direction='start'` -> `'START'`: music21 lower-cases this value in its setter (checked: the stored value is the lower-case word), so the upper-case string gives the same object.
+- `sjjpdf.m21out.x__m21_notes__mutmut_31` - `applyRaw=True` -> `None`: `Lyric.setTextAndSyllabic` strips hyphens only for `applyRaw is False`, and the syllabic it would set is overwritten by the explicit `syllabic` argument (None still ends as 'single').
+- `sjjpdf.m21out.x__insert_texts__mutmut_22` - `'bolditalic'` -> `'BOLDITALIC'`: music21 lower-cases this value in its setter (checked: the stored value is the lower-case word), so the upper-case string gives the same object.
+- `sjjpdf.m21out.x__m21_measure__mutmut_32` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x__m21_measure__mutmut_62` - `<` -> `<=`: for m.length equal to the full bar the mutant sets paddingLeft to 0.0, which is the Measure's default.
+- `sjjpdf.m21out.x__add_voltas__mutmut_40` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x_build_m21__mutmut_22` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x_build_m21__mutmut_75` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x_build_m21__mutmut_84` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.m21out.x_build_m21__mutmut_89` - a one-argument `insert(el)` inserts at `el.offset`, which is 0 for a freshly created element that sits in no stream yet, so it is the same as `insert(0, el)`.
+- `sjjpdf.lyrics.x__consensus_column__mutmut_24` - Python parses float('INF') case-insensitively, so it is the same infinity as float('inf').
+- `sjjpdf.lyrics.x__make_lcost__mutmut_4` - Python parses float('INF') case-insensitively, so it is the same infinity as float('inf').
+- `sjjpdf.lyrics.x__fill_placement_table__mutmut_4` - Python parses float('INF') case-insensitively, so it is the same infinity as float('inf').
+- `sjjpdf.lyrics.x__unplaced_neighbour_gaps__mutmut_4` - Python parses float('INF') case-insensitively, so it is the same infinity as float('inf').
+- `sjjpdf.lyrics.x__write_verse_lyrics__mutmut_21` - Python parses float('INF') case-insensitively, so it is the same infinity as float('inf').
+- `sjjpdf.lyrics.x__consensus_column__mutmut_44` - `before` is only compared as `before < index[...]`, and note indexes are >= 0, so a default of -1 or -2 gives the same result.
+- `sjjpdf.lyrics.x__fill_placement_table__mutmut_8` - a 1.0 instead of 0.0 start row adds the same 1 to every finite cell of the cost table (every path starts in row 0 and no cell of a later row is infinite), so no comparison and no `how` choice changes; the costs are not returned.
+- `sjjpdf.lyrics.x__fill_placement_table__mutmut_10` - the extra last cell of the cost table's row 0 is never read (j only runs to mm) and the cost table is not returned.
+- `sjjpdf.lyrics.x__fill_placement_table__mutmut_13` - the extra last cell of the cost table's rows 1..n is never read (j only runs to mm) and the cost table is not returned.
+- `sjjpdf.lyrics.x__place_syllables__mutmut_9` - `how[0]` is all None, so one more round at i == 0 takes the else branch, decrements i and ends the loop without touching `put`.
+- `sjjpdf.lyrics.x__unplaced_neighbour_gaps__mutmut_12` - only called for an unplaced token i (`i not in put`), so `k <= i` and `k < i` select the same keys of `put`.
+- `sjjpdf.lyrics.x__unplaced_neighbour_gaps__mutmut_17` - only called for an unplaced token i (`i not in put`), so `k >= i` and `k > i` select the same keys of `put`.
+- `sjjpdf.events.x__stem_cost__mutmut_36` - the cost is only a sort key: a rank of 3 instead of 2 keeps the order 0 < 1 < 3.
+- `sjjpdf.events.x__stem_cost__mutmut_46` - the side is only a tie-breaking sort key: 0 < 2 orders like 0 < 1.
+- `sjjpdf.events.x__stem_events__mutmut_62` - `most_common(None)[0]` and `most_common(1)[0]` are the same (most frequent, first inserted on a tie) element.
+- `sjjpdf.events.x__stem_events__mutmut_63` - `most_common(2)[0]` and `most_common(1)[0]` are the same element.
+- `sjjpdf.events.x__attach_flags__mutmut_17` - FLAGS only has 1 or 2 flags, and 2 ** n == 2 * n for both.
+- `svg_lead.x_song_texts__mutmut_34` - SQLite keywords, table and column names are case-insensitive: the lower-case query reads the same row.
+- `svg_lead.x_song_texts__mutmut_35` - the upper-case query is the same for SQLite (keywords and identifiers are case-insensitive).
+- `jwpub_paragraph_notes.x_cached_paragraph_notes__mutmut_49` - `ensure_ascii=None` is falsy, json.dumps writes the same text as with `False`.
+- `sjjpdf.page.x__measures_of_bars__mutmut_5`, `sjjpdf.page.x__measures_of_bars__mutmut_6` - the label of the first bound is only ever compared with 'start-repeat' (it is never a right bar), any other label reads the same.
+- `sjjrs.score.xǁSongScoreǁ_build__mutmut_35` - `continue` -> `break` differs only for an empty right hand, and then there are no measures for the left hand to read either.
+- `sjjrs.score.xǁSongScoreǁ_continues_tie__mutmut_16` - the default `tkey` is not in `open_ties` (that is the branch's condition), so `open_ties.get` of it and of None are both None.
+- `sjjrs.audio.x_rocksmith_ogg__mutmut_9` - a shift of exactly 0 prepends zero samples or cuts zero samples: the same signal.
+- `sjjrs.audio.x__clicks_for__mutmut_8` - a track of exactly n samples padded by 0 is the same track.
+- `sjjrs.jwpub_align.x_download_jwpub__mutmut_38`, `sjjrs.jwpub_align.x_download_jwpub__mutmut_39` - the read chunk size does not change the bytes written.
+- `sjjrs.textmatch.x__redo_span__mutmut_56` - `repair=None` and `repair=False` are both falsy for `match_segments_to_words`' `if repair`.
+- `sjj_extract.x_extract__mutmut_161`, `download_mp3.x_main__mutmut_172` - `ensure_ascii=None` is falsy like False: json writes the same text.
+- `sjj_extract.x_main__mutmut_33` - main only validates `--songs`; the default list built from the max song number is thrown away.
+- `tap_report_leads.x_one_song__mutmut_217` - `float('INF')` is the same infinity as `float('inf')`.
+- `tap_report_leads.x_one_song__mutmut_220`, `tap_report_leads.x_one_song__mutmut_222` - the taps of `parse_marks` are floats, so numpy's default dtype is float64 either way.
+- `make_release.x_references__mutmut_48` - the extra `i = len(parts) + 1` slices the same whole `parts` as `i = len(parts)`: the same package paths.
+- `check_rs.x_check_instrument__mutmut_20`, `check_rs.x_check_instrument__mutmut_23` - `kind` is only tested with `startswith('bass')`; the second `_` field is a prefix of the rest of the stem, and both start with 'bass' exactly when one does (a '_' in the first four characters spoils both).
+- `make_calibration.x_ode__mutmut_96`, `make_calibration.x_ode__mutmut_106` - the program of the drum channel is never sent (`make_midi` skips program_change for DRUMS, the synth selects the drum kit).
+- `leadsheet_pdf_check.x__page_voltas__mutmut_6` - the default `staff` width is used only when no line of the page has a width; every `w` is then 0 and `w <= staff + 0.1` skips the line with 0.0 and 1.0 alike.
+- `sjjrs.arrange.x_lick_paths__mutmut_43` - `x * y < 0` -> `x / y < 0`: the moves are never 0, so x/y and x*y have the same sign.
+- `sjjrs.arrange.x_lick_paths__mutmut_44` - `x * y < 0` -> `x * y <= 0`: the moves are never 0, so the product is never 0.
+- `sjjrs.arrange.x_lick_paths__mutmut_45` - `x * y < 0` -> `x * y < 1`: integer product of non-zero moves, `< 1` is the same as `< 0`.
+- `sjjrs.arrange.x_pick_up_flags__mutmut_27` - `grid.get(beat, 1)` -> `grid.get(beat, 2)`: an onset off the beat (off != 0) always has a grid of at least 2, so `max(.., n)` is unchanged; a beat with only on-beat onsets has off 0, and `int(0 * grid) % 2` is 0 for any grid.
+- `sjjrs.arrange.x__scale_step__mutmut_15` - `d / side` in the scale test: `side` is only ever +1 / -1, so `d / side` equals `d * side` (and a float member of a set of ints matches)
+- `sjjrs.arrange.x__walk_fill__mutmut_3` - `abs(prev - t) < 1`: with `abs(prev - t) == 1` the later test `(x - prev) * side >= 0` returns None anyway (X lies at or beyond `prev`)
+- `sjjrs.arrange.x__walk_fill__mutmut_9` - `prev >= t`: `prev == t` is already returned as None by the `<= 1` test above
+- `sjjrs.arrange.x__walk_fill__mutmut_23` - `/ side`: `side` is +1 / -1, the product and the quotient are equal
+- `sjjrs.arrange.x__walk_fill__mutmut_42` - `/ side`: same
+- `sjjrs.arrange.x__bar_offset__mutmut_17` - `vm.length <= full`: a bar of full length gives `full - (end - t) == t - start`, the same offset as the non-pickup branch
+- `sjjrs.arrange.x__twobeat_strokes__mutmut_26` - `bar -= 1`: only the parity of `bar` is used, and -n and n have the same parity
+- `sjjrs.arrange.x_slap_position__mutmut_5` - `[28, 33, 39, 43]`: only `low[0]` and `low[1]` are read, the D and G string values are unused
+- `sjjrs.arrange.x_slap_position__mutmut_6` - `[28, 33, 38, 44]`: same
+- `sjjrs.arrange.x__octave_approaches__mutmut_5` - `last_k = -100`: only the sentinel "long ago" (k - last_k >= 2 holds for both)
+- `sjjrs.arrange.x__octave_approaches__mutmut_7` - `last_bar = -100`: same for the bar gap
+- `sjjrs.arrange.x__octave_approaches__mutmut_9` - `k = 1`: k is only used as a difference to last_k, a start offset cancels
+- `sjjrs.arrange.x__octave_approaches__mutmut_12` - `range(len(tl))`: r = 0 compares the first region with the last one (tl[-1]), whose start is >= the first region's, so the `ev[j][0] <= prev[0]` check always skips it (tl is sorted)
+- `sjjrs.arrange.x__with_slide_graces__mutmut_14` - `i - 1 < len(ev)`: (both gone: the redundant `i + 1 < len(ev) and` was removed, since `i + 1 in targets` already implies it)
+- `sjjrs.arrange.x__with_slide_graces__mutmut_16` - `i + 1 <= len(ev)`: same
+- `sjjrs.arrange.x__with_slide_graces__mutmut_53` - `i >= 0`: octaves[0] is never read by assign_frets (its loop starts at 1)
+- `sjjrs.arrange.x__with_slide_graces__mutmut_87` - `and` -> `or`: the grace is exactly two semitones below the target, so two frets apart holds exactly when both are on one string (strings have distinct open pitches); both parts are always equal
+- `sjjrs.arrange.x_slap_symbol__mutmut_33` - `else 1`: the table has no key 0 or 1 (only 4, 3, 2), both fall back to the 4-beat cells
+- `sjjrs.arrange.x__slap_groove__mutmut_2` - the first region's bass is always an int, so `""` and `None` as the start value both differ from it
+- `sjjrs.arrange.x__slap_groove__mutmut_19` - the inner filter `s <= t < e` already decides every time; the bar skip is only a shortcut
+- `sjjrs.arrange.x__slap_groove__mutmut_20` - as 19: the bar skip only saves work, the filter decides
+- `sjjrs.arrange.x__slap_groove__mutmut_21` - as 19: a bar starting at `e` holds no time below `e`
+- `sjjrs.arrange.x__slap_groove__mutmut_178` - past the last region `region_at` returns the last region, which is `k` itself (the anticipating sixteenth lies in it)
+- `sjjrs.arrange.x__slap_groove__mutmut_181` - as 178: `tgt == tl[-1][1]` gives the last region = `k` either way
+- `sjjrs.arrange.x_arp_stem_events__mutmut_16` - `chord_timeline(song, None)`: `simple` is only tested for truth, None and False behave alike
+- `sjjrs.arrange.x_arp_expr_candidates__mutmut_3` - as arp_stem_events 16: None is as falsy as False
+- `sjjrs.arrange.x_arp_stem_events__mutmut_49` - the initial `'notes'` of `info` is overwritten by `len(events)` before every return of the stem branch
+- `sjjrs.arrange.x_arp_expr_candidates__mutmut_10` - the default of `region` for a time outside every region only has to differ from every index and be the same for all such times; None does as well as -1
+- `sjjrs.arrange.x_arp_expr_candidates__mutmut_17` - as 10: -2 is as good a "no region" marker as -1
+- `sjjrs.arrange.x_build_bass_arp_expr__mutmut_15` - `bass_open(None)` is falsy like `bass_open(False)`: the same standard tuning
+- `sjjrs.arrange.x_stem_source__mutmut_27` - `max(2, len(notes))` differs from `max(1, len(notes))` only for at most one note, where the folded count (0 or 1) is on the same side of 0.3 and 0.6
+- `sjjrs.arrange.x__arp_candidates__mutmut_96` - `_arp_grace(..., None)`: `open_first` is only tested for truth, None and False behave alike
+- `sjjrs.arrange.x__pattern_strokes__mutmut_24` - `s <= t`: `s` is in `times` anyway
+- `sjjrs.arrange.x__pattern_strokes__mutmut_31` - `a <= t` in the slash filter: a slash start is added to `times` by the next line anyway
+- `sjjrs.arrange.x__pattern_strokes__mutmut_35` - `s <= a`: `a == s` is in `times` already
+- `sjjrs.arrange.x_chick_shape__mutmut_7` - `len(keep) <= 2`: with exactly two strings above `below` they are the top two played strings, the same set `played[-2:]` gives
+- `sjjrs.arrange.x_chick_shape__mutmut_8` - `len(keep) < 3`: same
+- `sjjrs.arrange.x__boomchick_strokes__mutmut_29` - `s <= t`: `s` is in `times` anyway
+- `sjjrs.arrange.x__boomchick_strokes__mutmut_33` - `a <= t` in the slash filter: a slash start is added to `times` by the next line anyway
+- `sjjrs.arrange.x__boomchick_strokes__mutmut_37` - `s <= a`: `a == s` is in `times` already
+- `sjjrs.arrange.x_carter_run_pitches__mutmut_5` - `d == 1`: d == 0 gives an empty path and d == 1 a one-note path, both rejected by the length check, so None either way
+- `sjjrs.arrange.x_carter_run_pitches__mutmut_12` - `d >= 0`: d == 0 has returned None before
+- `sjjrs.arrange.x_carter_run_pitches__mutmut_13` - `d > 1`: d == 1 is None either way (a one-note path, or the first step lands past `old`)
+- `sjjrs.arrange.x_carter_run_pitches__mutmut_31` - `(x - old) / side`: side is +1 or -1, so the quotient equals the product
+- `sjjrs.arrange.x_travis_alt__mutmut_19` - `alt[1] < played[0]`: with `alt[1] == 0` it means `played[0] > 0`; an alt from the fallback holds its own fret (first test true), and (b-1, f) exists only when the bass b > 0
+- `sjjrs.arrange.x_travis_alt__mutmut_20` - `alt[0] <= played[0]`: alt[0] is b-1 (below the bass) or above it, never the bass string itself
+- `sjjrs.arrange.x_travis_alt__mutmut_27` - `spec.root % 13`: a pitch class is 0-11, so `% 12` and `% 13` are the identity
+- `sjjrs.arrange.x_travis_strings__mutmut_48` - `or played[-2:]`: the treble is empty only when alt is the bass and the bass is the only played string, so `played` has one element
+- `sjjrs.arrange.x__travis_picks__mutmut_27` - `travis_role(None, ...)`: travis_role never reads its first argument
+- `sjjrs.arrange.x__travis_picks__mutmut_33` - `travis_role(g[2], ...)`: travis_role never reads its first argument
+- `sjjrs.arrange.x__travis_picks__mutmut_36` - `'XXBXX'`: g is missing only for the region start t == s, whose role is replaced by 'B'
+- `sjjrs.arrange.x__travis_picks__mutmut_37` - `'b'`: g is missing only for the region start t == s, whose role is replaced by 'B'
+- `sjjrs.arrange.x__add_travis__mutmut_8` - `'XXBAXX'`: roles are single characters, so `r in 'XXBAXX'` equals `r in 'BA'`
+- `sjjrs.arrange.x__add_travis__mutmut_19` - `'XXBAXX'`: roles are single characters, so `role in 'XXBAXX'` equals `role in 'BA'`
+- `sjjrs.arrange.x_roll_role__mutmut_3` - `subs == 4`: for subs 3, roll_groups(3 * nb) is all threes, so `k % (nb * subs)` over the groups gives the same `k % 3`
+- `sjjrs.arrange.x_bossa_comp__mutmut_24` - `2 / q`: in 4/4 and 2/2 the bar is four quarters long, so q is always 1
+- `sjjrs.arrange.x_bossa_comp__mutmut_32` - `2 / q`: q is always 1 (see mutmut_24)
+- `sjjrs.arrange.x_bossa_comp__mutmut_37` - `3 / q / 2`: q is always 1 (see mutmut_24)
+- `sjjrs.arrange.x_bossa_comp__mutmut_40` - `3 / q`: q is always 1 (see mutmut_24)
+- `sjjrs.arrange.x_bossa_comp__mutmut_107` - `n >= 1`: it is combined with `n % 2 == 0`, so n is 0 or at least 2 and `>= 1` equals `> 1`
+- `sjjrs.arrange.x_bossa_comp__mutmut_97` - `n // 2 / pl`: pulse_length is 1 here (3/2 returns earlier), so multiplying and dividing agree
+- `sjjrs.arrange.x_bossa_comp__mutmut_98` - `n / 2`: n is even there, so `n / 2 == n // 2`
+- `sjjrs.arrange.x_bossa_comp__mutmut_110` - `k / pl`: pl is 1 here (see mutmut_97)
+- `sjjrs.arrange.x_bossa_hits__mutmut_47` - `[None, True]` default: the next statement sets the chord flag to True anyway
+- `sjjrs.arrange.x_bossa_treble__mutmut_9` - `len(keep) > 2`: with exactly two kept strings they are the top two played, equal to `played[-2:]`
+- `sjjrs.arrange.x_bossa_treble__mutmut_10` - `len(keep) >= 3`: same, two kept strings equal `played[-2:]`
+- `sjjrs.arrange.x__slide_targets__mutmut_48` - `0 <= i`: i == 0 would read ev[-1], whose end equals t only if it starts before ev[0] (events are sorted) or is ev[0] itself (length 0, below an eighth); the root-before check can never pass
+- `sjjrs.arrange.x__slap_groove__mutmut_165` - as 178: past the last region `region_at` returns the last region, which is `k`
+- `sjjrs.arrange.x__slap_groove__mutmut_168` - as 181: `tgt == tl[-1][1]` gives the last region = `k` either way
+- `sjjrs.arrange.x_bossa_colour_shape__mutmut_33` - `default=None`: `low` is only read inside the loop, which needs a fretted string, so the empty default is never used
+- `sjjrs.arrange.x_bossa_colour_shape__mutmut_38` - `default=1`: same, `low` is never read when nothing is fretted
+- `sjjrs.arrange.x_bossa_colour_shape__mutmut_53` - `key=None`: the moves -2..2 give five different pitch classes, so at most one of them reaches the colour tone; the order tried is irrelevant
+- `sjjrs.arrange.x_bossa_colour_shape__mutmut_55` - no `key`: same, the order of the moves cannot change which one matches
+- `sjjrs.arrange.x_bossa_colour_shape__mutmut_64` - `frets[x] - d`: the moves are symmetric around 0 and at most one matches the colour tone, so the same fret is found either way
+- `sjjrs.arrange.x__approach_chord__mutmut_63` - `n.end <= st.start` in the cut condition: a note ending exactly where the strum starts is "cut" to the end it already has
+- `sjjrs.arrange.x_harmonic_strikes__mutmut_35` - `s <= starts[i]`: `i >= i0 + 2` and `i0` is the last bar starting at or before `s`, so `starts[i] > s` always
+- `sjjrs.arrange.x_comp_beats__mutmut_32` - `vm.length <= full`: a bar of exactly full length gives the same (time, beat index) pairs counted from its start or from its end
+- `sjjrs.arrange.x_comp_events__mutmut_3` - `chord_timeline(song, None)`: `simple` is only tested for truth, `None` and `False` agree
+- `sjjrs.arrange.x_comp_events__mutmut_44` - `_walk_region(..., None, ...)`: `e` only goes into the spans, which comp_events discards
+- `sjjrs.arrange.x_triad_shapes__mutmut_14` - `f >= 0` in `fretted`: with an open string the span becomes max(frets), and the next clause (open string and max(frets) > OPEN_POSITION) rejects exactly the same shapes
+- `sjjrs.arrange.x_comp_dyads__mutmut_20` - `f >= 0` in `fretted`: with an open string the span becomes max(frets), and the next clause (open string and max(frets) > OPEN_POSITION, the same 3 as TRIAD_SPAN) rejects exactly the same shapes
+- `sjjrs.arrange.x_build_rhythm_walk_comp__mutmut_3` - `chord_timeline(song, None)`: `simple` is only tested for truth, `None` and `False` agree
+- `sjjrs.arrange.x_build_rhythm_ska__mutmut_3` - `chord_timeline(song, None)`: `simple` is only tested for truth, `None` and `False` agree
+- `sjjrs.arrange.x_build_rhythm_funk__mutmut_3` - `chord_timeline(song, None)`: `simple` is only tested for truth, `None` and `False` agree
+- `sjjrs.arrange.x_hymn_voice_lines__mutmut_6` - `chord_timeline(song, None)`: `simple` is only tested for truth, `None` and `False` agree
+- `sjjrs.arrange.x_funk_symbol__mutmut_50` - `.get(... else 1, table['simple'][4])`: the key is only used for a non-integer bar length, where neither 0 nor 1 is in the table, so the 4-beat default is used either way
+- `hymn_voices_eval.x_motion_counts__mutmut_28` - `range(5)` for the first voice index: `i` = 3 and 4 both leave `range(i + 1, 4)` empty, so the pairs are the same
+- `hymn_voices_eval.x_compare__mutmut_3` - `c[v, 'printed'] = ...`: the key is set once per voice on a fresh Counter, `=` and `+=` agree
+- `hymn_voices_eval.x_compare__mutmut_7` - `c[v, 'line'] = ...`: the key is set once per voice on a fresh Counter, `=` and `+=` agree
+- `hymn_voices_eval.x_compare__mutmut_11` - `c[v, 'shared'] = ...`: the key is set once per voice on a fresh Counter, `=` and `+=` agree
+- `listening_guide.x__on__mutmut_2` - `a.get(name, None) == '1'`: a missing attribute gives None or '0', neither is '1'
+- `listening_guide.x__on__mutmut_4` - `a.get(name, )` is `a.get(name)`: the default None is not '1' either
+- `listening_guide.x__on__mutmut_5` - default `'XX0XX'` is not '1' either
+- `listening_guide.x__slides__mutmut_10` - default -2 instead of -1: both negative, `>= 0` is false either way
+- `listening_guide.x__colours__mutmut_43` - `last = None` to `""`: `last` is only compared with a chord name that ends in a colour suffix (never empty), so `None` and `""` both differ from it.
+- `listening_guide.x_song_places__mutmut_6` - `encoding='UTF-8'` is the same codec as `'utf-8'` (Python normalises the name)
+- `listening_guide.x_gap__mutmut_10` - `float('INF')` is the same value as `float('inf')`
+- `listening_guide.x_guide__mutmut_62` - `used.get(n, 1) + 1`: the counts are only compared with each other, and c -> c+1 (for c >= 1; 0 stays 0) keeps their order
+- `listening_guide.x_guide__mutmut_63` - `used.get(n, 0) + 2`: the counts are only compared with each other, and c -> 2c keeps their order
+- `bass_hymn_eval.x_extract__mutmut_11` - `chord_timeline(song, None)`: the `simple` flag is only tested for truth, None and False behave the same.
+- `bass_hymn_eval.x_tables__mutmut_6` - `or 2` instead of `or 1`: the divisor is only used when the sum is 0, and then every numerator is 0 too.
+- `bass_hymn_eval.x_tables__mutmut_17` - same as above for the interval counts (empty Counter, 0 / 2 == 0 / 1).
+- `bass_hymn_eval.x_role_distance__mutmut_4` - `or 2`: n is 0 only when printed is empty, then every `a` is 0 and `a / n` is 0 either way.
+- `bass_hymn_eval.x_role_table__mutmut_42` - `or 2` instead of `or 1`: the divisor is only used when the position has no counts, and then every numerator is 0 too.
+- `bass_hymn_eval.x_main__mutmut_189` - `score_songs(data, loo, None)` instead of `HB.Costs()`: `hymnbass.line` does `costs = costs or Costs()`, so None and the default Costs give the same lines.
+- `bass_stem.x__relative__mutmut_10` - the fallback `ref` only applies to an empty curve, where `x / 1.0` and `x` are both the same empty array.
+- `bass_stem.x_curves__mutmut_6` - `SR` is 22050, which is also librosa's default `sr` of `onset_strength`, so dropping the argument changes nothing.
+- `bass_stem.x_curves__mutmut_33` - `frame_length=2048` is librosa.pyin's default, so dropping the argument changes nothing.
+- `sjjrs.stembass.x_near__mutmut_4` - `(pc - ref - 6) % 12` and `(pc - ref + 6) % 12` differ by 12, so the modulo is the same.
+- `sjjrs.stembass.x__pitch__mutmut_42` - the largest pitch-class distance is 6, so `snap(..., 6)` and `snap(..., 7)` accept the same tones.
+- `tap_check.x__build_html__mutmut_4` - `_song_tracks` only uses `out_dir` when given an rs folder, and here it gets `None`.
+- `sjjrs.audio.x__tone__mutmut_41` - for `dur >= 6` the tone is cut at 6 s (`n`), so `(dur + release - k) / release` is already above 1 everywhere and the release clip changes nothing between 6 and 7.
+- `sjjrs.audio.x__tone__mutmut_45` - `k < dur + release` for every sample (`n` is cut there), so `(dur + release - k) / release` is never negative and the lower clip bound is never reached.
+- `sjjrs.audio.x__click__mutmut_37` - the noise is scaled by a constant and then normalised by its peak (`/ max(1e-9, abs(w).max())`), so the filter gain cancels.
+- `sjjrs.audio.x__strum_tone__mutmut_4` - `getattr(st, 'mute', None)` and `getattr(st, 'mute', False)` are both falsy for a strum without the attribute.
+- `sjjrs.audio.x__strum_tone__mutmut_21` - same for `palm_mute`: a default of `None` or `False` is falsy either way.
+- `sjjrs.audio.x__note_tone__mutmut_3` - `getattr(.., 'palm_mute', None)` and `getattr(.., 'palm_mute', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__note_tone__mutmut_15` - `getattr(.., 'harmonic', None)` and `getattr(.., 'harmonic', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__note_tone__mutmut_26` - `getattr(.., 'slap', None)` and `getattr(.., 'slap', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__note_tone__mutmut_35` - `getattr(.., 'pop', None)` and `getattr(.., 'pop', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__note_tone__mutmut_46` - `getattr(.., 'mute', None)` and `getattr(.., 'mute', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__note_tone__mutmut_63` - `getattr(.., 'tremolo', None)` and `getattr(.., 'tremolo', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__synth_rhythm__mutmut_22` - `getattr(.., 'harmonic', None)` and `getattr(.., 'harmonic', False)` are both falsy for an object without the attribute.
+- `sjjrs.audio.x__tone__mutmut_81` - only the phase of the first sample changes (the leading `0.0` becomes `1.0`), and the envelope there is `min(1, 0 / 0.006) * ... = 0`, so the output sample is 0 either way.
+- `install_requirements.x_download__mutmut_11` - `urllib.request.Request` capitalizes the header name, so `user-agent` becomes `User-agent` like the original.
+- `install_requirements.x_download__mutmut_12` - same: `USER-AGENT` is normalized to `User-agent` by `Request.add_header`.
+- `check_rs.x_muted_string_in_non_muted_chord__mutmut_11` - `== 1` becomes `!= 1` inverts the `muted` list, and `any(inv) and not all(inv)` equals `not all(muted) and any(muted)`: the same result.
+- `check_rs.x_check_instrument__mutmut_23` - `split('_', 2)[1]` is the original kind cut at its next underscore; `startswith('bass')` gives the same answer for the cut and the whole (a stem without `_` fails in both).
+- `tone_catalogue.x_find_official__mutmut_17` - a record without a `psarc` gives `is_official('')` or `is_official('XXXX')`; neither is `songs.psarc` or a `<name>_p.psarc`, so both are False.
+- `tone_catalogue.x_build__mutmut_45` - a missing `Volume` defaults to 1 instead of 0, but `nudge` then yields `min(0.0, 1.1) = 0.0`, the same as for 0.
+- `tone_catalogue.x_write_tones__mutmut_18` - `ensure_ascii=None` is falsy like `False`, so the JSON output is identical.
+- `tone_catalogue.x_main__mutmut_18` - dropping `default=None` of `--gear-data`: argparse's default is None anyway
+- `tone_catalogue.x_main__mutmut_31` - dropping `default=None` of `--write`: argparse's default is None anyway
+- `rs_tones.xǁPsarcǁ__init____mutmut_34` - `header[12:33]` on a 32-byte header is the same slice as `header[12:32]`.
+- `rs_tones.xǁPsarcǁ__init____mutmut_54` - a longer ToC entry slice (`(i + 2) * 30`) is only read at indexes below 30, so the fields are the same.
+- `rs_tones.xǁPsarcǁ__init____mutmut_55` - same: `(i + 1) * 31` only adds bytes past index 29 that are never read.
+- `rs_tones.xǁPsarcǁ__init____mutmut_69` - `int.from_bytes` without `'big'`: the byteorder defaults to `'big'` since Python 3.11.
+- `rs_tones.xǁPsarcǁ__init____mutmut_77` - same default-byteorder argument.
+- `rs_tones.xǁPsarcǁ__init____mutmut_79` - `e[25:31]` on a 30-byte entry is the same slice as `e[25:30]`.
+- `rs_tones.xǁPsarcǁ__init____mutmut_99` - same default-byteorder argument.
+- `rs_tones.xǁPsarcǁ__init____mutmut_120` - `'UTF-8'` is an alias of `'utf-8'`.
+- `rs_tones.x_read_tones__mutmut_18` - `'UTF-8-SIG'` is an alias of `'utf-8-sig'`.
+- `technique_songs.x_count_techniques__mutmut_22` - `bool(getattr(x, flag, None))` equals `bool(getattr(x, flag, False))`: both defaults are falsy.
+- `technique_songs.x_count_techniques__mutmut_28` - the initial `prev_fall` is only read when `paired` is true, and `paired` is false while `prev` is None.
+- `technique_songs.x_count_techniques__mutmut_50` - `paired` requires different frets, so `n.fret == prev fret` never reaches the comparison.
+- `technique_songs.x_count_techniques__mutmut_97` - a missing `mute` attribute gives `not None` = `not False` = True.
+- `sjjrs.hymnvoices.x__layer__mutmut_31` - the tenor's upper limit is only used as `min(hi_t, a)` and the alto `a` never exceeds 127, so 128 and 127 give the same tenors.
+- `sjjrs.hymnvoices.x__pair_transition__mutmut_49` - for `i = 4` the inner `range(i + 1, 4)` is empty, so the extra outer iteration does nothing.
+- `sjjgui.requirements.x__vtuple_step__mutmut_7` - after a double dot `groups` is empty, and with empty `groups` the `dot` flag only chooses between `groups + [tok]` and `[tok]` for a digit (both `[tok]`); a dot or text token gives the same result either way.
+- `md2html.x_render__mutmut_8` - `and` to `or`: only inline tokens have children, and an inline token with empty children is rewritten to an empty list either way.
+- `md2html.x_render__mutmut_20` - renderer env `{}` to `None`: no CommonMark rule of markdown-it-py reads the env, so the output is identical.
+- `make_all.x_step_beat__mutmut_37` - `problem` is only ever tested for truthiness, so `None` and `""` behave the same
+- `rs_tones.x_main__mutmut_59` - `ensure_ascii=False` to `None`: `json.dumps` only tests the flag for truthiness, so `None` and `False` give identical output.
+- `sjjrs.sections.x_section_name__mutmut_17` - the join separator only matters for a multi-token word, and no key of `WORDS` contains a space, so any joined string gives `None`.
+- `beat_tightness.x_separate_sources__mutmut_10` - `librosa.load(..., mono=False)` to `mono=None`: librosa only tests `mono` for truthiness, so `None` and `False` load the same multi-channel signal (and the function needs the Demucs venv, `pragma: no cover`).
+- `sjj_rs.x_write_results__mutmut_109` - `row(r, False)` to `row(r, None)`: `why` is only tested for truthiness, so `None` and `False` give the same row.
+- `sjj_rs.x_main__mutmut_175` - `encoding='utf-8'` to `'UTF-8'`: Python codec names are case-insensitive, so the file is read identically.
+- `sjj_rs.x_main__mutmut_258` - `encoding='utf-8'` to `'UTF-8'`: Python codec names are case-insensitive, so the file is read identically.
+- `sjjrs.chords.x__strummable__mutmut_15` - `range(played[0], ...)` to `range(played[1], ...)`: `played[0]` is by definition a played string (fret >= 0), so skipping it in the hole check changes nothing.
+- `sjjrs.chords.x_find_voicing__mutmut_12` - the `slack` argument of `strummed_voicings` only drops shapes after the cheapest one, and `find_voicing` returns `vs[0]`, which every slack keeps.
+- `sjjrs.chords.x_find_voicing__mutmut_13` - same as `x_find_voicing__mutmut_12`: slack 1 vs 0 keeps the cheapest shape first, and only that is returned.
+- `make_release.x_write_zip__mutmut_41` - `encode('utf-8')` to `'UTF-8'`: Python codec names are case-insensitive.
+- `leadsheet.x__courtesy_key__mutmut_46` - `courtesy[0][0] - 1` to `- 2` as `clef_x` of `read_keysig`: the first courtesy accidental is the leftmost, so it is never skipped (`x < clef_x`) and `x - clef_x` is 1 or 2, far below the threshold 20.
+- `leadsheet.x__set_lengths__mutmut_1` - `now = None` to `""`: a first measure without a time signature crashes in `bar_length` either way (only the exception type, TypeError vs IndexError, differs).
+- `leadsheet.x__set_lengths__mutmut_28` - `sum(..., Fr(0))` to `sum(...)`: the start value 0 gives the same Fraction for any event and `0 == Fr(0)` for no events.
+- `leadsheet.x__m21_note__mutmut_53` - `applyRaw=True` to `None`: with `syllabic` always given, music21's `Lyric` keeps the text and syllabic unchanged for either value.
+- `sjjrs.webtext.x_cached_source__mutmut_15` - `encoding='utf-8'` to `'UTF-8'`: Python codec names are case-insensitive.
+- `sjjrs.webtext.x__write__mutmut_46` - `encoding='utf-8'` to `'UTF-8'`: Python codec names are case-insensitive.
+- `build_dlc.x__up_to_date__mutmut_5` - `encoding='utf-8'` to `'UTF-8'`: Python codec names are case-insensitive.
+- `svg_score.x_extract_parallel__mutmut_79` - `encoding='utf-8'` to `'UTF-8'`: Python codec names are case-insensitive.
+- `build_dlc.x_main__mutmut_115` - `r = None` to `""`: `r` is only used as `r.returncode if r else 0`, and both are falsy.
+- `svg_lead.x_song_texts__mutmut_29` - SQL keywords and column names are case-insensitive in SQLite, so the lower-cased query returns the same title.
+- `svg_lead.x_song_texts__mutmut_30` - SQL keywords and column names are case-insensitive in SQLite, so the upper-cased query returns the same title.
+- `svg_score.x__path_element__mutmut_44` - `< 0.0006` to `<= 0.0006` for `abs(m[3] + 0.998)`: the difference of two doubles near 1 lies on a 1.1e-16 grid that does not contain the double 0.0006, so no matrix gives exactly the boundary.
+- `download_mp3.x_main__mutmut_172` - `ensure_ascii=False` to `None`: `json.dumps` only tests it for truthiness.
+- `make_calibration.x_ode__mutmut_106` - the program number of the drums part: `make_midi` writes no `program_change` for the DRUMS channel, so it never reaches the file.
+- `score2bass.x_is_octave_shape__mutmut_5` - `>` to `>=`: for equal string numbers either order gives `lo[0] - hi[0] == 0`, never 2.
+- `sjjpdf.m21out.x__m21_head__mutmut_11` - `accidental = 'NATURAL'`: music21 normalizes the accidental name, so the result is the same natural.
+- `sjjpdf.page.x__measures_of_bars__mutmut_6` - the kind label `'start'` of the first bound is never read (only `'start-repeat'` is compared), so 'START' behaves the same.
+- `svg_lead_text.x_main__mutmut_15` - `bad = False` to `None`: `bad` is only used in `bad or ...` and `1 if bad else 0`, truthiness only.
+- `tap_report_leads.x_one_song__mutmut_222` - `np.asarray(taps, float)` without the dtype: the taps are already floats (ms), and integer arrays give the same values in the later comparisons.
+- `validate.x__bar_issue__mutmut_12` - `lens[i] > ts_list[i]` to `>=`: the equal case already returned `(None, 1)` on the first line, so `>` and `>=` see the same inputs.

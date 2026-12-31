@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Személyes használati megállapodás - drótváz</title>
+<!--
+  Wireframe of the personal-use agreement (tools/sjjgui/dialogs.py, agreement_dialog), shown at every start before the
+  main window does anything. Drawn from the code, not from a screenshot. The numbered red markers refer to the callouts
+  of docs/wireframe-agreement.hu.md. The small script only lets a click on a marker show its callout text and switches the
+  window between its two states (checkbox off / on); without it the page shows both states' descriptions as text.
+-->
+<style>
+  :root { --bg: #f0f0f0; --panel: #ffffff; --line: #a0a0a0; --text: #1a1a1a; --muted: #606060; --accent: #c62828; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #d9dde3; font: 13px/1.35 "Segoe UI", Tahoma, sans-serif; color: var(--text); }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 40px 0 6px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); max-width: 900px; }
+  code { font-family: Consolas, monospace; font-size: 12px; }
+
+  /* the modal window (720 x 640 the first time) */
+  .window { width: 720px; height: 640px; background: var(--bg); border: 1px solid #707070; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+            display: flex; flex-direction: column; position: relative; }
+  .titlebar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 10px;
+              border-bottom: 1px solid #c0c0c0; }
+  .titlebar .x { width: 34px; text-align: center; color: #444; position: relative; }
+  .textbox { flex: 1; min-height: 0; margin: 10px 10px 4px; position: relative; border: 1px solid var(--line); background: var(--panel); }
+  .agreement { position: absolute; inset: 0 12px 0 0; overflow: auto; padding: 10px; white-space: pre-wrap; font: 13px/1.4 "Segoe UI", sans-serif;
+               scrollbar-width: none; }
+  .agreement::-webkit-scrollbar { display: none; }
+  .vbar { position: absolute; top: 0; right: 0; bottom: 0; width: 12px; background: #ececec; border-left: 1px solid #d0d0d0; }
+  .vbar .thumb { position: absolute; left: 2px; right: 2px; top: 4px; height: 62%; background: #b8b8b8; border-radius: 3px; }
+  .link { color: #0563c1; text-decoration: underline; cursor: pointer; margin: 0 12px; font-size: 13px; }
+  .lang { margin: 2px 12px 6px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .lang .combo { border: 1px solid #888; background: #fff; padding: 1px 22px 1px 6px; min-width: 70px; }
+  .check { margin: 4px 12px; display: flex; align-items: center; gap: 6px; }
+  .box { width: 13px; height: 13px; border: 1px solid #333; background: #fff; display: inline-block; text-align: center;
+         font: 11px/11px "Segoe UI", sans-serif; cursor: pointer; }
+  .bar { display: flex; justify-content: flex-end; gap: 6px; padding: 4px 10px 10px; }
+  button { font: inherit; background: #e1e1e1; border: 1px solid #adadad; padding: 3px 10px; border-radius: 0; color: var(--text); }
+  button[disabled] { color: #a0a0a0; }
+  .window.on button.accept { color: var(--text); border: 2px solid #0078d7; }
+  .window.on .box::after { content: "\2713"; }
+  .state-on { display: none; }
+  .window.on ~ .states .state-off { display: none; }
+  .window.on ~ .states .state-on { display: inline; }
+
+  /* markers and tooltips */
+  .callout { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff;
+             font: 700 11px/18px "Segoe UI", sans-serif; text-align: center; vertical-align: middle; cursor: pointer; position: relative; }
+  .callout .tip { display: none; position: absolute; left: 22px; top: -4px; width: 300px; z-index: 5; background: #ffffe1;
+                  border: 1px solid #767676; padding: 6px 8px; font: normal 12px/1.35 "Segoe UI", sans-serif; color: #000;
+                  text-align: left; box-shadow: 2px 2px 6px rgba(0,0,0,.25); cursor: default; }
+  .callout:hover .tip, .callout.open .tip { display: block; }
+  .pin { position: absolute; z-index: 6; }
+  .tip.left { left: auto; right: 22px; }
+
+  /* what follows the window */
+  .flow { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid #707070; box-shadow: 0 4px 14px rgba(0,0,0,.25); width: 420px; }
+  .card .head { background: #f5f5f5; border-bottom: 1px solid #ccc; padding: 6px 10px; font-weight: 600; }
+  .card .in { padding: 10px; }
+  .console { font: 12px/1.4 Consolas, monospace; background: #fff; border: 1px solid var(--line); padding: 6px; }
+  .states { margin-top: 10px; color: var(--muted); max-width: 720px; }
+  #shown { margin-top: 12px; max-width: 720px; min-height: 2em; padding: 6px 8px; background: #fff; border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>Személyes használati megállapodás - drótváz</h1>
+<p class="lead">Modális ablak, amely a program <b>minden indításakor</b> megjelenik (<code>start.cmd</code> -&gt; <code>tools/sjj_gui.py</code>,
+<code>App.begin</code> -&gt; <code>sjjgui.dialogs.agreement_dialog</code>), a követelmények ellenőrzése előtt. A látható állapot:
+az első indítás (720 x 640), a szöveg az elejére görgetve, a görgetősáv látszik, mert a szöveg nem fér ki, a
+jelölőnégyzet még nincs kipipálva. A jelölőnégyzetre kattintva látszik a másik állapot; egy piros jelölőre kattintva az
+ablak alatt jelenik meg a megjegyzése. A jelölők a <code>wireframe-agreement.hu.md</code> megjegyzéseire utalnak. Az ablak
+feliratai úgy állnak itt, ahogy a program mutatja őket (angolul); a magyarázó szövegek magyarok.</p>
+
+<div class="window" id="win">
+  <div class="titlebar"><span>Személyes felhasználási megállapodás</span>
+    <span class="x">&#x2715;<span class="callout pin" style="right:-4px; top:-2px">7<span class="tip left">Az ablak bezárógombja ugyanúgy működik, mint az „Elutasítom”.</span></span></span></div>
+
+  <div class="textbox">
+    <div class="agreement">SZEMÉLYES FELHASZNÁLÁSI MEGÁLLAPODÁS
+
+Ez a program egy daloskönyvet (PDF-et), egy kiadványfájlt és felvételeket olvas, amelyeket te magad töltesz le, és ezekből kottákat (MusicXML), hangfájlokat (arrangement-előnézeteket, átalakított hangot) és Rocksmith 2014 fájlokat (feldolgozásokat, csomagokat) állít elő.
+
+Ennek a szoftvernek nincs jogi kapcsolata a jw.org-gal vagy általában Jehova Tanúival, és a jw.org semmilyen felelősséget nem vállal a programért vagy az általa előállított fájlokért.
+
+A fejlesztő Jehova Tanúja és szoftverfejlesztő, de a projektben használt technológiák nem a fejlesztő szakterületéhez tartoznak. A projekt teljes egészében a Claude Code-dal készült (mesterséges intelligenciával támogatott, "vibe coding"): a kódot a fejlesztő irányításával az MI generálta, nem kézzel írták.
+
+A letöltött és az előállított anyag szerzői jogi védelem alatt áll. A program használatával elfogadod, hogy:
+
+1. Az előállított kottafájlok, hangfájlok és Rocksmith fájlok, valamint minden, a játékban felvett videó csak a saját személyes használatodra szolgál.
+
+2. NEM osztod meg, nem töltöd fel, nem teszed közzé, nem adod el és semmilyen más módon sem terjeszted őket, semmilyen platformon: sem fájlmegosztó vagy egyéni dalokat gyűjtő oldalakon, sem közösségi médiában, sem videómegosztó platformokon, sem üzenetben vagy e-mailben, sem pendrive-on vagy bármilyen más adathordozón.
+
+3. Ez vonatkozik azokra a videókra és közvetítésekre is, amelyeken az előállított dalok látszanak vagy hallatszanak.
+
+4. Te felelsz a letöltött és az előállított fájlokért, és azért, hogy azok csak a saját számítógépeden maradjanak.
+
+5. A programot úgy adjuk, ahogy van, garancia nélkül.
+
+Magának a programnak (ennek a projektnek) a megosztása másokkal, vagy az, hogy segítesz nekik beállítani és futtatni a saját számítógépükön, rendben van - a fenti korlátozás csak az előállított fájlokra vonatkozik, nem az őket készítő programra.
+
+A program a PolyForm Noncommercial License 1.0.0 és kiegészítő feltételek szerint licencelt (LICENSE.md, az alábbi hivatkozás): bármilyen nem kereskedelmi célra szabadon használható, kereskedelmi célra nem.
+
+Ha nem értesz egyet, zárd be ezt az ablakot; a program nem indul el.
+</div>
+    <div class="vbar"><div class="thumb"></div></div>
+    <span class="callout pin" style="left:8px; top:8px">1<span class="tip">A megállapodás szövege (csak olvasható, sortöréssel).</span></span>
+    <span class="callout pin" style="right:16px; top:40%">2<span class="tip left">Automatikusan elrejtőző görgetősáv: csak akkor látszik, ha a szöveg nem fér ki.</span></span>
+  </div>
+
+  <div class="lang"><span>Language / Nyelv / Sprache</span><span class="combo">Magyar &#x25BE;</span>
+    <span class="callout">3<span class="tip">Nyelvválasztó (English, Magyar, Deutsch): az ablak a Windows nyelvén nyílik meg; a választás átváltja a szöveget, a címet, a linket és a gombokat.</span></span></div>
+  <div><a class="link" href="../LICENSE.hu.md">A teljes licenc elolvasása (LICENSE.hu.md)</a>
+    <span class="callout">4<span class="tip">Megnyitja a licencet a böngészőben, a választott nyelven.</span></span></div>
+  <div class="check"><span class="box" id="box" role="checkbox" tabindex="0"></span>
+    <span>A fájlokat csak személyes célra használom, és senkivel nem osztom meg őket.</span>
+    <span class="callout">5<span class="tip">A pipálás engedélyezi az „Elfogadom, tovább” gombot; a pipa levétele újra letiltja.</span></span></div>
+  <div class="bar">
+    <span class="callout">6<span class="tip left">Elutasítom / Elfogadom, tovább.</span></span>
+    <button>Elutasítom</button>
+    <button class="accept" id="accept" disabled>Elfogadom, tovább</button>
+  </div>
+  <span class="callout pin" style="right:-9px; bottom:-9px">8<span class="tip left">A méret és a pozíció megmarad.</span></span>
+</div>
+<p class="states"><span class="state-off">Állapot: a jelölőnégyzet nincs kipipálva, az „Elfogadom, tovább” le van tiltva.</span>
+<span class="state-on">Állapot: a jelölőnégyzet ki van pipálva, az „Elfogadom, tovább” engedélyezve van.</span></p>
+<div id="shown"></div>
+
+<h2>Mi történik ezután</h2>
+<div class="flow">
+  <div class="card">
+    <div class="head">Elfogadom, tovább</div>
+    <div class="in">Az ablak bezárul (a mérete és a helye mentődik), és elindul a főablak; a konzolja ezt írja ki:
+      <div class="console">Agreement accepted. Generated files are for personal use only and must not be shared.<br>
+      Checking the requirements...</div>
+      Ezután a követelmények ellenőrzése jön (DLC Builder, Wwise, .NET SDK, Git; opcionálisan JDK és Android SDK).
+      Semmi sem tárolódik: a megállapodást a következő indításkor újra megkérdezi.</div>
+  </div>
+  <div class="card">
+    <div class="head">Elutasítom, vagy az ablak bezárógombja</div>
+    <div class="in">Az ablak bezárul (a mérete és a helye mentődik), a főablak megsemmisül, és a program véget ér.
+      Semmit sem olvasott be, töltött le vagy generált.</div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var win = document.getElementById('win'), box = document.getElementById('box'),
+        accept = document.getElementById('accept'), shown = document.getElementById('shown');
+    function toggle() { var on = win.classList.toggle('on'); accept.disabled = !on; box.setAttribute('aria-checked', on); }
+    box.addEventListener('click', toggle);
+    box.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); toggle(); } });
+    document.querySelectorAll('.callout').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var tip = c.querySelector('.tip');
+        shown.textContent = 'Megjegyzés ' + c.firstChild.textContent.trim() + ': ' + (tip ? tip.textContent : '');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package editor - annotated picture of the window</title>
+<!--
+  Annotated picture of the modal package editor (tools/sjjgui/packageeditor.py), revision 2 as implemented (named
+  packages with a free RGB colour, a tone on every arrangement, the tone catalogue, unique name + colour for new
+  packages, saving deletes only the changed packages).
+  No scripts: tooltips and the hover state of the colour rectangle are CSS only. The interactions are described in
+  docs/package-editor-wireframe.md; the numbered red markers refer to its "Callouts" section.
+-->
+<style>
+  :root {
+    --bg: #f0f0f0; --panel: #ffffff; --line: #a0a0a0; --text: #1a1a1a; --muted: #606060;
+    --reach: #c8ecc8; --reserve: #fbf0b0; --sel: #cfe3ff; --accent: #c62828; --err: #d32f2f;
+    --blue: #1a365d; --green: #1e6238; --yellow: #e8be28; --red: #962424; --orange: #d66e18; --purple: #5c2e80; --brown: #6e4626; --white: #eceae2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #d9dde3; font: 13px/1.35 "Segoe UI", Tahoma, sans-serif; color: var(--text); }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 40px 0 6px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); max-width: 1180px; }
+  code { font-family: Consolas, monospace; font-size: 12px; }
+
+  /* the modal window */
+  .window { width: 1180px; background: var(--bg); border: 1px solid #707070; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  .titlebar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 10px;
+              border-bottom: 1px solid #c0c0c0; }
+  .titlebar .x { width: 34px; text-align: center; color: #444; }
+  .body { display: grid; grid-template-columns: 330px 1fr; gap: 10px; padding: 10px; }
+  fieldset { border: 1px solid #b8b8b8; margin: 0; padding: 6px 8px 8px; background: var(--bg); }
+  legend { padding: 0 4px; font-weight: 600; }
+
+  /* left: arrangements and tones */
+  .palette { background: var(--panel); border: 1px solid var(--line); height: 360px; overflow: auto; padding: 2px 0; }
+  .grp { font-weight: 600; padding: 3px 6px; background: #e6e6e6; border-top: 1px solid #d0d0d0; }
+  .grp:first-child { border-top: 0; }
+  .item { display: flex; align-items: center; gap: 6px; padding: 1px 6px 1px 18px; cursor: grab; position: relative; }
+  .item:hover { background: #eef4ff; }
+  .item .key { font-family: Consolas, monospace; flex: 1; }
+  .item .dt { color: #777; font-size: 11px; }
+  .info { width: 15px; height: 15px; border-radius: 50%; border: 1px solid #3866b0; color: #3866b0; font: italic 600 11px/13px Georgia, serif;
+          text-align: center; cursor: help; position: relative; flex: none; }
+  .info .tip { display: none; position: absolute; left: 22px; top: -4px; width: 310px; z-index: 5; background: #ffffe1;
+               border: 1px solid #767676; padding: 6px 8px; font: normal 12px/1.35 "Segoe UI", sans-serif; color: #000;
+               text-align: left; box-shadow: 2px 2px 6px rgba(0,0,0,.25); cursor: default; }
+  .info:hover .tip, .info.open .tip { display: block; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .avail { display: block; margin-top: 4px; color: #555; }
+  .tones { background: var(--panel); border: 1px solid var(--line); padding: 2px 0; }
+  .tone { display: flex; align-items: center; gap: 6px; padding: 1px 6px 1px 8px; cursor: grab; }
+  .tone:hover { background: #eef4ff; }
+  .tone .key { font-family: Consolas, monospace; width: 122px; }
+  .tone .what { color: #777; font-size: 12px; flex: 1; }
+  .tone .info .tip { left: 22px; top: -4px; z-index: 7; }
+  .num { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; background: #444; color: #fff; text-align: center;
+         font: 600 11px/18px "Segoe UI", sans-serif; padding: 0 4px; }
+  .num.g { background: #3a5f8f; } .num.b { background: #6b4a1f; }
+
+  /* right: the package tree */
+  .right { display: grid; grid-template-rows: auto 1fr auto auto; gap: 8px; }
+  .toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  button, .btn { font: inherit; background: #e1e1e1; border: 1px solid #adadad; padding: 3px 10px; border-radius: 0; color: var(--text); }
+  button.default { border: 2px solid #0078d7; }
+  button[disabled] { color: #a0a0a0; }
+  .count { margin-left: auto; color: var(--muted); }
+  .tree { background: var(--panel); border: 1px solid var(--line); height: 420px; overflow: auto; position: relative;
+          scrollbar-width: none; padding-right: 12px; }
+  .tree::-webkit-scrollbar { display: none; }
+  .treebox { position: relative; }
+  .vbar { position: absolute; top: 1px; right: 1px; bottom: 1px; width: 11px; background: #ececec; border-left: 1px solid #d0d0d0; }
+  .vbar .thumb { position: absolute; left: 2px; right: 2px; top: 22px; height: 45%; background: #b8b8b8; border-radius: 3px; }
+  .tree table { border-collapse: collapse; width: 100%; }
+  .tree th { position: sticky; top: 0; background: #f5f5f5; border-bottom: 1px solid #ccc; text-align: left; font-weight: 400;
+             padding: 2px 6px; color: #333; z-index: 1; }
+  .tree td { padding: 1px 6px; white-space: nowrap; }
+  .tree td.c2 { width: 150px; }
+  .tree td.c3 { color: var(--muted); }
+  tr.pkg td { font-weight: 600; background: #fafafa; border-top: 1px solid #e3e3e3; }
+  tr.slot td.c1 { padding-left: 26px; color: #333; }
+  tr.var td.c1 { padding-left: 46px; font-family: Consolas, monospace; }
+  tr.reach td { background: var(--reach); }
+  tr.reserve td { background: var(--reserve); }
+  tr.sel td { background: var(--sel); outline: 1px dotted #1d5fbf; }
+  tr.drop td { box-shadow: inset 0 2px 0 #1d5fbf; }
+  tr.bad td { color: var(--err); }
+  .tw { display: inline-block; width: 12px; color: #555; font-family: Consolas, monospace; }
+  .sq { display: inline-block; width: 12px; height: 12px; border: 1px solid #555; vertical-align: -1px; margin-right: 4px; }
+  .sq.none { background: repeating-linear-gradient(45deg, #fff 0 3px, #bbb 3px 6px); }
+  .tc { font-family: Consolas, monospace; font-size: 12px; color: #222; }
+  .tc.def { color: #888; }
+
+  /* package details */
+  .details { display: grid; grid-template-columns: 92px 1fr 1fr 1fr 150px; gap: 4px 8px; align-items: center; }
+  .details .hdr { color: var(--muted); font-size: 12px; }
+  input[type=text] { font: inherit; border: 1px solid #7a7a7a; padding: 2px 4px; width: 100%; background: #fff; }
+  input.err { border: 2px solid var(--err); background: #fff5f5; }
+  .errmsg { color: var(--err); font-size: 12px; }
+  .colourbox { grid-column: 5; grid-row: 1 / span 4; align-self: stretch; position: relative; border: 1px solid #555;
+               border-radius: 3px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center;
+               padding-bottom: 6px; color: #fff; font-size: 12px; transition: box-shadow .1s; min-height: 104px; }
+  .colourbox .hint { visibility: hidden; background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 2px; }
+  .colourbox:hover, .colourbox.hover { box-shadow: 0 0 0 3px #0078d7; border-color: #0078d7; }
+  .colourbox:hover .hint, .colourbox.hover .hint { visibility: visible; }
+  .colourbox .rgb { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font: 11px Consolas, monospace; opacity: .85; }
+  .colourbox.none { background: repeating-linear-gradient(45deg, #fff 0 8px, #ddd 8px 16px); color: var(--err);
+                    border: 2px dashed var(--err); align-items: center; padding: 0; font-weight: 600; }
+  .cursor { position: absolute; right: 22px; bottom: 28px; width: 18px; }
+
+  /* bottom */
+  .bottom { display: flex; gap: 8px; padding: 8px 10px 10px; border-top: 1px solid #c8c8c8; align-items: center; }
+  .bottom .spacer { flex: 1; }
+
+  /* overlays drawn on the wireframe */
+  .callout { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff;
+             font: 700 11px/18px "Segoe UI", sans-serif; text-align: center; vertical-align: middle; }
+  .pin { position: absolute; z-index: 6; }
+
+  /* dialogs */
+  .dialogs { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+  .dialog { background: #fff; border: 1px solid #707070; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  .dialog .msg { display: flex; gap: 12px; padding: 16px; }
+  .dialog .row { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; background: #f0f0f0; border-top: 1px solid #ddd; }
+  .dialog ul { margin: 4px 0 8px; padding-left: 18px; }
+  .dialog li { margin: 1px 0; }
+
+  /* Windows colour dialog (tkinter.colorchooser.askcolor) */
+  .cc { width: 470px; background: #f0f0f0; }
+  .cc .in { display: grid; grid-template-columns: 216px 1fr; gap: 10px; padding: 10px; }
+  .cc .basic { display: grid; grid-template-columns: repeat(8, 22px); gap: 4px; }
+  .cc .basic span { width: 22px; height: 18px; border: 1px solid #777; }
+  .cc .spec { height: 150px; border: 1px solid #777;
+              background: linear-gradient(to bottom, rgba(128,128,128,0), #808080), linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red); }
+  .cc .fields { display: grid; grid-template-columns: auto 52px auto 52px; gap: 4px 6px; align-items: center; margin-top: 8px; }
+  .cc .fields input { width: 52px; }
+  .cc .now { height: 34px; border: 1px solid #777; margin-top: 8px; }
+
+  /* closing note */
+  .note { max-width: 1180px; color: var(--muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Package editor</h1>
+<p class="lead">Modal window over the main screen, opened by the "&#x2699; Packages" button. Shown state: package
+<b>Orange</b> selected; the mouse is over its colour rectangle (hover state: blue frame, hand cursor, "Click to change"),
+every arrangement row shows the tone it plays, and the tone catalogue holds 20
+tones. The red markers <span class="callout">1</span> ... refer to the callouts in <code>package-editor-wireframe.md</code>.
+Below the window: the colour chooser, a new package that is not finished yet, the save confirmation and a link to
+the page of the default package set and the tone catalogue.</p>
+
+<div class="window">
+  <div class="titlebar"><span>Packages</span><span class="x">&#x2715;</span></div>
+
+  <div class="body">
+    <!-- ======================================================== LEFT -->
+    <div style="display:grid; gap:8px; align-content:start">
+    <fieldset>
+      <legend>Arrangements <span class="callout">1</span></legend>
+      <div class="palette">
+        <div class="grp">Lead</div>
+        <div class="item"><span class="key">lead</span><span class="dt">1</span>
+          <span class="info">i<span class="tip"><b>Lead - melody</b>The top voice of the right hand (the melody), played as
+          single notes.<span class="avail">Every song. Default tone 1 lead_clean.</span></span></span></div>
+        <div class="item"><span class="key">lead_expr</span><span class="dt">2</span>
+          <span class="info">i<span class="tip"><b>Lead - expressive melody</b>The melody with hammer-ons and pull-offs on slurred
+          notes and melismas, one finger per fret.<span class="avail">Every song. Default tone 2 lead_warm.</span></span></span></div>
+
+        <div class="grp">Rhythm</div>
+        <div class="item"><span class="key">rhythm</span><span class="dt">9</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_simple</span><span class="dt">11</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_power</span><span class="dt">10</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_finger</span><span class="dt">13</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_arp</span><span class="dt">13</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_pattern</span><span class="dt">11</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_full</span><span class="dt">11</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_boomchick</span><span class="dt">9</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_triads</span><span class="dt">14</span>
+          <span class="info">i<span class="tip"><b>Rhythm - triads on top</b>Three-note triads on the G-B-E strings, each the
+          inversion nearest to the previous one.<span class="avail">Every song. Default tone 14 guitar_chorus.</span></span></span></div>
+        <div class="item"><span class="key">rhythm_voices</span><span class="dt">13</span>
+          <span class="info">i<span class="tip"><b>Rhythm - alto and tenor voices</b>The alto and tenor voices of the score, as
+          written: every note of the two inner voices, played as two-note shapes; on a lead sheet the inner voices are generated from the melody and
+          the chords.<span class="avail">Default tone 13 guitar_fingerpick.</span></span></span></div>
+        <div class="item"><span class="key">rhythm_voices_simple</span><span class="dt">11</span><span class="info">i</span></div>
+        <div class="item"><span class="key">rhythm_voices_bass</span><span class="dt">8</span><span class="info">i</span></div>
+
+        <div class="grp">Bass</div>
+        <div class="item"><span class="key">bass</span><span class="dt">16</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_high</span><span class="dt">16</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_dropd</span><span class="dt">16</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_chords_low</span><span class="dt">19</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_chords</span><span class="dt">19</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_melody</span><span class="dt">18</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_melody_chords</span><span class="dt">19</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_melody_expr</span><span class="dt">20</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_walk</span><span class="dt">17</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_boomchick</span><span class="dt">21</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_arp</span><span class="dt">22</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_hymn</span><span class="dt">17</span><span class="info">i</span></div>
+        <div class="item"><span class="key">bass_stem</span><span class="dt">16</span><span class="info">i</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tones <span class="callout">2</span></legend>
+      <div class="tones">
+        <div class="tone"><span class="num g">1</span><span class="key">lead_clean</span><span class="what">clean melody, spring verb</span><span class="info">i<span class="tip"><b>lead_clean - Clean melody</b>A clean, round valve-amp tone with a touch of tube spring reverb. Soft attack, no grit: every note of the melody stands clear without sounding harsh. Style: indie pop.</span></span></div>
+        <div class="tone"><span class="num g">2</span><span class="key">lead_warm</span><span class="what">warm clean, plate verb</span><span class="info">i<span class="tip"><b>lead_warm - Warm clean</b>Darker and fuller than lead_clean: the EQ takes off the highs, a plate reverb adds space. Made for long, connected legato lines. Style: 70s southern rock.</span></span></div>
+        <div class="tone"><span class="num g">3</span><span class="key">lead_drive</span><span class="what">singing overdrive</span><span class="info">i<span class="tip"><b>lead_drive - Singing overdrive</b>A germanium drive pedal in front of a British-style amp: light, warm distortion that makes long notes sustain and "sing" without getting heavy. Style: 70s Latin rock.</span></span></div>
+        <div class="tone"><span class="num g">4</span><span class="key">lead_echo</span><span class="what">clean with a soft delay</span><span class="info">i<span class="tip"><b>lead_echo - Clean with soft echo</b>A compressed clean amp with an analogue delay and hall reverb; every note gets a quiet repeat. Spacious and floating. Style: 80s pop rock.</span></span></div>
+        <div class="tone"><span class="num g">5</span><span class="key">lead_tremolo</span><span class="what">clean, amp tremolo</span><span class="info">i<span class="tip"><b>lead_tremolo - Clean with tremolo</b>A clean combo with amp tremolo (a gentle, regular pulse in the volume) and spring reverb: dreamy and vintage. Style: 60s folk rock.</span></span></div>
+        <div class="tone"><span class="num g">6</span><span class="key">lead_blues</span><span class="what">warm blues lead</span><span class="info">i<span class="tip"><b>lead_blues - Warm blues lead</b>An almost clean valve combo pushed just to the edge of break-up, with a plate reverb: touch-sensitive and warm, made for expressive bends and vibrato. Style: 60s blues.</span></span></div>
+        <div class="tone"><span class="num g">7</span><span class="key">lead_twang</span><span class="what">bright twang</span><span class="info">i<span class="tip"><b>lead_twang - Bright twang</b>A bright, snappy, slightly pushed clean tone with a short plate reverb: the classic country / soul guitar sound that cuts through. Style: 70s soul.</span></span></div>
+        <div class="tone"><span class="num g">8</span><span class="key">lead_jazz</span><span class="what">dark jazz clean</span><span class="info">i<span class="tip"><b>lead_jazz - Dark jazz clean</b>A solid-state clean amp with the treble rolled off and a digital reverb: dark, mellow, soft attack, like a hollow-body jazz guitar. Style: jazz rock.</span></span></div>
+        <div class="tone"><span class="num g">9</span><span class="key">rhythm_clean</span><span class="what">clean electric strum</span><span class="info">i<span class="tip"><b>rhythm_clean - Clean electric strum</b>A sparkling clean valve combo with spring and plate reverb: chords ring clearly, the strums stay light. Style: 70s reggae.</span></span></div>
+        <div class="tone"><span class="num g">10</span><span class="key">rhythm_crunch</span><span class="what">crunch, power chords</span><span class="info">i<span class="tip"><b>rhythm_crunch - Crunch</b>A British-style amp at medium gain straight into a 4x12 cabinet: chords with bite and body, ideal for power chords. Style: 70s hard rock.</span></span></div>
+        <div class="tone"><span class="num g">11</span><span class="key">guitar_acoustic</span><span class="what">acoustic, strummed</span><span class="info">i<span class="tip"><b>guitar_acoustic - Strummed acoustic</b>The acoustic emulator with compression: an even, full steel-string sound for strumming and for a melody on an acoustic. Style: 60s folk rock.</span></span></div>
+        <div class="tone"><span class="num g">12</span><span class="key">guitar_12string</span><span class="what">12-string acoustic</span><span class="info">i<span class="tip"><b>guitar_12string - 12-string acoustic</b>An octave-up pedal before the acoustic emulator plus a studio chorus: the shimmering, doubled sound of a 12-string guitar. Style: 90s grunge.</span></span></div>
+        <div class="tone"><span class="num g">13</span><span class="key">guitar_fingerpick</span><span class="what">acoustic, picked</span><span class="info">i<span class="tip"><b>guitar_fingerpick - Picked acoustic</b>The acoustic emulator into a tube DI and a PA cabinet with a chamber reverb: intimate and detailed, every picked string is heard. Style: indie pop.</span></span></div>
+        <div class="tone"><span class="num g">14</span><span class="key">guitar_chorus</span><span class="what">clean chorus</span><span class="info">i<span class="tip"><b>guitar_chorus - Clean chorus</b>A clean combo with compression and chorus: the chorus doubles and slightly detunes every note, so simple triads sound wide and shimmering. Style: 80s new wave.</span></span></div>
+        <div class="tone"><span class="num g">15</span><span class="key">guitar_tremolo</span><span class="what">clean tremolo</span><span class="info">i<span class="tip"><b>guitar_tremolo - Clean tremolo</b>A clean valve combo with a tremolo pedal: chords pulse gently in volume, giving a strummed part a swampy, vintage colour. Style: 60s swamp rock.</span></span></div>
+        <div class="tone"><span class="num b">16</span><span class="key">bass_default</span><span class="what">round finger bass</span><span class="info">i<span class="tip"><b>bass_default - Round finger bass</b>A big valve bass head into an 8x10 cabinet with a multi-band compressor: full, round and even; the all-round bass sound. Style: 70s soft rock.</span></span></div>
+        <div class="tone"><span class="num b">17</span><span class="key">bass_vintage</span><span class="what">vintage tube, short</span><span class="info">i<span class="tip"><b>bass_vintage - Vintage tube bass</b>A small vintage tube bass amp into a 1x15: warm, woody, short notes with a soft attack, the sound of old country and gospel records. Style: 70s country rock.</span></span></div>
+        <div class="tone"><span class="num b">18</span><span class="key">bass_mellow</span><span class="what">soft, warm</span><span class="info">i<span class="tip"><b>bass_mellow - Soft, warm bass</b>A vintage valve bass head into a 2x15 with compression: deep and soft with almost no click, so a bass melody can sing. Style: 60s soul pop.</span></span></div>
+        <div class="tone"><span class="num b">19</span><span class="key">bass_pick</span><span class="what">bright, punchy</span><span class="info">i<span class="tip"><b>bass_pick - Punchy picked bass</b>A modern bass head into a 1x15 with two EQs lifting the upper mids: bright, punchy, a clear attack; double stops stay distinct. Style: 90s alternative rock.</span></span></div>
+        <div class="tone"><span class="num b">20</span><span class="key">bass_chorus</span><span class="what">bass chorus</span><span class="info">i<span class="tip"><b>bass_chorus - Bass chorus</b>A chorus pedal in front of the valve bass head: a wide, shimmering, slightly detuned sheen, typical of melodic 80s bass lines. Style: 80s new wave.</span></span></div>
+        <div class="tone"><span class="num b">21</span><span class="key">bass_twobeat</span><span class="what">tight, punchy two-beat</span><span class="info">i<span class="tip"><b>bass_twobeat - Two-beat bass</b>A compact bass amp into an 8x10 cabinet with a compressor and an EQ: tight, short, punchy notes that leave room between the beats, so the root and the fifth bounce. The bass of country and gospel bands. Style: 70s folk rock.</span></span></div>
+        <div class="tone"><span class="num b">22</span><span class="key">bass_round</span><span class="what">round, open, even</span><span class="info">i<span class="tip"><b>bass_round - Round bass</b>A clean bass amp into an 8x10 cabinet with only an EQ, no compressor: round, open notes with a natural decay, so every note of a broken chord rings evenly. Made for steady ballad arpeggios. Style: 80s pop rock.</span></span></div>
+      </div>
+    </fieldset>
+    </div>
+
+    <!-- ======================================================== RIGHT -->
+    <div class="right">
+      <div class="toolbar">
+        <span class="callout">3</span>
+        <button>&#x2795; Add package</button><button>&#x2796; Remove package</button>
+        <button>&#x25B2; Up</button><button>&#x25BC; Down</button>
+        <span style="width:16px"></span>
+        <button>Remove variant (Del)</button><button>Default tone</button>
+        <span class="count">8 packages</span>
+      </div>
+
+      <div class="treebox">
+      <div class="tree">
+        <table>
+          <tr><th>Package / instrument / variant</th><th>Tone</th><th>Description</th></tr>
+
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--blue)"></span>Blue</td><td class="c2"></td><td class="c3">Kék csomag &middot; (no suffix)</td></tr>
+
+          <tr class="pkg sel"><td class="c1"><span class="tw">&#x25BE;</span><span class="sq" style="background:var(--orange)"></span>Orange</td><td class="c2"></td><td class="c3">Narancs csomag &middot; [akusztikus]</td></tr>
+          <tr class="slot"><td class="c1"><span class="tw">&#x25BE;</span>Lead</td><td class="c2"></td><td class="c3" style="color:#c26a00" title="The package has only one lead arrangement (callout 11)">&#x26A0; only 1 arrangement in 164 songs</td></tr>
+          <tr class="var reach"><td class="c1">lead_expr</td><td class="c2"><span class="num g">2</span> <span class="tc def">lead_warm</span></td><td class="c3">main &middot; legato melody</td></tr>
+          <tr class="slot"><td class="c1"><span class="tw">&#x25BE;</span>Rhythm</td><td class="c2"></td><td class="c3" style="color:#1e6b1e">&#x2714; 2 arrangements in all 164 songs</td></tr>
+          <tr class="var reach"><td class="c1">rhythm_pattern</td><td class="c2"><span class="num g">11</span> <span class="tc def">guitar_acoustic</span></td><td class="c3">main &middot; strum pattern</td></tr>
+          <tr class="var reach"><td class="c1">rhythm_full</td><td class="c2"><span class="num g">12</span> <span class="tc def">guitar_12string</span></td><td class="c3">bonus &middot; full chord shapes</td></tr>
+          <tr class="slot"><td class="c1"><span class="tw">&#x25BE;</span>Bass</td><td class="c2"></td><td class="c3" style="color:#1e6b1e">&#x2714; 2 arrangements in all 164 songs</td></tr>
+          <tr class="var reach"><td class="c1">bass_expr</td><td class="c2"><span class="num b">16</span> <span class="tc def">bass_default</span></td><td class="c3">main &middot; expressive bass</td></tr>
+          <tr class="var reach"><td class="c1">bass_high_expr</td><td class="c2"><span class="num b">22</span> <span class="tc def">bass_round</span></td><td class="c3">bonus &middot; expressive, as written</td></tr>
+          <tr class="var reserve"><td class="c1">bass_high</td><td class="c2"><span class="num b">16</span> <span class="tc def">bass_default</span></td><td class="c3">reserve</td></tr>
+
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--yellow)"></span>Yellow</td><td class="c2"></td><td class="c3">Sárga csomag &middot; [kórus]</td></tr>
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--red)"></span>Red</td><td class="c2"></td><td class="c3">Piros csomag &middot; [orgona]</td></tr>
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--purple)"></span>Purple</td><td class="c2"></td><td class="c3">Lila csomag &middot; [cserélt szerepek]</td></tr>
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--brown)"></span>Brown</td><td class="c2"></td><td class="c3">Barna csomag &middot; [felvétel]</td></tr>
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--green)"></span>Green</td><td class="c2"></td><td class="c3">Zöld csomag &middot; [rock]</td></tr>
+          <tr class="pkg"><td class="c1"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--teal)"></span>Teal</td><td class="c2"></td><td class="c3">Kékeszöld csomag &middot; [oktávok]</td></tr>
+        </table>
+        <span class="pin callout" style="left:300px; top:58px">6</span>
+      </div>
+        <div class="vbar" title="Auto-hiding vertical scrollbar: shown only while the expanded packages do not fit (a horizontal one appears under the tree when its columns do not fit)"><div class="thumb"></div></div>
+      </div>
+
+      <svg width="100%" height="18" viewBox="0 0 820 18" role="img" aria-label="legend of the row colours and tone texts">
+        <rect x="0" y="3" width="12" height="12" fill="#c8ecc8" stroke="#999"/>
+        <text x="18" y="13" font-size="12" fill="#606060">first two of a slot: reach the song</text>
+        <rect x="220" y="3" width="12" height="12" fill="#fbf0b0" stroke="#999"/>
+        <text x="238" y="13" font-size="12" fill="#606060">reserve</text>
+        <text x="320" y="13" font-size="12" fill="#888" font-family="Consolas, monospace">grey</text>
+        <text x="356" y="13" font-size="12" fill="#606060">= the variant's own default tone,</text>
+        <text x="560" y="13" font-size="12" fill="#222" font-family="Consolas, monospace">black</text>
+        <text x="602" y="13" font-size="12" fill="#606060">= chosen for this package</text>
+      </svg>
+
+      <fieldset>
+        <legend>Package "Orange" <span class="callout">4</span></legend>
+        <div class="details">
+          <span>Name</span>
+          <input type="text" value="Orange" style="grid-column: 2 / span 3">
+          <div class="colourbox hover" style="background:var(--orange)" title="Click to change the colour">
+            <span class="rgb">#D66E18</span><span class="hint">Click to change</span>
+            <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v11l-2-2-2 2 6 8h8l2-8v-5h-2v3h-1V7h-2v4h-1V6h-2v5h-1V2z" fill="#fff" stroke="#000" stroke-width="1"/></svg>
+          </div>
+          <span></span><span class="hdr">H (Hungarian)</span><span class="hdr">E (English)</span><span class="hdr">X (German)</span>
+          <span>Title suffix</span><input type="text" value=" [akusztikus]"><input type="text" value=" [acoustic]"><input type="text" value=" [akustisch]">
+          <span>Intro heading</span><input type="text" value="Narancs csomag"><input type="text" value="Orange package"><input type="text" value="Oranges Paket">
+          <span style="grid-column: 1 / span 2">Over 5 arrangements, drop the bonus of</span>
+          <span><select title="Read-only drop-down: Lead / Rhythm / Bass"><option selected>Lead</option><option>Rhythm</option><option>Bass</option></select> <span class="callout">11</span></span>
+          <span style="grid-column: 4 / span 2; color:#777; font-size:12px">Rocksmith shows at most 5 arrangements of a song and crashes over that; this matters only when every instrument gets two.</span>
+        </div>
+        <div style="color:#777; font-size:12px; margin-top:4px">Folder / file key: <code>orange</code> (fixed when the package was created; renaming does not change it)</div>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button>Reset to default</button><button>Load...</button><button>Save as...</button>
+    <span class="spacer"></span>
+    <button>Cancel</button><button class="default">Save</button>
+    <span class="callout">7</span>
+  </div>
+</div>
+
+<h2>The colour chooser <span class="callout">5</span> and a new package that is not finished <span class="callout">8</span></h2>
+<div class="dialogs">
+  <!-- Windows' own colour dialog, opened by tkinter.colorchooser.askcolor -->
+  <div class="dialog cc">
+    <div class="titlebar"><span>Colour of "Orange"</span><span class="x">&#x2715;</span></div>
+    <div class="in">
+      <div>
+        <div style="margin-bottom:4px">Basic colours:</div>
+        <div class="basic">
+          <span style="background:#ff8080"></span><span style="background:#ffff80"></span><span style="background:#80ff80"></span><span style="background:#00ff80"></span>
+          <span style="background:#80ffff"></span><span style="background:#0080ff"></span><span style="background:#ff80c0"></span><span style="background:#ff80ff"></span>
+          <span style="background:#ff0000"></span><span style="background:#ffff00"></span><span style="background:#80ff00"></span><span style="background:#00ff40"></span>
+          <span style="background:#00ffff"></span><span style="background:#0080c0"></span><span style="background:#8080c0"></span><span style="background:#ff00ff"></span>
+          <span style="background:#804040"></span><span style="background:#ff8040"></span><span style="background:#00ff00"></span><span style="background:#008080"></span>
+          <span style="background:#004080"></span><span style="background:#8080ff"></span><span style="background:#800040"></span><span style="background:#ff0080"></span>
+        </div>
+        <div style="margin:8px 0 4px">Custom colours (the other packages):</div>
+        <div class="basic">
+          <span style="background:var(--blue)"></span><span style="background:var(--green)"></span><span style="background:var(--yellow)"></span><span style="background:var(--red)"></span>
+          <span style="background:var(--purple)"></span><span style="background:var(--brown)"></span><span></span><span></span>
+        </div>
+      </div>
+      <div>
+        <div class="spec"></div>
+        <div class="now" style="background:var(--orange)"></div>
+        <div class="fields">
+          <span>Hue:</span><input type="text" value="18"><span>Red:</span><input type="text" value="214">
+          <span>Sat:</span><input type="text" value="192"><span>Green:</span><input type="text" value="110">
+          <span>Lum:</span><input type="text" value="112"><span>Blue:</span><input type="text" value="24">
+        </div>
+      </div>
+    </div>
+    <div class="row"><button class="default">OK</button><button>Cancel</button></div>
+  </div>
+
+  <!-- a new package: name and colour still missing -->
+  <div class="dialog" style="width:660px">
+    <div class="titlebar"><span>Packages (detail of the window after "Add package")</span><span class="x">&#x2715;</span></div>
+    <div style="padding:8px">
+      <table style="border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); margin-bottom:8px">
+        <tr class="pkg"><td style="padding:1px 6px"><span class="tw">&#x25B8;</span><span class="sq" style="background:var(--brown)"></span><b>Brown</b></td><td style="color:#606060">Barna csomag &middot; [teljes]</td></tr>
+        <tr style="background:var(--sel)"><td style="padding:1px 6px; color:var(--err)"><span class="tw">&#x25BE;</span><span class="sq none"></span><b>(new package - needs a name and a colour)</b></td><td></td></tr>
+      </table>
+      <fieldset>
+        <legend>New package <span class="callout">8</span></legend>
+        <div class="details" style="grid-template-columns: 92px 1fr 1fr 1fr 120px">
+          <span>Name</span>
+          <input type="text" class="err" value="Hugó" style="grid-column: 2 / span 3">
+          <div class="colourbox none" style="min-height:96px">Pick a<br>colour</div>
+          <span></span><span class="errmsg" style="grid-column: 2 / span 3">"Hugó" is free. Colour: not chosen yet.</span>
+          <span>Title suffix</span><input type="text" value=" [Hugó]"><input type="text" value=" [Hugó]"><input type="text" value=" [Hugó]">
+          <span>Intro heading</span><input type="text" value="Hugó"><input type="text" value="Hugó"><input type="text" value="Hugó">
+        </div>
+      </fieldset>
+      <div class="bottom" style="padding:8px 0 0; border:0">
+        <button>Reset to default</button><button>Load...</button><button disabled>Save as...</button><span class="spacer"></span>
+        <span class="errmsg">Package 8 needs a colour.</span>
+        <button>Cancel</button><button class="default" disabled>Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel / Escape / the close button while a new package is unfinished -->
+  <div class="dialog" style="width:520px">
+    <div class="titlebar"><span>Packages</span><span class="x">&#x2715;</span></div>
+    <div class="msg">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" fill="#d32f2f"/><rect x="16.5" y="8" width="3" height="13" fill="#fff"/><rect x="16.5" y="24" width="3" height="3" fill="#fff"/>
+      </svg>
+      <div>
+        <p style="margin:0 0 8px"><b>The new package "Hugó" is not finished, so the changes cannot be saved like this.</b></p>
+        <p style="margin:0 0 8px">Every package needs a name and a colour no other package has:</p>
+        <ul><li>Colour: not chosen yet</li></ul>
+        <p style="margin:0">Discard all your changes and close the editor?</p>
+      </div>
+    </div>
+    <div class="row"><button>Discard and close</button><button class="default">Back to the editor</button></div>
+  </div>
+</div>
+
+<h2>Save: only the changed packages are regenerated <span class="callout">9</span></h2>
+<div class="dialogs">
+  <div class="dialog" style="width:640px">
+    <div class="titlebar"><span>Package layout changed</span><span class="x">&#x2715;</span></div>
+    <div class="msg">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <polygon points="18,2 35,33 1,33" fill="#f2c200" stroke="#8a6d00"/>
+        <rect x="16.5" y="12" width="3" height="11" fill="#000"/><rect x="16.5" y="26" width="3" height="3" fill="#000"/>
+      </svg>
+      <div>
+        <p style="margin:0 0 8px"><b>3 of 9 packages have changed.</b> Their generated Rocksmith files (all languages)
+        are deleted, the others are kept:</p>
+        <ul>
+          <li><span class="sq" style="background:var(--green)"></span><b>Green</b> - the tone of <code>lead_fills</code> changed</li>
+          <li><span class="sq" style="background:var(--orange)"></span><b>Orange</b> - colour changed</li>
+          <li><span class="sq" style="background:#2a9d8f"></span><b>Hugó</b> - new package</li>
+          <li><span class="sq none"></span><s>Red</s> - removed</li>
+        </ul>
+        <p style="margin:0 0 8px; color:#555">Kept: Blue, Yellow, Purple, Brown, White. The arrangement files the packages share
+        are kept as well; an arrangement no package used before is generated by the next START.</p>
+        <p style="margin:0">The next START rebuilds only these packages. Save and delete?</p>
+      </div>
+    </div>
+    <div class="row"><button>Cancel</button><button class="default">Save and delete</button></div>
+  </div>
+</div>
+
+<h2>The default package set <span class="callout">10</span> and the tone catalogue <span class="callout">2</span></h2>
+<p class="lead">The built-in default package set (eight packages named after their colours, every slot entry with its
+tone and how often it is used) and the table of the tone catalogue (every tone with its signal chain, Volume and style)
+have a page of their own: <a href="default-packages.html">the default packages and their tones</a>
+<span class="callout">10</span> <span class="callout">2</span>. A package keeps at most five arrangements
+<span class="callout">11</span>: every default package holds one lead, two rhythm and two bass arrangements, so none has to drop anything; the Lead slots of the tree above say
+"only 1 arrangement".</p>
+
+<p class="note">A drawing of the window: the real one is Tkinter (ttk.Treeview, ttk.Entry, a tk.Canvas as the colour
+rectangle, Windows' own colour dialog through <code>tkinter.colorchooser.askcolor</code>); fonts, sizes and platform
+chrome follow the system theme. A <code>ttk.Treeview</code> cannot colour a single cell, so an arrangement row that
+plays its variant's own default tone is grey as a whole.</p>
+</body>
+</html>

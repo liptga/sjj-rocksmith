@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Console release builder for .rs2dlc projects. Needs a clone of
+       https://github.com/iminashi/Rocksmith2014.NET (path in the RS2014NET environment variable). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RS2014NET Condition="'$(RS2014NET)'==''">$(MSBuildThisFileDirectory)..\..\data\rs2014net\Rocksmith2014.NET</RS2014NET>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="FSharp.Core" Version="11.0.101" />
+    <ProjectReference Include="$(RS2014NET)\samples\DLCBuilder.Domain\DLCBuilder.Domain.fsproj" />
+  </ItemGroup>
+
+</Project>

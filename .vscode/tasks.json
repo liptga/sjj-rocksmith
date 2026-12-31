@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "plan-runner log",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "while (-not (Get-ChildItem .git/plan-runner/*/run.log -ErrorAction SilentlyContinue)) { Start-Sleep 5 }; Get-Content -Wait -Tail 50 (Get-ChildItem .git/plan-runner/*/run.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "plan-runner" },
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}

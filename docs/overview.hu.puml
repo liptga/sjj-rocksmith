@@ -1,0 +1,85 @@
+@startuml overview_hu
+' Overview of what the program ships and what it generates on the user's own computer.
+' Render (needs Graphviz for the orthogonal arrows): java -jar plantuml.jar -charset UTF-8 -tpng docs/overview.hu.puml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam rectangle {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle<<private>> {
+  BorderColor #D62728
+  BorderThickness 4
+}
+skinparam rectangle<<zip>> {
+  BackgroundColor #D5E8D4
+}
+hide stereotype
+left to right direction
+
+legend bottom right
+  |<back:#D5E8D4>      </back>| a kiadási zipben: kód és a kézzel készített tap fájlok (csak hangjegy-időzítések) |
+  |<back:#D62728>      </back>| vastag piros keret: szerzői jogvédett, a saját gépedre letöltött vagy ott generált - csak személyes használatra, soha nem osztható meg |
+  |<color:#1F77B4><b>- - -</b></color>| letöltve a jw.org-ról |
+  |<color:#333333><b>────</b></color>| generálás (adatfolyam) |
+  |<color:#2CA02C><b>· · · ·</b></color>| tappoláskor használt (lejátszás, szerkesztés) |
+  |<color:#FF7F0E><b>────</b></color>| az Android appot a forrásából a saját gépeden építi (a kiadás nem tartalmaz kész appot) |
+  |<color:#9467BD><b>────</b></color>| tap fájlok: exportálás a telefonra, importálás a telefonról |
+endlegend
+
+rectangle "jw.org" as jw {
+  rectangle "Énekeskönyv PDF" as pdf <<private>>
+  rectangle "JWPUB\n(kottagrafika, címek)" as jwpub <<private>>
+  rectangle "Énekeskönyv EPUB\n(a sorok szövege)" as txt <<private>>
+  rectangle "Fallback Web Page Reader\n(az ének weblapjának szövege, csak azokhoz\na dalokhoz, amelyeket az EPUB nem tartalmaz\nvagy rosszul ad)" as web <<private>>
+  rectangle "MP3 felvételek" as mp3 <<private>>
+}
+
+rectangle "Python program (start.cmd)" as py <<zip>> {
+  rectangle "Letöltések\n(data/: PDF, JWPUB, MP3, szöveg)" as dl <<private>>
+  rectangle "MusicXML\n(kották)" as mxl <<private>>
+  rectangle "Tapek\n(hangindítások)" as taps <<zip>>
+  rectangle "Tap szerkesztő" as editor <<zip>>
+  rectangle "Android források\n+ építési folyamat" as apkb <<zip>>
+  rectangle "Ellenőrzés és generálás\n(arrangementek, ének, hang)" as gen <<zip>>
+}
+
+rectangle "DLC fájlok\n(.psarc)" as dlc <<private>>
+
+rectangle "Rocksmith 2014" as rs
+
+rectangle "Android app\n(tap jelölő)" as apk <<zip>>
+
+' downloaded from jw.org
+txt -[#1F77B4,dashed,thickness=2]-> apk
+mp3 -[#1F77B4,dashed,thickness=2]-> apk
+pdf -[#1F77B4,dashed,thickness=2]-> dl
+jwpub -[#1F77B4,dashed,thickness=2]-> dl
+txt -[#1F77B4,dashed,thickness=2]-> dl
+web -[#1F77B4,dashed,thickness=2]-> apk
+web -[#1F77B4,dashed,thickness=2]-> dl
+mp3 -[#1F77B4,dashed,thickness=2]-> dl
+
+' generation
+dl -[#333333,thickness=2]-> mxl
+dl -[#333333,thickness=2]-> gen
+mxl -[#333333,thickness=2]-> gen
+taps -[#333333,thickness=2]-> gen
+gen -[#333333,thickness=2]-> dlc
+dlc -[#333333,thickness=2]-> rs
+
+' keeps MusicXML right under the tap editor
+mxl -[hidden]> editor
+
+' tapping
+dl -[#2CA02C,dotted,thickness=2]-> editor
+editor <-[#2CA02C,dotted,thickness=2]-> taps
+
+' Android app
+apkb -[#FF7F0E,thickness=2,norank]-> apk
+taps <-[#9467BD,thickness=2,norank]-> apk
+@enduml

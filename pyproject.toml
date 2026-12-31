@@ -1,0 +1,41 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
+addopts = "-ra"
+markers = [
+    "real_data: needs the gitignored data/ folder (songbook PDF, MusicXML, recordings); skipped without it",
+    "network: downloads from jw.org (jwpub, media API); skipped when it is not reachable",
+    "slow: takes more than a few seconds (audio alignment, PDF extraction)",
+]
+
+# Coverage targets of the project (checked by `python tests/run_coverage.py`):
+# at least 90 % of the lines and 80 % of the branches of tools/ (the Python code).
+[tool.sjj.coverage]
+min_line = 90.0
+min_branch = 80.0
+
+[tool.coverage.run]
+source = ["tools"]
+branch = true
+omit = ["*/RsBuild/*"]
+# worker processes (ProcessPoolExecutor in sjj_rs.py) are measured too
+concurrency = ["multiprocessing", "thread"]
+parallel = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_also = [
+    "if __name__ == .__main__.:",
+]
+
+# Mutation testing (run in WSL / Linux: see README "Mutation testing"). Only the fast tests are used; sjj_extract.py
+# (PDF extraction) is covered by the slow real-data tests and is not mutated.
+[tool.mutmut]
+source_paths = ["tools/"]
+# review_crops.py and leadsheet_review.py only draw pictures for the eye of a reviewer: no result of the program
+# depends on them
+do_not_mutate = ["tools/review_crops.py", "tools/leadsheet_review.py"]
+also_copy = ["tests/", "sjj_config.json", "pyproject.toml", "tools/"]
+pytest_add_cli_args = ["-m", "not slow and not real_data", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["tests/"]

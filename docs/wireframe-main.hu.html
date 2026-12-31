@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Főablak - drótváz</title>
+<!--
+  Wireframe of the main window (tools/sjj_gui.py App, with sjjgui/songtable.py, sjjgui/playerpanel.py,
+  sjjgui/requirements.py) and of the dialogs it opens (sjjgui/dialogs.py InfoDialog and PackagePopup, the message
+  boxes and file dialogs of sjj_gui.py). Drawn from the code, not from a screenshot. The numbered red markers refer to
+  the callouts of docs/wireframe-main.md. Song titles are dummies ("Song title 001", ...). The small script only lets a
+  click on a marker show its callout text below the window and switches the window between two states (resources
+  downloaded / not downloaded yet); without it the page shows the downloaded state and describes the other in text.
+-->
+<style>
+  :root { --bg: #f0f0f0; --panel: #ffffff; --line: #a0a0a0; --text: #1a1a1a; --muted: #606060; --accent: #c62828;
+          --ok: #2e7d32; --bad: #c62828; --check: #ef6c00; --stale: #6a1b9a; --notaps: #888888; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #d9dde3; font: 13px/1.35 "Segoe UI", Tahoma, sans-serif; color: var(--text); }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 40px 0 6px; }
+  p.lead { margin: 0 0 12px; color: var(--muted); max-width: 1100px; }
+  code { font-family: Consolas, monospace; font-size: 12px; }
+  a { color: #0563c1; }
+
+  /* the screen flow */
+  .flowline { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 16px; }
+  .flowline .st { background: #fff; border: 1px solid #8a8a8a; padding: 2px 8px; border-radius: 10px; }
+  .flowline .ar { color: var(--muted); }
+  .switch { margin: 0 0 12px; }
+  .switch button { margin-right: 4px; }
+  .switch button.on { border: 2px solid #0078d7; }
+
+  /* the main window, drawn tall enough for the whole left column */
+  .window { width: 1280px; height: 960px; background: var(--bg); border: 1px solid #707070; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+            display: flex; flex-direction: column; position: relative; }
+  .titlebar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 10px;
+              border-bottom: 1px solid #c0c0c0; position: relative; }
+  .titlebar .ctl { color: #444; letter-spacing: 18px; }
+  .paned { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 8px; background: #ccc; }
+  .upper { flex: 1; min-height: 0; display: flex; background: var(--bg); padding-top: 0; }
+  .sash { height: 6px; background: #ccc; border-top: 1px solid #e8e8e8; border-bottom: 1px solid #999; position: relative; cursor: row-resize; }
+  .lower { height: 160px; background: var(--bg); position: relative; }
+  .left { width: 360px; flex: none; padding: 0 8px; overflow: hidden; position: relative; }
+  .right { flex: 1; min-width: 0; position: relative; }
+
+  fieldset { border: 1px solid #c8c8c8; margin: 0; padding: 2px 6px 4px; position: relative; }
+  legend { padding: 0 3px; }
+  .req { display: flex; align-items: center; gap: 4px; padding: 2px 0; }
+  .req .mark { width: 18px; font: 700 14px/1 "Segoe UI", sans-serif; }
+  .req .mark.ok { color: var(--ok); } .req .mark.bad { color: var(--bad); }
+  .req .name { flex: 1; }
+  .opt { color: #777; margin-top: 4px; }
+  .langs { display: flex; gap: 18px; align-items: center; padding: 1px 0; }
+  .res { font-weight: 700; margin-left: 6px; cursor: help; position: relative; }
+  .res.ok { color: var(--ok); } .res.bad { color: var(--bad); }
+  .res .tip { display: none; position: absolute; left: 18px; top: -4px; width: 230px; z-index: 7; background: #ffffe1;
+              border: 1px solid #767676; padding: 4px 6px; font: normal 12px/1.35 "Segoe UI", sans-serif; color: #000; }
+  .res:hover .tip { display: block; }
+  .row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; position: relative; }
+  .row > button { flex: 1; min-width: 0; padding: 5px 2px; }
+  .row > button.pkg { flex: none; padding: 5px 14px; }
+  button.start2 { font: 700 16px/1 "Segoe UI", sans-serif; }
+  .radio { display: block; padding: 1px 4px; }
+  .radio::before { content: "\25CB"; margin-right: 6px; }
+  .radio.sel::before { content: "\25C9"; }
+  .chk::before { content: "\2610"; margin-right: 4px; }
+  .chk.sel::before { content: "\2611"; }
+  button { font: inherit; background: #e1e1e1; border: 1px solid #adadad; padding: 3px 10px; border-radius: 0; color: var(--text); }
+  button[disabled] { color: #a0a0a0; }
+  button.wide { display: block; width: 100%; padding: 5px; }
+  button.start { font: 700 21px/1 "Segoe UI", sans-serif; padding: 16px; }
+  button.info { padding: 0 5px; }
+  .hint { color: #555; }
+  .gap6 { margin-bottom: 6px; } .gap10 { margin-top: 10px; } .gap8 { margin-top: 8px; }
+  .scale { flex: 1; height: 4px; background: #c8c8c8; margin: 0 6px; position: relative; }
+  .scale::after { content: ""; position: absolute; left: 0; top: -5px; width: 10px; height: 14px; background: #d0d0d0; border: 1px solid #aaa; }
+  .playrow { display: flex; align-items: center; padding: 0 0 4px; }
+  .scale.vol::after { left: calc(var(--at) - 5px); }
+
+  /* the song list */
+  .songs { position: absolute; inset: 0 0 0 0; }
+  .songs > fieldset { position: absolute; inset: 0; min-width: 0; display: flex; flex-direction: column; padding: 2px 4px 4px; }
+  .tablebox { flex: 1; min-height: 0; position: relative; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+  table.tree { border-collapse: collapse; width: calc(100% - 14px); table-layout: fixed; font-size: 12px; }
+  .tree th { background: #f7f7f7; font-weight: normal; border-right: 1px solid #ddd; border-bottom: 1px solid #ccc; padding: 2px 3px;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  .tree td { padding: 1px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; height: 20px; }
+  .tree td.l { text-align: left; }
+  .tree tr.odd td { background: #e8e8e8; }
+  .tree tr.ok td { color: var(--ok); } .tree tr.check td { color: var(--check); } .tree tr.error td { color: var(--bad); }
+  .tree tr.notaps td { color: var(--notaps); } .tree tr.stale td { color: var(--stale); }
+  .tree td.pk, .tree td.tap { cursor: pointer; }
+  .tree td.pk { font-size: 13px; }
+  .tree th.pkghead { font-size: 11px; padding: 2px 1px; }
+  .tree tr.sel td { background: #cce4f7; }
+  .vsb { position: absolute; top: 0; right: 0; bottom: 0; width: 14px; background: #ececec; border-left: 1px solid #d0d0d0; }
+  .vsb .thumb { position: absolute; left: 2px; right: 2px; top: 22px; height: 9%; background: #b8b8b8; border-radius: 3px; }
+  .hsb { height: 14px; background: #ececec; border: 1px solid #d0d0d0; border-top: none; position: relative; }
+  .hsb .thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: 92%; background: #b8b8b8; border-radius: 3px; }
+  .taprow { display: flex; align-items: center; gap: 6px; padding: 3px 2px 0; position: relative; }
+  .taprow .sp { flex: 1; }
+  .emptyhint { display: none; position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); color: #555; background: var(--panel); }
+
+  .progressbar { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: #e3e3e3; color: #102030;
+                font: 12px/22px 'Segoe UI', sans-serif; overflow: hidden; }
+  .progressbar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #8ec1f0; }
+  .progressbar .ptext { position: absolute; left: 6px; }
+  .progressbar .ptime { position: absolute; right: 6px; }
+  .console { position: absolute; inset: 24px 0 0 0; background: #111; color: #ddd; font: 12px/1.35 Consolas, monospace; padding: 2px 4px;
+             white-space: pre; overflow: hidden; }
+
+  /* the "before the download" state */
+  .window.before .downloaded { display: none; }
+  .window.before .emptyhint { display: block; }
+  .notyet { display: none; }
+  .window.before .notyet { display: inline; }
+  .window.before .when-ready { color: #a0a0a0; }
+  .state-before { display: none; }
+  .window.before ~ .states .state-ready { display: none; }
+  .window.before ~ .states .state-before { display: inline; }
+
+  /* markers and tooltips */
+  .callout { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff;
+             font: 700 11px/18px "Segoe UI", sans-serif; text-align: center; vertical-align: middle; cursor: pointer; position: relative;
+             letter-spacing: 0; }
+  .callout .tip { display: none; position: absolute; left: 22px; top: -4px; width: 300px; z-index: 5; background: #ffffe1;
+                  border: 1px solid #767676; padding: 6px 8px; font: normal 12px/1.35 "Segoe UI", sans-serif; color: #000;
+                  text-align: left; box-shadow: 2px 2px 6px rgba(0,0,0,.25); cursor: default; white-space: normal; }
+  .callout:hover .tip, .callout.open .tip { display: block; }
+  .pin { position: absolute; z-index: 6; }
+  .tip.left { left: auto; right: 22px; }
+  .tip.up { top: auto; bottom: 22px; }
+
+  /* the dialogs below the window */
+  .flow { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+  .dlg { background: var(--bg); border: 1px solid #707070; box-shadow: 0 4px 14px rgba(0,0,0,.25); position: relative; }
+  .dlg .head { background: #fff; border-bottom: 1px solid #ccc; padding: 6px 10px; display: flex; justify-content: space-between; }
+  .dlg .in { padding: 10px 12px; }
+  .dlg .bar { display: flex; gap: 6px; padding: 0 12px 12px; }
+  .dlg .bar .sp { flex: 1; }
+  .url { color: #0b57d0; text-decoration: underline; }
+  .cmd { font: 12px Consolas, monospace; }
+  .copy { padding: 0 6px; margin: 0 8px 0 12px; font-size: 12px; }
+  .msg { display: flex; gap: 10px; align-items: flex-start; }
+  .icon { width: 30px; height: 30px; border-radius: 50%; color: #fff; font: 700 18px/30px "Segoe UI", sans-serif; text-align: center; flex: none; }
+  .icon.i { background: #1f6fd0; } .icon.w { background: #e0a000; } .icon.e { background: #c62828; } .icon.q { background: #1f6fd0; }
+  .card { background: #fff; border: 1px solid #707070; box-shadow: 0 4px 14px rgba(0,0,0,.25); width: 300px; }
+  .card .head { background: #f5f5f5; border-bottom: 1px solid #ccc; padding: 6px 10px; font-weight: 600; }
+  .card .in { padding: 10px; }
+  .states { margin-top: 10px; color: var(--muted); max-width: 1280px; }
+  #shown { margin-top: 12px; max-width: 1280px; min-height: 2em; padding: 6px 8px; background: #fff; border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>Főablak - drótváz</h1>
+<p class="lead">A program főablaka (<code>start.cmd</code> -&gt; <code>tools/sjj_gui.py</code>, <code>App</code> osztály). A látható
+állapot: a megállapodást elfogadták, a Rocksmith-folyamat minden követelménye teljesül (a választható JDK hiányzik, ezért
+az androidos tap app „Build” gombja le van tiltva), magyar a nyelv, az anyag le van töltve, és egy első START a beépített alapcsomagokkal
+megépítette az énekek egy részét. Egy piros jelölő fölé víve vagy rákattintva megjelenik a megjegyzése (a számok a
+<code>wireframe-main.hu.md</code>-re utalnak); az ablak fölötti gombok a letöltés előtti állapotra váltanak. Az ablak által
+megnyitott párbeszédablakok alatta vannak lerajzolva. Az ablakok feliratai úgy állnak itt, ahogy a program mutatja őket
+(angolul); a magyarázó szövegek magyarok.</p>
+
+<div class="flowline">
+  <span class="st"><a href="wireframe-agreement.html">Agreement</a></span><span class="ar">&rarr;</span>
+  <span class="st">Requirements</span><span class="ar">&rarr;</span>
+  <span class="st">Language</span><span class="ar">&rarr;</span>
+  <span class="st">Download resources</span><span class="ar">&rarr;</span>
+  <span class="st">Song list</span><span class="ar">&rarr;</span>
+  <span class="st">START</span><span class="ar">&rarr;</span>
+  <span class="st">Open Rocksmith folder</span>
+  <span class="callout">1<span class="tip">A képernyőfolyamat: minden lépés engedélyezi a következőt.</span></span>
+</div>
+
+<div class="switch" id="switch">
+  <button class="on" data-state="ready">Anyag letöltve</button>
+  <button data-state="before">A letöltés előtt</button>
+</div>
+
+<div class="window" id="win">
+  <div class="titlebar"><span>sjj-rocksmith (V1.1.0)</span><span class="ctl">&#x2013; &#x25A1; &#x2715;</span>
+    <span class="callout pin" style="left:190px; top:4px">2<span class="tip">A cím a program verziójával; a méret, a pozíció és a maximalizált állapot megmarad.</span></span></div>
+
+  <div class="paned">
+    <div class="upper">
+      <!-- left: every control, fixed 360 px wide -->
+      <div class="left">
+        <fieldset>
+          <legend>Requirements</legend>
+          <span class="callout pin" style="right:4px; top:-6px">3<span class="tip left">Egy sor követelményenként: zöld &#x2714; vagy piros &#x2718;, a név a talált verzióval (vagy a hiba oka). A doboz alján levő Install missing... gomb addig látszik, amíg egy telepíthető sor piros.</span></span>
+          <div class="req"><span class="mark ok">&#x2714;</span><span class="name">Audiokinetic Wwise 2021.1.14.8108</span></div>
+          <div class="req"><span class="mark ok">&#x2714;</span><span class="name">.NET SDK 10.0.402</span></div>
+          <div class="req"><span class="mark ok">&#x2714;</span><span class="name">Git 2.47.1</span></div>
+          <div class="req"><span class="mark ok">&#x2714;</span><span class="name">Smart App Control: off</span></div>
+          <div class="opt">Android app (optional):
+            <span class="callout">4<span class="tip">Csak az androidos tap app megépítéséhez kell; a hiányuk soha nem blokkolja a Rocksmith-folyamatot.</span></span></div>
+          <div class="req"><span class="mark bad">&#x2718;</span><span class="name">Java JDK: not found (needs 17 or newer, below 22) - optional, only for the Android app</span>
+            <button class="info">&#x24D8;</button>
+            <span class="callout">5<span class="tip left">Az info gomb, csak hiányzó soron: megnyitja a követelmény telepítési segítségét (alul lerajzolva).</span></span></div>
+          <div class="req"><span class="mark ok">&#x2714;</span><span class="name">Android SDK (build-tools) 36.0.0</span></div>
+          <div class="opt">Recording's bass (optional):</div>
+          <div class="req"><span class="mark bad">&#x2718;</span><span class="name">Demucs (Python venv): not found (needs 4.0 or newer) - optional, for the recording's bass arrangements</span>
+            <button class="info">&#x24D8;</button></div>
+          <button class="wide" style="margin-top:6px">Install missing...</button>
+        </fieldset>
+
+        <fieldset style="margin:8px 0">
+          <legend>Language</legend>
+          <span class="callout pin" style="right:4px; top:-14px">6<span class="tip left">Akkor engedélyezett, ha a követelmények teljesülnek; a választás megmarad.</span></span>
+          <div class="langs">
+          <span class="radio sel">Hungarian<span class="downloaded"><span class="res ok">&#x2714;<span class="tip">All resources of this language are downloaded.</span></span></span><span class="notyet"><span class="res bad">&#x2718;<span class="tip">Not (completely) downloaded yet: press &quot;Download resources&quot;.</span></span></span>
+            <span class="callout">7<span class="tip left">A nyelv utáni jel: le van-e töltve az adott nyelv anyaga (vidd fölé az egeret, hogy lásd, mit jelent).</span></span></span>
+          <span class="radio">English<span class="res bad">&#x2718;<span class="tip">Not (completely) downloaded yet: press &quot;Download resources&quot;.</span></span></span>
+          <span class="radio">German<span class="res bad">&#x2718;<span class="tip">Not (completely) downloaded yet: press &quot;Download resources&quot;.</span></span></span>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <button>Download resources</button>
+          <button class="when-ready">Generate Arrangement Preview</button>
+          <span class="callout pin" style="right:-6px; top:4px">8<span class="tip left">Bal: letölti az énekeskönyv PDF-jét, a JW Library fájlt, a felvételeket és az énekek szövegét; a kész fájlokat megtartja. Jobb: csak újra igazítja a kijelölt énekeket a tapekhez, és újraépíti az arrangement-előnézetet (csomagok nélkül).</span></span>
+        </div>
+        <div class="row">
+          <button class="pkg">&#x2699; Packages</button>
+          <span style="margin-left:8px">Package for:</span> <span class="chk sel">PC</span> <span class="chk">Mac</span>
+          <span class="callout pin" style="right:-6px; top:4px">9<span class="tip left">A Packages megnyitja a csomagszerkesztőt (saját drótvázzal). PC / Mac: a Rocksmith-platformok, amelyekre csomagot épít (a START-hoz legalább egy kell).</span></span>
+        </div>
+        <div style="position:relative; margin-bottom:6px">
+          <span class="chk">Short-scale bass</span> <span title="what it changes">&#x24D8;</span>
+          <span class="callout pin" style="right:-6px; top:-2px">9a<span class="tip left">Pipáld ki, ha a basszusod rövid skálahosszú: a basszusszólamokat ekkor olyan kézre fogja ki, amely a 7. bund alatt is négy bundot fog át (különben hármat), az ujjazottak pedig bundonként egy ujjat használnak az 1-2-4 helyett; a magas arpeggiók a 19. bundig mennek (különben a 21.-ig). Az &#x24D8; ikon elmagyarázza (rámutatva buboréksúgó, kattintásra kis ablak). Alapból ki van kapcsolva; megjegyzi.</span></span>
+        </div>
+        <div class="row">
+          <button class="start2 when-ready">START</button>
+          <button class="when-ready">Open Rocksmith folder</button>
+          <span class="callout pin" style="right:-6px; top:4px">11<span class="tip left">A START lefuttatja a teljes folyamatot a kijelölt énekekre és platformokra. Az Open Rocksmith folder megnyitja a megépített csomagok mappáját; akkor engedélyezett, ha van benne .psarc.</span></span>
+        </div>
+
+        <fieldset class="gap8">
+          <legend>Playing Arrangement Preview</legend>
+          <span class="callout pin" style="right:4px; top:-6px">13<span class="tip left">Lejátssza egy ének arrangement-előnézetét (a dallista lejátszás ikonja), tekeréssel, szünettel és leállítással; a legördülő lista ugyanazon a helyen vált másik arrangementre. A Recording és a Part (metronóm + hangszer) a két hangerőt állítja, 0 - 100 %, azonnal; mindkettőt megjegyzi.</span></span>
+          <div class="hint" style="padding:2px 0 4px">Press the play icon in the row of an already built song to listen to its arrangement preview.</div>
+          <select disabled style="width:100%;margin:0 0 4px"><option>lead</option></select>
+          <div class="playrow"><span style="width:86px">&#x1F50A; Recording</span><span class="scale vol" style="--at:47%"></span><span style="width:40px;text-align:right">70%</span></div>
+          <div class="playrow"><span style="width:86px">&#x1F50A; Part</span><span class="scale vol" style="--at:67%"></span><span style="width:40px;text-align:right">100%</span></div>
+          <div class="playrow"><span style="width:84px">00:00 / 00:00</span><span class="scale"></span>
+            <button class="info" disabled>&#x23F8;</button>&nbsp;<button class="info" disabled>&#x25A0;</button></div>
+        </fieldset>
+      </div>
+
+      <!-- right: the song list -->
+      <div class="right">
+        <div class="songs">
+          <fieldset>
+            <legend>Songs</legend>
+            <div class="tablebox">
+              <span class="emptyhint">The song list appears when the resources are downloaded.</span>
+              <table class="tree downloaded">
+                <colgroup>
+                  <!-- narrower than the program's columns so that the whole row with its seventeen package columns fits the 1280 px window (the program
+                       scrolls the list sideways instead); the title and problems columns are the stretching ones -->
+                  <col style="width:24px"><col style="width:54px"><col style="width:34px"><col style="width:28px">
+                  <col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px">
+                  <col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px"><col style="width:32px">
+                  <col><col style="width:110px"><col style="width:50px"><col style="width:90px"><col style="width:46px">
+                </colgroup>
+                <thead><tr>
+                  <th>&#x229F;</th><th>Tap File</th><th>Play</th><th>#</th><th class="pkghead">Blue</th><th class="pkghead">Orange</th><th class="pkghead">Yellow</th><th class="pkghead">Red</th><th class="pkghead">Purple</th><th class="pkghead">Brown</th><th class="pkghead">Green</th><th class="pkghead">Teal</th><th class="pkghead">White</th><th class="pkghead">Lavender</th><th class="pkghead">Khaki</th><th class="pkghead">Olive</th><th class="pkghead">Pink</th><th class="pkghead">Mint</th><th class="pkghead">Coral</th><th class="pkghead">Lime</th><th class="pkghead">Slate</th>
+                  <th>Title</th><th>Arrangements</th><th>Status</th><th>Problems</th><th>Debug</th>
+                </tr></thead>
+                <tbody>
+                  <tr class="ok"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>1</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 001</span></td><td>lead, 9*rhythm, 8*bass, vocal</td><td>ok</td><td class="l"></td><td>open</td></tr>
+                  <tr class="ok odd"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>2</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 002</span></td><td>lead, 9*rhythm, 9*bass, vocal</td><td>ok</td><td class="l"></td><td>open</td></tr>
+                  <tr class="ok sel"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>3</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 003</span></td><td>lead, 9*rhythm, 8*bass, vocal</td><td>ok</td><td class="l"></td><td>open</td></tr>
+                  <tr class="check odd"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>4</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 004</span></td><td>lead, 9*rhythm, 9*bass, vocal</td><td>check</td><td class="l">1 line end(s) tapped late (ritardando?)</td><td>open</td></tr>
+                  <tr class="ok"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>5</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 005</span></td><td>lead, 9*rhythm, 7*bass, vocal</td><td>ok</td><td class="l">7 stray taps were corrected</td><td>open</td></tr>
+                  <tr class="stale odd"><td>&#x2611;</td><td class="tap">&#x2714;</td><td></td><td>6</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 006</span></td><td></td><td>stale taps</td><td class="l">the tap file changed since this was last built; rebuild it</td><td></td></tr>
+                  <tr class="ok"><td>&#x2610;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>7</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 007</span></td><td>lead, 9*rhythm, 6*bass, vocal</td><td>ok</td><td class="l"></td><td>open</td></tr>
+                  <tr class="odd"><td>&#x2611;</td><td class="tap">&#x2714;</td><td></td><td>8</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 008</span></td><td></td><td></td><td class="l"></td><td></td></tr>
+                  <tr class="notaps"><td>&#x2611;</td><td class="tap">&#x2718;</td><td></td><td>9</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 009</span></td><td></td><td>no taps</td><td class="l">the note onsets of this song have not been tapped yet; it is skipped</td><td></td></tr>
+                  <tr class="notaps odd"><td>&#x2611;</td><td class="tap">&#x2718;</td><td></td><td>10</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 010</span></td><td></td><td>no taps</td><td class="l">the note onsets of this song have not been tapped yet; it is skipped</td><td></td></tr>
+                  <tr class="check"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>11</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 011</span></td><td>lead, 9*rhythm, 8*bass, vocal</td><td>check</td><td class="l">gap of 8.3 s after verse 1: an instrumental interlude?</td><td>open</td></tr>
+                  <tr class="ok odd"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>12</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 012</span></td><td>lead, 9*rhythm, 9*bass, vocal</td><td>ok</td><td class="l"></td><td>open</td></tr>
+                  <tr class="notaps"><td>&#x2611;</td><td class="tap">&#x2718;</td><td></td><td>13</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 013</span></td><td></td><td>no taps</td><td class="l">the note onsets of this song have not been tapped yet; it is skipped</td><td></td></tr>
+                  <tr class="ok odd"><td>&#x2611;</td><td class="tap">&#x2714;</td><td>&#x25B6;</td><td>14</td>
+                    <td class="pk">&#x1F7E6;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7E5;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x1F7E9;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EB;</td><td class="pk">&#x1F7EA;</td><td class="pk">&#x2B1C;</td><td class="pk">&#x1F7E7;</td><td class="pk">&#x1F7E8;</td><td class="pk">&#x1F7EA;</td>
+                    <td class="l"><span class="songtitle">Song title 014</span></td><td>lead, 9*rhythm, 8*bass, vocal</td><td>ok</td><td class="l"></td><td>open</td></tr>
+                  <tr class="notaps"><td>&#x2611;</td><td class="tap">&#x2718;</td><td></td><td>15</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 015</span></td><td></td><td>no taps</td><td class="l">the note onsets of this song have not been tapped yet; it is skipped</td><td></td></tr>
+                  <tr class="notaps odd"><td>&#x2611;</td><td class="tap">&#x2718;</td><td></td><td>16</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 016</span></td><td></td><td>no taps</td><td class="l">the note onsets of this song have not been tapped yet; it is skipped</td><td></td></tr>
+                  <tr class="notaps"><td>&#x2611;</td><td class="tap">&#x2718;</td><td></td><td>17</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    <td class="l"><span class="songtitle">Song title 017</span></td><td></td><td>no taps</td><td class="l">the note onsets of this song have not been tapped yet; it is skipped</td><td></td></tr>
+                </tbody>
+              </table>
+              <div class="vsb downloaded"><div class="thumb"></div></div>
+              <span class="callout pin downloaded" style="left:4px; top:26px">15<span class="tip">A jelölőnégyzet-oszlop; a fejléce (&#x2610; / &#x2611; / &#x229F;) mindet vagy egyet sem jelöli ki. A kijelölést nyelvenként megőrzi.</span></span>
+              <span class="callout pin downloaded" style="left:46px; top:26px">16<span class="tip">Tap File: &#x2714; / &#x2718; aszerint, hogy az énekhez van-e tap fájl; egy kattintás megnyitja a tap ablakot.</span></span>
+              <span class="callout pin downloaded" style="left:98px; top:26px">17<span class="tip">Play: &#x25B6;, ha van arrangement-előnézet; egy kattintás lejátssza a bal oldali panelben.</span></span>
+              <span class="callout pin downloaded" style="left:299px; top:26px">18<span class="tip">Egy oszlop csomagonként (a nevével a fejlécben, színes négyzet, ha a csomag megépült); egy négyzetre kattintva megnyílik a csomag-felugró (alul lerajzolva).</span></span>
+              <span class="callout pin downloaded" style="left:560px; top:26px">19<span class="tip">A cím, a jelentés arrangementjei, az állapot (az egész sort színezi) és a problémái.</span></span>
+              <span class="callout pin downloaded" style="right:20px; top:26px">20<span class="tip left">Debug: az „open” megnyitja az ének tap-ellenőrző oldalát a böngészőben.</span></span>
+            </div>
+            <div class="hsb downloaded"><div class="thumb"></div></div>
+            <div class="taprow">
+              <span class="hint">Click &#x2714; / &#x2718; in the Tap File column to tap or edit a song's note onsets.</span>
+              <button>Calibration</button>
+              <span class="sp"></span>
+              <span>Android Tap app:</span><button disabled>Build</button><span class="callout">14<span class="tip left up">Build: programverziónként egyszer megépíti az androidos tap appot; kell hozzá a választható JDK és Android SDK. Ha már megépült, a gomb neve Show, és megnyitja a mappáját.</span></span><button>Export zip</button><button>Import zip</button>
+              <span class="callout">21<span class="tip left up">A tap tipp, a tap kalibrációk, és a tap fájlok zipben az androidos appba / appból mozgatása.</span></span>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <div class="sash"><span class="callout pin" style="left:50%; top:-6px">22<span class="tip up">Az elválasztó: húzással osztható meg a magasság a felső rész és a konzol között.</span></span></div>
+
+    <div class="lower">
+      <div class="progressbar"><div class="fill" style="width:0"></div><span class="ptext">Ready</span><span class="ptime">0 %</span><span class="callout pin" style="left:50%; top:2px">32<span class="tip up">A folyamatjelző: egy sor a konzol fölött, az ablak teljes szélességében. Balra: mit csinál éppen a program (melyik lépésnél és dalnál jár); a kitöltött rész és a százalék: a gomb teljes munkájának hányad része kész; jobbra: az eltelt idő és a hátralévő idő durva becslése.</span></span></div>
+      <div class="console">Agreement accepted. Generated files are for personal use only and must not be shared.
+Checking the requirements...
+  ok     Audiokinetic Wwise 2021.1.14.8108
+  ok     .NET SDK 10.0.402
+  ok     Git 2.47.1
+  ok     Smart App Control: off
+  MISSING Java JDK: not found (needs 17 or newer, below 22) - optional, only for the Android app
+  ok     Android SDK (build-tools) 36.0.0
+The Android app cannot be built: Java JDK missing (not needed for the Rocksmith packages).
+All requirements are met. Choose a language.</div>
+      <span class="callout pin" style="right:12px; top:6px">23<span class="tip left">A konzol: az ablak minden üzenete és az általa futtatott feladatok kimenete (sosem alacsonyabb 3 sornál).</span></span>
+    </div>
+  </div>
+</div>
+<p class="states"><span class="state-ready">Állapot: az anyag le van töltve, a dallista kitöltve, a START és a Generate Arrangement Preview engedélyezett (az énekek ki vannak jelölve, a PC be van pipálva).</span>
+<span class="state-before">Állapot: magyar a nyelv, de az anyaga még nincs letöltve: a dallista üres a tippjével, a START, a Generate Arrangement Preview és az Open Rocksmith folder le van tiltva, csak a Download resources visz tovább.</span></p>
+<div id="shown"></div>
+
+<h2>Az ablak által megnyitott párbeszédablakok</h2>
+<div class="flow">
+
+  <!-- InfoDialog -->
+  <div class="dlg" style="width:620px">
+    <div class="head"><span>Java JDK</span><span>&#x2715;</span></div>
+    <div class="in">
+      <div style="font-weight:600; margin-bottom:6px">Java JDK: not found (needs 17 or newer, below 22) - optional, only for the Android app</div>
+      <div>The Android app is built with a Java 17-21 JDK. In a command prompt:<br>
+        <button class="copy">Copy</button><span class="cmd">winget install Microsoft.OpenJDK.17</span><br><br>
+        or install Eclipse Temurin 17 from <span class="url">https://adoptium.net</span><br><br>
+        If it is installed elsewhere, choose its folder (the one containing bin\java.exe) with the button below.</div>
+    </div>
+    <div class="bar"><button>Choose location...</button><button>Check again</button><span class="sp"></span><button>Close</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">24<span class="tip left">Követelmény infó (az &#x24D8; gomb): telepítési segítség linkekkel és másolható parancsokkal, helyválasztó és újraellenőrzés.</span></span>
+  </div>
+
+  <!-- PackagePopup -->
+  <div class="dlg" style="width:560px">
+    <div class="head"><span>Green package</span><span>&#x2715;</span></div>
+    <div class="in" style="background:var(--bg)">
+      <div style="font:700 15px 'Segoe UI', sans-serif">Song 3 - <span class="songtitle">Song title 003</span></div>
+      <div style="font-weight:600">Green package</div><br>
+      <div><b>Lead:</b> the top voice of the right hand (the melody), played as single notes.</div>
+      <div><b>Bonus Lead:</b> the melody with hammer-ons and pull-offs on the slurred notes and on the notes sung to one syllable, fingered one finger per fret.</div>
+      <div><b>Rhythm:</b> power chords (root, fifth, octave) built on the root of each printed chord, one strum per beat.</div>
+      <div><b>Bonus Rhythm:</b> the printed chords picked fingerstyle as an arpeggio (bass string first, then the upper strings), with the rhythm part's own best capo.</div>
+      <div><b>Bass:</b> the low-octave bass line (as in Bass) with the fifth or octave of each note added as a double stop.</div>
+      <div><b>Bonus Bass:</b> the written-octave bass line (as in Bonus bass/written octave) with the fifth or octave of each note added as a double stop.</div>
+      <div><b>Vocal:</b> the lyrics, syllable by syllable, with a short spoken intro naming this package's own arrangements.</div>
+    </div>
+    <div class="bar" style="justify-content:center"><button>Close</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">25<span class="tip left">Csomag-felugró (egy négyzetre kattintva): mi a csomag egyes arrangementjei, fő és bónusz.</span></span>
+  </div>
+  <!-- InstallDialog -->
+  <div class="dlg" style="width:680px">
+    <div class="head"><span>Install missing requirements</span><span>&#x2715;</span></div>
+    <div class="in">
+      <div style="font-weight:700; margin-bottom:6px">These will be downloaded and installed:</div>
+      <div><span class="chk">Java JDK 17 (optional, Android app)</span></div>
+      <div style="margin:0 0 8px 24px">winget install Microsoft.OpenJDK.17 (from Microsoft) (about 180 MB)</div>
+      <div><span class="chk sel">Demucs venv (optional, bass stems)</span></div>
+      <div style="margin:0 0 8px 24px">Python 3.11 (winget install Python.Python.3.11, from python.org, if missing), then the venv .venv_demucs in the program folder with PyTorch (download.pytorch.org; the CUDA build when an NVIDIA driver is found) and demucs, librosa, soundfile (pypi.org) (about 1 GB (3 GB with an NVIDIA card))</div>
+      <div style="color:#555; margin-top:10px">Everything is downloaded from the places listed above and installed without further questions: winget accepts the packages' licences on your behalf. Some installers ask for administrator rights (a Windows prompt you confirm). Wwise itself needs your own free Audiokinetic account, so only its runtimes are installed and its download page opens. The Android SDK is installed only when you tick it: ticking it accepts its licence. The output goes to the console below.</div>
+    </div>
+    <div class="bar" style="justify-content:flex-end"><button>Cancel</button><button>Install</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">31<span class="tip left">Az Install missing... gomb: mely hiányzó követelményeket tölti le és telepíti maga a program (a kötelezők és a Demucs be van pipálva, a többi választható nem); az Install elindítja a letöltést, a kimenet a konzolra megy.</span></span>
+  </div>
+</div>
+
+<h2>Üzenetablakok</h2>
+<div class="flow">
+  <div class="dlg" style="width:340px"><div class="head"><span>Nothing selected</span><span>&#x2715;</span></div>
+    <div class="in msg"><span class="icon i">i</span><span>Select at least one song (checkbox column) before starting.</span></div>
+    <div class="bar" style="justify-content:flex-end"><button>OK</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">26<span class="tip left">START / Generate Arrangement Preview kijelölt ének nélkül; a START platform nélkül a „No platform” ablakot mutatja.</span></span></div>
+  <div class="dlg" style="width:340px"><div class="head"><span>No platform</span><span>&#x2715;</span></div>
+    <div class="in msg"><span class="icon i">i</span><span>Tick PC and/or Mac under "Package for" before starting.</span></div>
+    <div class="bar" style="justify-content:flex-end"><button>OK</button></div></div>
+  <div class="dlg" style="width:380px"><div class="head"><span>Import</span><span>&#x2715;</span></div>
+    <div class="in msg"><span class="icon q">?</span><span>The zip holds 42 tap files.<br>17 existing tap files will be overwritten (3 of them with different content).<br><br>Are you sure?</span></div>
+    <div class="bar" style="justify-content:flex-end"><button>Yes</button><button>No</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">27<span class="tip left">Export zip / Import zip: előbb egy fájlablak, aztán ez a megerősítés (import) vagy egy hiba- / infóablak.</span></span></div>
+  <div class="dlg" style="width:380px"><div class="head"><span>Packages</span><span>&#x2715;</span></div>
+    <div class="in msg"><span class="icon w">!</span><span>2 generated file(s) could not be deleted (in use?), e.g.<br><code>data\V1.1.0\dlc\H\..._p.psarc</code><br><br>Delete them by hand.</span></div>
+    <div class="bar" style="justify-content:flex-end"><button>OK</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">28<span class="tip left">Egy csomagszerkesztő-mentés után, ha egy megváltozott csomag fájlját nem lehetett törölni.</span></span></div>
+  <div class="dlg" style="width:340px"><div class="head"><span>Song 9</span><span>&#x2715;</span></div>
+    <div class="in msg"><span class="icon e">&#x2715;</span><span>The song cannot be opened for tapping:<br>(the error)</span></div>
+    <div class="bar" style="justify-content:flex-end"><button>OK</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">29<span class="tip left">Egy ének, amelynek a felvételét nem lehet betölteni a tap ablakhoz.</span></span></div>
+  <div class="dlg" style="width:340px"><div class="head"><span>Quit</span><span>&#x2715;</span></div>
+    <div class="in msg"><span class="icon q">?</span><span>A job is still running. Stop it and quit?</span></div>
+    <div class="bar" style="justify-content:flex-end"><button>Yes</button><button>No</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">30<span class="tip left">Az ablak bezárása futó feladat közben; az Igen leállítja a feladat teljes folyamatfáját.</span></span></div>
+</div>
+
+<h2>Saját drótvázzal rendelkező ablakok</h2>
+<div class="flow">
+  <div class="card"><div class="head">Személyes használati megállapodás</div>
+    <div class="in">Mindenekelőtt, minden indításkor: <a href="wireframe-agreement.hu.html">wireframe-agreement.hu.html</a>.</div></div>
+  <div class="card"><div class="head">&#x2699; Packages: a csomagszerkesztő</div>
+    <div class="in">Modális; a lefedettsége a választott nyelv jelentéseiből jön: <a href="package-editor-wireframe.hu.html">package-editor-wireframe.hu.html</a>.</div></div>
+  <div class="card"><div class="head">Tap ablak, kalibrálás</div>
+    <div class="in">Egy Tap File jel (a „Continue / Edit / Start over” kérdés után), vagy a Calibration gomb:
+      <a href="wireframe-tapping.hu.html">wireframe-tapping.hu.html</a>.</div></div>
+</div>
+
+<script>
+  (function () {
+    var win = document.getElementById('win'), shown = document.getElementById('shown');
+    document.querySelectorAll('#switch button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        win.classList.toggle('before', b.getAttribute('data-state') === 'before');
+        document.querySelectorAll('#switch button').forEach(function (o) { o.classList.toggle('on', o === b); });
+        document.querySelectorAll('.when-ready').forEach(function (w) { w.disabled = win.classList.contains('before'); });
+      });
+    });
+    document.querySelectorAll('.callout').forEach(function (c) {
+      c.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var tip = c.querySelector('.tip');
+        shown.textContent = 'Megjegyzés ' + c.firstChild.textContent.trim() + ': ' + (tip ? tip.textContent : '');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

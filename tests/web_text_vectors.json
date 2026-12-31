@@ -1,0 +1,17 @@
+{
+ "_comment": "Invented XHTML, no real song text. Shared by tests/test_webtext.py and the Java twin of the parser.",
+ "vectors": [
+  {
+   "name": "entities, nbsp, title, empty paragraph, nested tags, attribute order",
+   "docid": 1234,
+   "html": "<html><body class=\"x docId-1234 y\"><h1 id=\"p2\" data-pid=\"2\">Test Song Title</h1><p id=\"p3\" data-pid=\"3\">First line of the test song</p><p data-pid=\"4\" id=\"p4\" class=\"x\">  Second&nbsp;line &amp; <em>more</em>\n  <span><b>nested</b></span> text </p><p id=\"p5\" data-pid=\"5\">  &nbsp; </p><p class=\"q\" data-pid=\"6\">Caf&eacute; &#233; line</p><p>no pid here</p></body></html>",
+   "expected": {"3": "First line of the test song", "4": "Second line & more nested text", "6": "Café é line"}
+  },
+  {
+   "name": "print order is document order",
+   "docid": 7,
+   "html": "<body class='docId-7'><p data-pid='9'>Nine</p><p data-pid='5'>Five</p></body>",
+   "expected": {"9": "Nine", "5": "Five"}
+  }
+ ]
+}

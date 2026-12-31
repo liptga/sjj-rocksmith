@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal use agreement - wireframe</title>
+<!--
+  Wireframe of the personal-use agreement (tools/sjjgui/dialogs.py, agreement_dialog), shown at every start before the
+  main window does anything. Drawn from the code, not from a screenshot. The numbered red markers refer to the callouts
+  of docs/wireframe-agreement.md. The small script only lets a click on a marker show its callout text and switches the
+  window between its two states (checkbox off / on); without it the page shows both states' descriptions as text.
+-->
+<style>
+  :root { --bg: #f0f0f0; --panel: #ffffff; --line: #a0a0a0; --text: #1a1a1a; --muted: #606060; --accent: #c62828; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #d9dde3; font: 13px/1.35 "Segoe UI", Tahoma, sans-serif; color: var(--text); }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 40px 0 6px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); max-width: 900px; }
+  code { font-family: Consolas, monospace; font-size: 12px; }
+
+  /* the modal window (720 x 640 the first time) */
+  .window { width: 720px; height: 640px; background: var(--bg); border: 1px solid #707070; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+            display: flex; flex-direction: column; position: relative; }
+  .titlebar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 10px;
+              border-bottom: 1px solid #c0c0c0; }
+  .titlebar .x { width: 34px; text-align: center; color: #444; position: relative; }
+  .textbox { flex: 1; min-height: 0; margin: 10px 10px 4px; position: relative; border: 1px solid var(--line); background: var(--panel); }
+  .agreement { position: absolute; inset: 0 12px 0 0; overflow: auto; padding: 10px; white-space: pre-wrap; font: 13px/1.4 "Segoe UI", sans-serif;
+               scrollbar-width: none; }
+  .agreement::-webkit-scrollbar { display: none; }
+  .vbar { position: absolute; top: 0; right: 0; bottom: 0; width: 12px; background: #ececec; border-left: 1px solid #d0d0d0; }
+  .vbar .thumb { position: absolute; left: 2px; right: 2px; top: 4px; height: 62%; background: #b8b8b8; border-radius: 3px; }
+  .link { color: #0563c1; text-decoration: underline; cursor: pointer; margin: 0 12px; font-size: 13px; }
+  .lang { margin: 2px 12px 6px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .lang .combo { border: 1px solid #888; background: #fff; padding: 1px 22px 1px 6px; min-width: 70px; }
+  .check { margin: 4px 12px; display: flex; align-items: center; gap: 6px; }
+  .box { width: 13px; height: 13px; border: 1px solid #333; background: #fff; display: inline-block; text-align: center;
+         font: 11px/11px "Segoe UI", sans-serif; cursor: pointer; }
+  .bar { display: flex; justify-content: flex-end; gap: 6px; padding: 4px 10px 10px; }
+  button { font: inherit; background: #e1e1e1; border: 1px solid #adadad; padding: 3px 10px; border-radius: 0; color: var(--text); }
+  button[disabled] { color: #a0a0a0; }
+  .window.on button.accept { color: var(--text); border: 2px solid #0078d7; }
+  .window.on .box::after { content: "\2713"; }
+  .state-on { display: none; }
+  .window.on ~ .states .state-off { display: none; }
+  .window.on ~ .states .state-on { display: inline; }
+
+  /* markers and tooltips */
+  .callout { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff;
+             font: 700 11px/18px "Segoe UI", sans-serif; text-align: center; vertical-align: middle; cursor: pointer; position: relative; }
+  .callout .tip { display: none; position: absolute; left: 22px; top: -4px; width: 300px; z-index: 5; background: #ffffe1;
+                  border: 1px solid #767676; padding: 6px 8px; font: normal 12px/1.35 "Segoe UI", sans-serif; color: #000;
+                  text-align: left; box-shadow: 2px 2px 6px rgba(0,0,0,.25); cursor: default; }
+  .callout:hover .tip, .callout.open .tip { display: block; }
+  .pin { position: absolute; z-index: 6; }
+  .tip.left { left: auto; right: 22px; }
+
+  /* what follows the window */
+  .flow { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid #707070; box-shadow: 0 4px 14px rgba(0,0,0,.25); width: 420px; }
+  .card .head { background: #f5f5f5; border-bottom: 1px solid #ccc; padding: 6px 10px; font-weight: 600; }
+  .card .in { padding: 10px; }
+  .console { font: 12px/1.4 Consolas, monospace; background: #fff; border: 1px solid var(--line); padding: 6px; }
+  .states { margin-top: 10px; color: var(--muted); max-width: 720px; }
+  #shown { margin-top: 12px; max-width: 720px; min-height: 2em; padding: 6px 8px; background: #fff; border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>Personal use agreement - wireframe</h1>
+<p class="lead">Modal window shown at <b>every start</b> of the program (<code>start.cmd</code> -&gt; <code>tools/sjj_gui.py</code>,
+<code>App.begin</code> -&gt; <code>sjjgui.dialogs.agreement_dialog</code>), before the requirements are checked. Shown state:
+the first start (720 x 640), the text scrolled to the top, its scrollbar visible because the text does not fit, the
+checkbox not ticked yet. Click the checkbox to see the other state; click a red marker to show its callout below the
+window. The markers refer to the callouts in <code>wireframe-agreement.md</code>.</p>
+
+<div class="window" id="win">
+  <div class="titlebar"><span>Personal use agreement</span>
+    <span class="x">&#x2715;<span class="callout pin" style="right:-4px; top:-2px">7<span class="tip left">The close button acts like Decline.</span></span></span></div>
+
+  <div class="textbox">
+    <div class="agreement">PERSONAL USE AGREEMENT
+
+This program reads a songbook (PDF), a publication file and recordings that you download yourself, and generates from them music scores (MusicXML), audio files (arrangement previews, converted audio) and Rocksmith 2014 files (arrangements, packages).
+
+This software has no legal connection to jw.org or to Jehovah's Witnesses in general, and jw.org bears no responsibility of any kind for the program or for the files it generates.
+
+The developer is one of Jehovah's Witnesses and a software developer, but the technologies used in this project are not the developer's field of expertise. The project was written entirely with Claude Code (AI-assisted "vibe coding"): the code was generated by the AI under the developer's direction, not written by hand.
+
+The downloaded and generated material is protected by copyright. By using this program you agree that:
+
+1. The generated score files, audio files and Rocksmith files, and any video you record of them in the game, are for your own personal use only.
+
+2. You will NOT share, upload, publish, sell or otherwise distribute them on any platform or in any way: not on file-sharing or custom-song sites, not on social media, not on video platforms, not in messages or by e-mail, not on a USB stick or any other medium.
+
+3. This also applies to videos or streams in which the generated songs can be seen or heard.
+
+4. You are responsible for the downloaded and generated files and for keeping them on your own computer only.
+
+5. The program is provided as it is, without any warranty.
+
+Sharing the program itself (this project) with someone else, or helping them set it up and run it on their own computer, is fine - the restriction above is only about the generated files, not the program that makes them.
+
+The program is licensed under the PolyForm Noncommercial License 1.0.0 with additional terms (LICENSE.md, the link below): free for any noncommercial use, no commercial use.
+
+If you do not agree, close this window; the program will not start.
+</div>
+    <div class="vbar"><div class="thumb"></div></div>
+    <span class="callout pin" style="left:8px; top:8px">1<span class="tip">The agreement text (read-only, word-wrapped).</span></span>
+    <span class="callout pin" style="right:16px; top:40%">2<span class="tip left">Auto-hiding scrollbar: shown only while the text does not fit.</span></span>
+  </div>
+
+  <div class="lang"><span>Language / Nyelv / Sprache</span><span class="combo">English &#x25BE;</span>
+    <span class="callout">3<span class="tip">Language dropdown (English, Magyar, Deutsch): the window opens in the language of Windows; a choice switches the text, title, link and buttons.</span></span></div>
+  <div><a class="link" href="../LICENSE.md">Read the full license (LICENSE.md)</a>
+    <span class="callout">4<span class="tip">Opens the license in the browser, in the chosen language.</span></span></div>
+  <div class="check"><span class="box" id="box" role="checkbox" tabindex="0"></span>
+    <span>I will use the files only personally, and I will not share them with anybody.</span>
+    <span class="callout">5<span class="tip">Ticking it enables "Accept and continue"; unticking disables it again.</span></span></div>
+  <div class="bar">
+    <span class="callout">6<span class="tip left">Decline / Accept and continue.</span></span>
+    <button>Decline</button>
+    <button class="accept" id="accept" disabled>Accept and continue</button>
+  </div>
+  <span class="callout pin" style="right:-9px; bottom:-9px">8<span class="tip left">Size and position are remembered.</span></span>
+</div>
+<p class="states"><span class="state-off">State: checkbox not ticked, "Accept and continue" disabled.</span>
+<span class="state-on">State: checkbox ticked, "Accept and continue" enabled.</span></p>
+<div id="shown"></div>
+
+<h2>What happens next</h2>
+<div class="flow">
+  <div class="card">
+    <div class="head">Accept and continue</div>
+    <div class="in">The window closes (its geometry is saved) and the main window starts; its console shows:
+      <div class="console">Agreement accepted. Generated files are for personal use only and must not be shared.<br>
+      Checking the requirements...</div>
+      The requirements are checked next (DLC Builder, Wwise, .NET SDK, Git; optionally a JDK and the Android SDK).
+      Nothing is stored: the agreement is asked again at the next start.</div>
+  </div>
+  <div class="card">
+    <div class="head">Decline, or the window's close button</div>
+    <div class="in">The window closes (its geometry is saved), the main window is destroyed and the program ends.
+      Nothing has been read, downloaded or generated.</div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var win = document.getElementById('win'), box = document.getElementById('box'),
+        accept = document.getElementById('accept'), shown = document.getElementById('shown');
+    function toggle() { var on = win.classList.toggle('on'); accept.disabled = !on; box.setAttribute('aria-checked', on); }
+    box.addEventListener('click', toggle);
+    box.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); toggle(); } });
+    document.querySelectorAll('.callout').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var tip = c.querySelector('.tip');
+        shown.textContent = 'Callout ' + c.firstChild.textContent.trim() + ': ' + (tip ? tip.textContent : '');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

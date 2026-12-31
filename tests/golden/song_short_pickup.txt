@@ -1,0 +1,11 @@
+length=8 pickup=1 first_ts=(4, 4) repeat=False verses=1 lines=[(Fraction(0, 1), Fraction(8, 1))]
+M 0 0 0 1 (4, 4) 0 True 0 1
+M 1 1 1 4 (4, 4) 0 False 0 5
+M 2 2 5 3 (4, 4) 0 False 0 8
+rh 0 1 (67,) 0 1 0 []
+rh 1 3 (72,) 0 1 1 []
+rh 3 5 (71,) 0 1 1 []
+rh 5 8 (72,) 0 1 2 []
+lh 0 1 (43,) 1 1 0 []
+lh 1 5 (48,) 1 1 1 []
+lh 5 8 (48,) 1 1 2 []

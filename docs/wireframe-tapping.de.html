@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap-Fenster und Tap-Kalibrierung - Wireframe</title>
+<!--
+  Wireframe of the tap window (tools/tap_marker.py, TapWindow, its ButtonDialog questions), the tap calibration window
+  (tools/tap_calibration.py, CalibrationWindow: the pieces and the result screen), its CalibrationsDialog, and the
+  "calibrate first" check before tapping on an audio output without a calibration. Drawn from the code, not from a
+  screenshot. The numbered red markers refer to the callouts of docs/wireframe-tapping.de.md.
+  No copyrighted content: the song title is a dummy ("Song title 012"), the lyric lines are dummy syllables, and the
+  picture is a generic drawing, not a spectrogram of a real recording. The small script only lets a click on a marker
+  show its callout text and switches the tap window between "stopped" and "playing"; without it the page shows the
+  stopped state and both states' descriptions as text.
+-->
+<style>
+  :root { --bg: #f0f0f0; --line: #a0a0a0; --text: #1a1a1a; --muted: #606060; --accent: #c62828;
+          --dark: #000000; --panel: #1c1c1c; --fg: #ffffff; --dim: #aaaaaa; --now: #00ff00; --tap: #a0a0a0; --sel: #ffff00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #d9dde3; font: 13px/1.35 "Segoe UI", Tahoma, sans-serif; color: var(--text); }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 40px 0 6px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); max-width: 980px; }
+  code { font-family: Consolas, monospace; font-size: 12px; }
+
+  /* the dark tap screen (1200 x 800 the first time, drawn at 960 x 640) */
+  .window { width: 960px; background: var(--dark); border: 1px solid #707070; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+            display: flex; flex-direction: column; position: relative; }
+  .window.tap { height: 640px; }
+  .titlebar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 6px 10px;
+              border-bottom: 1px solid #c0c0c0; color: var(--text); position: relative; }
+  .titlebar .x { width: 34px; text-align: center; color: #444; position: relative; }
+  .canvas { flex: 1; position: relative; overflow: visible; background: var(--dark); }
+  .canvas svg.pic { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nowline { position: absolute; top: 0; bottom: 0; left: 33.3%; width: 2px; background: var(--now); }
+  .tapline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--tap); }
+  .tapline.sel { width: 3px; background: var(--sel); margin-left: -1px; }
+  .window.playing .tapline.sel { width: 1px; background: var(--tap); margin-left: 0; }
+  .btnbar { position: absolute; left: 0; top: 0; background: var(--panel); padding: 6px; }
+  .btnbar .row { display: flex; align-items: center; gap: 4px; margin: 2px 0; }
+  .btnbar .lbl { color: var(--fg); margin: 0 2px 0 8px; }
+  .hint { color: var(--sel); min-height: 17px; }
+  .scale { display: inline-flex; flex-direction: column; align-items: center; color: var(--fg); font-size: 11px; width: 130px; }
+  .scale .trough { width: 100%; height: 8px; background: #444; position: relative; margin-top: 2px; }
+  .scale .knob { position: absolute; right: 0; top: -3px; width: 12px; height: 14px; background: #d8d8d8; border: 1px solid #888; }
+  .info { position: absolute; left: 0; right: 0; bottom: 0; background: var(--panel); color: var(--fg);
+          font: 13px/22px Consolas, monospace; padding: 4px 10px 4px; white-space: pre; }
+  .bottom { background: var(--panel); padding: 4px 12px 10px; position: relative; }
+  .ly { color: var(--dim); font: 12pt "Segoe UI", sans-serif; min-height: 1.4em; }
+  .ly.cur { color: var(--fg); font: 700 15pt "Segoe UI", sans-serif; }
+  .seek { margin-top: 6px; height: 16px; position: relative; }
+  .seek .rail { position: absolute; left: 0; right: 0; top: 7px; height: 3px; background: #6a6a6a; }
+  .seek .fill { position: absolute; left: 0; top: 7px; height: 3px; width: 38%; background: #0078d7; }
+  .seek .thumb { position: absolute; left: 38%; top: 1px; width: 10px; height: 15px; background: #0078d7; border-radius: 2px; margin-left: -5px; }
+  .seek.off .fill, .seek.off .thumb { background: #7a7a7a; }
+  button { font: inherit; background: #e1e1e1; border: 1px solid #adadad; padding: 3px 10px; border-radius: 0; color: var(--text); }
+  button[disabled] { color: #a0a0a0; }
+  .play-stop { display: none; }
+  .window.playing .play-play { display: none; }
+  .window.playing .play-stop { display: inline; }
+  .when-playing { display: none; }
+  .window.playing .when-playing { display: inline; }
+  .window.playing .when-stopped { display: none; }
+  .states .state-on { display: none; }
+  .window.playing ~ .states .state-off { display: none; }
+  .window.playing ~ .states .state-on { display: inline; }
+  #switch { margin: 0 0 8px; }
+  #switch button.on { border: 2px solid #0078d7; }
+
+  /* the calibration result screen */
+  .result { background: var(--dark); padding: 16px 24px; color: var(--fg); position: relative; }
+  .result p { margin: 4px 0; }
+  .result .small { color: var(--dim); font-size: 11pt; }
+  .result .big { font: 700 28pt "Segoe UI", sans-serif; }
+  .result .warn { color: var(--sel); font-size: 12pt; }
+  table.tv { border-collapse: collapse; background: #fff; color: var(--text); margin: 12px 0 8px; width: 100%; }
+  table.tv th { background: #f5f5f5; border: 1px solid #ccc; font-weight: normal; padding: 2px 6px; text-align: center; }
+  table.tv td { border-bottom: 1px solid #eee; padding: 2px 6px; text-align: center; }
+  table.tv td:first-child, table.tv th:first-child { text-align: left; }
+  table.tv tr.cur td { font-weight: 700; }
+
+  /* markers and tooltips */
+  .callout { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff;
+             font: 700 11px/18px "Segoe UI", sans-serif; text-align: center; vertical-align: middle; cursor: pointer; position: relative; }
+  .callout .tip { display: none; position: absolute; left: 22px; top: -4px; width: 300px; z-index: 9; background: #ffffe1;
+                  border: 1px solid #767676; padding: 6px 8px; font: normal 12px/1.35 "Segoe UI", sans-serif; color: #000;
+                  text-align: left; box-shadow: 2px 2px 6px rgba(0,0,0,.25); cursor: default; white-space: normal; }
+  .callout:hover .tip, .callout.open .tip { display: block; }
+  .pin { position: absolute; z-index: 8; }
+  .tip.left { left: auto; right: 22px; }
+
+  /* dialogs and what follows */
+  .flow { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid #707070; box-shadow: 0 4px 14px rgba(0,0,0,.25); width: 420px; }
+  .card .head { background: #f5f5f5; border-bottom: 1px solid #ccc; padding: 6px 10px; font-weight: 600; }
+  .card .in { padding: 10px; }
+  .dlg { background: var(--bg); border: 1px solid #707070; box-shadow: 0 4px 14px rgba(0,0,0,.25); position: relative; }
+  .dlg .head { display: flex; justify-content: space-between; background: #fff; border-bottom: 1px solid #ccc; padding: 6px 10px; }
+  .dlg .in { padding: 14px 16px 8px; white-space: pre-line; }
+  .dlg .bar { display: flex; justify-content: center; gap: 8px; padding: 0 12px 12px; }
+  .console { font: 12px/1.4 Consolas, monospace; background: #fff; border: 1px solid var(--line); padding: 6px; }
+  .states { margin-top: 10px; color: var(--muted); max-width: 960px; }
+  .shown { margin-top: 12px; max-width: 960px; min-height: 2em; padding: 6px 8px; background: #fff; border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>Tap-Fenster und Tap-Kalibrierung - Wireframe</h1>
+<p class="lead">Das Tap-Fenster öffnet sich aus dem Hauptfenster (<a href="wireframe-main.de.html">wireframe-main.de.html</a>)
+durch einen Klick auf das &#x2714; / &#x2718; in der Spalte <b>Tap File</b> eines Liedes (<code>App.open_tap_window</code>
+-&gt; <code>tap_marker.load_song</code> in einem Thread -&gt; <code>choose_start</code> -&gt;
+<code>tap_marker.TapWindow</code>). Das Kalibrierfenster (<code>tap_calibration.CalibrationWindow</code>) ist derselbe
+dunkle Bildschirm, mit dem Ablauf der Kalibrierung anstelle der Bearbeitungsschaltflächen; es öffnet sich vor dem ersten
+Tap-Fenster bei einem Audioausgang ohne Kalibrierung, bei einem solchen Ausgang über Play im Tap-Fenster und über die
+Schaltfläche <b>Calibration</b> des Hauptfensters (<code>CalibrationsDialog</code>). Gezeigter Zustand: ein Lied mit
+Taps, in der Mitte angehalten, ein Tap ausgewählt; die Schaltflächen über dem Fenster schalten auf „spielt“ um. Ein Klick
+auf eine rote Markierung zeigt ihre Anmerkung unter dem Fenster. Die Markierungen beziehen sich auf die Anmerkungen in
+<code>wireframe-tapping.de.md</code>. Das Bild ist eine allgemeine Zeichnung, kein echtes Spektrogramm. Die
+Beschriftungen der Fenster stehen so da, wie das Programm sie zeigt (englisch); die erklärenden Texte sind deutsch.
+
+<h2>Das Tap-Fenster</h2>
+<div id="switch"><button data-state="stopped" class="on">Angehalten (Bearbeiten)</button> <button data-state="playing">Spielt (Tappen)</button></div>
+<div class="window tap" id="win">
+  <div class="titlebar"><span>Tap song 12: <span class="songtitle">Song title 012</span>  (taps corrected by -38 ms, MME: Speakers (Example Audio Device))
+      <span class="callout">1<span class="tip">Fenstertitel: Liednummer und (Platzhalter-)Titel; nach dem ersten Play die auf jeden Tap angewandte Korrektur und der Ausgang, auf dem kalibriert wurde.</span></span></span>
+    <span class="x">&#x2715;<span class="callout pin" style="right:-4px; top:-2px">17<span class="tip left">Die Schließen-Schaltfläche (und Escape) wirkt wie „&#x25C0; Back“.</span></span></span></div>
+
+  <div class="canvas">
+    <svg class="pic" viewBox="0 0 960 400" preserveAspectRatio="none" aria-label="generic spectrogram drawing">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000010"/><stop offset=".6" stop-color="#1a0a40"/><stop offset="1" stop-color="#3a1060"/>
+        </linearGradient>
+      </defs>
+      <rect width="960" height="400" fill="url(#g)"/>
+      <g fill="#c0602a" opacity=".55">
+        <rect x="40" y="300" width="70" height="8"/><rect x="40" y="250" width="70" height="5"/>
+        <rect x="150" y="290" width="90" height="8"/><rect x="150" y="235" width="90" height="5"/>
+        <rect x="280" y="305" width="60" height="8"/><rect x="280" y="258" width="60" height="5"/>
+        <rect x="360" y="285" width="110" height="8"/><rect x="360" y="228" width="110" height="5"/>
+        <rect x="500" y="300" width="70" height="8"/><rect x="500" y="250" width="70" height="5"/>
+        <rect x="600" y="295" width="80" height="8"/><rect x="600" y="242" width="80" height="5"/>
+        <rect x="710" y="310" width="60" height="8"/><rect x="710" y="262" width="60" height="5"/>
+        <rect x="800" y="288" width="120" height="8"/><rect x="800" y="230" width="120" height="5"/>
+      </g>
+      <g fill="#f0d040" opacity=".35"><rect x="0" y="340" width="960" height="14"/></g>
+    </svg>
+    <div class="tapline" style="left:4.2%"></div><div class="tapline" style="left:15.6%"></div>
+    <div class="tapline" style="left:29.2%"></div><div class="tapline sel" style="left:37.5%"></div>
+    <div class="tapline" style="left:52.1%"></div><div class="tapline" style="left:62.5%"></div>
+    <div class="tapline" style="left:74%"></div><div class="tapline" style="left:83.3%"></div>
+    <div class="nowline"></div>
+    <span class="callout pin" style="left:31%; top:200px">5<span class="tip">Die grüne „Jetzt“-Linie (ein Drittel von links): die gerade gehörte Position. Sechs Sekunden des Liedes passen über die Fensterbreite.</span></span>
+    <span class="callout pin" style="left:40%; top:240px">6<span class="tip">Taps sind graue Linien; im angehaltenen Zustand ist der Tap, der der Linie am nächsten liegt (innerhalb von 0,5 s), der ausgewählte, dick und gelb.</span></span>
+    <span class="callout pin" style="left:88%; top:150px">4<span class="tip left">Das Bild (ein Spektrogramm der Aufnahme, hier eine allgemeine Zeichnung) läuft beim Spielen an der Linie vorbei; im angehaltenen Zustand zieht man es oder dreht das Mausrad, um sich zu bewegen.</span></span>
+
+    <div class="btnbar">
+      <div class="row"><button>&#x25C0; Back</button><button class="playbtn"><span class="play-play">Play</span><span class="play-stop">Stop</span></button><button>Save</button><button>Click: on</button>
+        <span class="lbl">Speed</span><span class="scale">1.0<span class="trough"><span class="knob"></span></span></span>
+        <span class="callout">2<span class="tip">&#x25C0; Back / Play-Stop / Save / Klick bei früheren Taps / Wiedergabegeschwindigkeit 0,1 - 1,0 (die Tonhöhe bleibt nicht erhalten).</span></span></div>
+      <div class="row"><button>Continue</button><button>Start over</button><button>&#x23EE;</button><button>&#x23ED;</button><button>Delete</button>
+        <span class="callout">3<span class="tip">Continue 2 s vor dem letzten Tap / Start over / Sprung zum vorigen / nächsten Tap / Delete (im Bereich).</span></span></div>
+      <div class="row"><button>Scope: this</button><button>&minus;50</button><button>&minus;10</button><button>+10</button><button>+50</button>
+        <span class="callout">7<span class="tip">Der Bereich (this, this+next, all) von Delete und vom Verschieben der Taps um Millisekunden.</span></span></div>
+      <div class="hint"><span class="when-playing">Editing works only while playback is stopped.</span>
+        <span class="callout">8<span class="tip">Die Hinweiszeile (gelb, 2 s lang): warum eine Bearbeitung nichts bewirkt hat.</span></span></div>
+    </div>
+
+    <div class="info"><span class="when-stopped">212 taps  01:23.456  &#x25B6; #87</span><span class="when-playing">212 taps  01:23.456</span>
+210  02:39.118  (159.118 s)
+211  02:40.002  (160.002 s)
+212  02:41.300  (161.300 s)<span class="callout pin" style="right:12px; top:4px">9<span class="tip left">Anzahl der Taps, Position, die Nummer des ausgewählten Taps (nur angehalten) und die letzten drei Taps.</span></span></div>
+  </div>
+
+  <div class="bottom">
+    <div class="ly"><span class="lyric">la-</span><span class="lyric">lo</span> <span class="lyric">li</span> <span class="lyric">la-</span><span class="lyric">lu</span> <span class="lyric">le</span></div>
+    <div class="ly cur"><span class="lyric">lu</span> <span class="lyric">la-</span><span class="lyric">le</span> <span class="lyric">lo</span> <span class="lyric">li-</span><span class="lyric">la</span> <span class="lyric">lu</span></div>
+    <div class="ly"><span class="lyric">le</span> <span class="lyric">lo-</span><span class="lyric">la</span> <span class="lyric">li</span> <span class="lyric">lu</span></div>
+    <span class="callout pin" style="right:16px; top:30px">10<span class="tip left">Die vorige, aktuelle (fett) und nächste Textzeile an der Position (hier Platzhalter-Silben).</span></span>
+    <div class="seek"><div class="rail"></div><div class="fill"></div><div class="thumb"></div></div>
+    <span class="callout pin" style="right:16px; bottom:4px">11<span class="tip left">Suchleiste: durch Ziehen bewegt man sich im Lied (die Wiedergabe pausiert beim Ziehen).</span></span>
+  </div>
+  <span class="callout pin" style="right:-9px; bottom:-9px">12<span class="tip left">Größe und Position werden gemerkt; das Fenster ist modal.</span></span>
+</div>
+<p class="states"><span class="state-off">Zustand: angehalten. Tap #87 ist ausgewählt; die Schaltflächen bearbeiten die Taps, Ziehen / das Rad / die Suchleiste bewegen die Position. Leertaste und Klicks auf das Bild bewirken nichts.</span>
+<span class="state-on">Zustand: spielt. Leertaste oder jede Maustaste auf dem Bild ist ein Tap an der gehörten Position (durch die Kalibrierung korrigiert); die Bearbeitungsschaltflächen zeigen nur den Hinweis.</span></p>
+<div class="shown" id="shown"></div>
+
+<h2>Ein Lied öffnen, Tasten, Schließen</h2>
+<div class="flow">
+  <div class="card"><div class="head">Tastatur und Maus <span class="callout">13<span class="tip">Die Leertaste ist an jedes Element des Fensters gebunden und tappt deshalb immer.</span></span></div>
+    <div class="in"><b>Leertaste</b>: ein Tap beim Spielen (auf jedem fokussierten Element), angehalten nichts.<br>
+      <b>Maustaste auf dem Bild</b>: ein Tap beim Spielen; im angehaltenen Zustand Ziehen.<br>
+      <b>Mausrad</b>: 0,25 s zurück / vor im angehaltenen Zustand.<br>
+      <b>Escape</b>: &#x25C0; Back.</div></div>
+  <div class="card"><div class="head">Speichern (Save) <span class="callout">14<span class="tip">Schreibt die Tap-Datei und schließt das Fenster; die Liedliste wird aktualisiert.</span></span></div>
+    <div class="in">Stoppt die Wiedergabe, schreibt <code>data/mp3/sjjm_H_NNN_marks.txt</code> (eine Zeile pro Tap; die Zeiten sind
+      bereits durch die Kalibrierung korrigiert) und schließt. Die Konsole des Hauptfensters:
+      <div class="console">Song 12: tap file saved (212 taps).</div></div></div>
+</div>
+
+<div class="flow">
+  <div class="dlg" style="width:360px"><div class="head"><span>Song 12</span><span>&#x2715;</span></div>
+    <div class="in">Song 12: 212 taps
+Last tap: 02:41.300</div>
+    <div class="bar"><button>Continue</button><button>Edit</button><button>Start over</button><button>Cancel</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">15<span class="tip left">Vor dem Öffnen eines Liedes mit Taps (choose_start): Continue 2 s vor dem letzten Tap, Edit vom Anfang, Start over (fragt erneut), Cancel.</span></span></div>
+  <div class="dlg" style="width:380px"><div class="head"><span>Song 12: start over</span><span>&#x2715;</span></div>
+    <div class="in">All 212 taps will be deleted (the file changes only when you press Save). Are you sure?</div>
+    <div class="bar"><button>Delete</button><button>Cancel</button></div></div>
+  <div class="dlg" style="width:320px"><div class="head"><span>Start over</span><span>&#x2715;</span></div>
+    <div class="in">All 212 taps will be deleted. Are you sure?</div>
+    <div class="bar"><button>Delete</button><button>Cancel</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">16<span class="tip left">Start over des Fensters (wird gefragt, wenn es Taps gibt); die Schaltfläche Delete fragt dasselbe bei den Bereichen this+next / all.</span></span></div>
+  <div class="dlg" style="width:300px"><div class="head"><span>Delete</span><span>&#x2715;</span></div>
+    <div class="in">5 taps will be deleted. Are you sure?</div>
+    <div class="bar"><button>Delete</button><button>Cancel</button></div></div>
+  <div class="dlg" style="width:300px"><div class="head"><span>Song 12</span><span>&#x2715;</span></div>
+    <div class="in">Discard the changes of song 12?</div>
+    <div class="bar"><button>Discard</button><button>Cancel</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">18<span class="tip left">&#x25C0; Back / Escape / Schließen bei geänderten Taps; ohne Änderungen schließt sich das Fenster einfach.</span></span></div>
+</div>
+
+<h2>„Calibrate first“: ein Audioausgang ohne Kalibrierung</h2>
+<div class="flow">
+  <div class="card"><div class="head">Ein Lied aus dem Hauptfenster öffnen <span class="callout">19<span class="tip">Der Ausgang wird vor dem Laden des Liedes geprüft; ohne Kalibrierung öffnet sich zuerst das Kalibrierfenster.</span></span></div>
+    <div class="in">Das Hauptfenster liest zuerst den aktuellen Ausgang; er hat keine Kalibrierung, deshalb zeigt seine Konsole
+      <div class="console">The audio output "MME: Speakers (Example Audio Device)" has no tap calibration yet: calibrate it first.<br>Loading the tap calibration ...</div>
+      und das Kalibrierfenster öffnet sich. Nach dem Speichern öffnet sich das Lied wie gewohnt.</div></div>
+  <div class="dlg" style="width:420px"><div class="head"><span>Audio output changed</span><span>&#x2715;</span></div>
+    <div class="in">The audio output is now
+MME: Headphones (Example USB Headset)
+and it has no tap calibration yet. How late a tap lands depends on the output, so calibrate it before tapping (about 4 minutes).</div>
+    <div class="bar"><button>Calibrate</button><button>Cancel</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">20<span class="tip left">Play im Tap-Fenster bei einem Ausgang ohne Kalibrierung (z. B. zwischenzeitlich Kopfhörer eingesteckt): nichts spielt; Calibrate öffnet das Kalibrierfenster über dem Tap-Fenster.</span></span></div>
+</div>
+
+<h2>Das Kalibrierfenster: die Stücke</h2>
+<div class="window tap" style="height:520px">
+  <div class="titlebar"><span>Tap calibration - MME: Speakers (Example Audio Device)</span><span class="x">&#x2715;</span></div>
+  <div class="canvas">
+    <svg class="pic" viewBox="0 0 960 300" preserveAspectRatio="none" aria-label="generic drawing of a calibration piece">
+      <rect width="960" height="300" fill="#0a0420"/>
+      <g fill="#d07030" opacity=".6">
+        <rect x="60" y="200" width="30" height="7"/><rect x="180" y="190" width="30" height="7"/><rect x="300" y="200" width="30" height="7"/>
+        <rect x="420" y="180" width="30" height="7"/><rect x="540" y="200" width="30" height="7"/><rect x="660" y="190" width="30" height="7"/>
+        <rect x="780" y="200" width="30" height="7"/><rect x="900" y="185" width="30" height="7"/>
+      </g>
+    </svg>
+    <div class="tapline" style="left:7%"></div><div class="tapline" style="left:19.6%"></div><div class="tapline" style="left:32%"></div>
+    <div class="nowline"></div>
+    <div class="btnbar">
+      <div class="row"><button>&#x25C0; Cancel</button><button>Stop</button><button>Again</button>
+        <span class="lbl">Piece</span><button>1 &#x2713;</button><button>[2]</button><button>3</button><button>4</button>
+        <span class="callout">21<span class="tip">&#x25C0; Cancel / &#x25B6; Tap - Stop / Again / die Stücke: [n] ist das auf dem Bildschirm, &#x2713; hat ein Ergebnis.</span></span></div>
+      <div class="hint"></div>
+    </div>
+    <div class="info">3 taps  00:02.130
+  1  00:00.512  (0.512 s)
+  2  00:01.020  (1.020 s)
+  3  00:01.534  (1.534 s)</div>
+    <span class="callout pin" style="left:36%; top:120px">22<span class="tip">Leertaste (oder Play) startet das Stück von Anfang an; jeder Tap zählt sofort. Geschwindigkeit 1,00, kein Klick, kein Ziehen oder Suchen.</span></span>
+  </div>
+  <div class="bottom">
+    <div class="ly">Piece 2 of 4   (beat tightness 0)</div>
+    <div class="ly cur">Fuer Elise</div>
+    <div class="ly">Tap every note of the melody (clarinet) - Space or a mouse button, from the start to the end.</div>
+    <span class="callout pin" style="right:16px; top:30px">23<span class="tip left">In den Textzeilen: wo die Kalibrierung steht, das Stück und was zu tappen ist.</span></span>
+    <div class="seek off"><div class="rail"></div><div class="fill" style="width:20%"></div><div class="thumb" style="left:20%"></div></div>
+  </div>
+</div>
+
+<h2>Das Kalibrierfenster: das Ergebnis</h2>
+<div class="window">
+  <div class="titlebar"><span>Tap calibration - MME: Speakers (Example Audio Device)</span><span class="x">&#x2715;</span></div>
+  <div class="result">
+    <p class="small">Output: MME: Speakers (Example Audio Device)</p>
+    <p class="big">Your tap delay: +38 ms <span class="callout">24<span class="tip">Der Versatz (positiv: du tappst nach der Note), sein Standardfehler und die zugeordneten Taps.</span></span></p>
+    <p class="small">standard error 2.7 ms, 131 taps matched  (positive: you tap after the note, negative: before it)</p>
+    <table class="tv">
+      <tr><th>Piece</th><th>Beat</th><th>Taps</th><th>Matched</th><th>Coverage</th><th>Median</th><th>MAD</th><th>SE</th><th>Valid</th></tr>
+      <tr><td>Morse SOS</td><td>85</td><td>27</td><td>27 / 27</td><td>100 %</td><td>+35.2 ms</td><td>9.1</td><td>2.4</td><td>yes</td></tr>
+      <tr><td>Fuer Elise</td><td>0</td><td>40</td><td>38 / 41</td><td>93 %</td><td>+47.8 ms</td><td>18.3</td><td>4.6</td><td>yes</td></tr>
+      <tr><td>Ode to Joy</td><td>100</td><td>31</td><td>30 / 30</td><td>100 %</td><td>+31.0 ms</td><td>11.0</td><td>3.1</td><td>yes</td></tr>
+      <tr><td>Minuet</td><td>49</td><td>37</td><td>36 / 38</td><td>95 %</td><td>+40.4 ms</td><td>14.6</td><td>3.8</td><td>yes</td></tr>
+    </table>
+    <p>The calibration is good. Save stores it for this output. <span class="callout">25<span class="tip">Gut = jedes Stück gültig (80 % seiner Noten, MAD höchstens 40 ms) und SE höchstens 5 ms; sonst steht der Grund in Gelb und Save ist deaktiviert.</span></span></p>
+    <p class="small">The delay depends on the beat tightness: +46 ms -14 ms per 100 points.</p>
+    <p class="warn">(not good:) Not good enough yet - not tapped steadily or completely enough: Fuer Elise (a piece needs 80 % of its notes and at most 40 ms MAD).</p>
+    <div class="row" style="display:flex; gap:4px; margin-top:12px"><button>Repeat failing pieces</button><button>Back to the pieces</button><button>Save</button><button>Cancel</button>
+      <span class="callout">26<span class="tip">Repeat (nur wenn nicht gut) / Back to the pieces (Ergebnisse bleiben) / Save / Cancel.</span></span></div>
+  </div>
+</div>
+<div class="flow">
+  <div class="dlg" style="width:340px"><div class="head"><span>Tap calibration</span><span>&#x2715;</span></div>
+    <div class="in">Cancel the calibration? Its taps are lost.</div>
+    <div class="bar"><button>Cancel calibration</button><button>Go on</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">27<span class="tip left">&#x25C0; Cancel / Cancel / Schließen, sobald etwas getappt wurde.</span></span></div>
+  <div class="dlg" style="width:360px"><div class="head"><span>Audio output changed</span><span>&#x2715;</span></div>
+    <div class="in">The audio output is now
+MME: Headphones (Example USB Headset)
+The calibration starts again for this output.</div>
+    <div class="bar"><button>OK</button></div>
+    <span class="callout pin" style="right:-9px; top:-9px">28<span class="tip left">Der Ausgang hat sich während der Kalibrierung geändert: die Ergebnisse werden verworfen und es beginnt bei Stück 1.</span></span></div>
+  <div class="dlg" style="width:340px"><div class="head"><span>Tap calibration</span><span>&#x2715;</span></div>
+    <div class="in">The calibration material cannot be loaded:
+(the error)</div>
+    <div class="bar"><button>OK</button></div></div>
+</div>
+
+<h2>Die Schaltfläche Calibration: gespeicherte Kalibrierungen</h2>
+<div class="dlg" style="width:700px"><div class="head"><span>Tap calibrations</span><span>&#x2715;</span></div>
+  <div class="in" style="white-space:normal">Taps are made late (or early) by an amount that depends on you and on the audio output. Every output is calibrated once; the tap window asks for it when the output has none.
+    <p style="margin:6px 0 0">Current output: MME: Speakers (Example Audio Device)</p>
+    <table class="tv">
+      <tr><th>Output</th><th>Tap delay</th><th>SE</th><th>Date</th></tr>
+      <tr><td>MME: Headphones (Example USB Headset)</td><td>+51.3 ms</td><td>3.2 ms</td><td>2026-11-02T19:41:07</td></tr>
+      <tr class="cur"><td>MME: Speakers (Example Audio Device)</td><td>+38.4 ms</td><td>2.7 ms</td><td>2026-11-20T18:05:33</td></tr>
+    </table></div>
+  <div class="bar"><button>Calibrate the current output</button><button>Close</button></div>
+  <span class="callout pin" style="right:-9px; top:-9px">29<span class="tip left">Eine Zeile pro Ausgang dieses Computers, der aktuelle fett; Calibrate schließt die Liste und öffnet das Kalibrierfenster.</span></span>
+</div>
+<div class="shown" id="shown2"></div>
+
+<script>
+  (function () {
+    var win = document.getElementById('win');
+    document.querySelectorAll('#switch button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        win.classList.toggle('playing', b.getAttribute('data-state') === 'playing');
+        document.querySelectorAll('#switch button').forEach(function (o) { o.classList.toggle('on', o === b); });
+      });
+    });
+    var shown = [document.getElementById('shown'), document.getElementById('shown2')];
+    document.querySelectorAll('.callout').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var tip = c.querySelector('.tip'),
+            text = 'Anmerkung ' + c.firstChild.textContent.trim() + ': ' + (tip ? tip.textContent : '');
+        var n = parseInt(c.firstChild.textContent, 10);
+        (n <= 20 ? shown[0] : shown[1]).textContent = text;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

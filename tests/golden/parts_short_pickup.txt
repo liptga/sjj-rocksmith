@@ -1,0 +1,9 @@
+lead strings=6 capo=0 info=[('folded', 0), ('highest_fret', 8), ('notes', 4), ('range', (67, 72))]
+N 0 1 67 4 8
+N 1 3 72 5 8
+N 3 5 71 5 7
+N 5 8 72 5 8
+bass strings=4 capo=0 info=[('chords', 0), ('drop_d', False), ('events', 3), ('folded', 0), ('highest_fret', 3), ('notes', 3), ('octave_shift', -12)]
+N 0 1 31 0 3
+N 1 5 36 1 3
+N 5 8 36 1 3

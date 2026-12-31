@@ -1,0 +1,2680 @@
+{
+  "_comment": "The built-in colour-package configuration (tools/sjjrs/packages.py). A user file (sjj_config.json rocksmith.packages_file) replaces its packages; the tone catalogue is always this one. tones: the tone catalogue (instrument lead, rhythm, bass, or guitar = lead or rhythm; gear = the DLC Builder tone JSON; in_project false = not written into the project, DLC Builder adds its own default at build time for a base tone the project lacks). packages: a unique name, the cover colour rgb (text / title_text optional, computed from rgb when absent) and per instrument the ordered slot entries {variant, tone}; the first two whose variant the song has go into it (main, bonus).",
+  "tones": {
+    "lead_clean": {
+      "instrument": "guitar",
+      "base_tone": "lead_clean",
+      "in_project": true,
+      "title": "Clean melody",
+      "description": "A clean, round valve-amp tone with a touch of tube spring reverb. Soft attack, no grit: every note of the melody stands clear without sounding harsh. Style: indie pop.",
+      "style": "indie pop",
+      "label": {
+        "H": "tiszta",
+        "E": "clean",
+        "X": "clean"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW26_Pres": 62.0,
+              "Amp_TW26_Gain": 60.0,
+              "Amp_TW26_Bass": 45.0,
+              "Amp_TW26_Mid": 1.0,
+              "Amp_TW26_Treble": 90.0
+            },
+            "Key": "Amp_TW26"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW410C_57_Cone"
+          },
+          "PostPedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_TubeSpring_Mix": 31.0,
+              "Pedal_TubeSpring_Depth": 62.0
+            },
+            "Key": "Pedal_TubeSpring",
+            "Category": "30792"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35720]CLEAN"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -20.326537,
+        "Key": "lead_clean",
+        "Name": "Lead Clean"
+      }
+    },
+    "lead_warm": {
+      "instrument": "guitar",
+      "base_tone": "lead_warm",
+      "in_project": true,
+      "title": "Warm clean",
+      "description": "Darker and fuller than lead_clean: the EQ takes off the highs, a plate reverb adds space. Made for long, connected legato lines. Style: 70s southern rock.",
+      "style": "70s southern rock",
+      "label": {
+        "H": "meleg",
+        "E": "warm",
+        "X": "warm"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 98.0,
+              "Rack_StudioEQ_HiMidFreq": 3.0,
+              "Rack_StudioEQ_TrebleFreq": 5.0,
+              "Rack_StudioEQ_LoMidFreq": 941.0,
+              "Rack_StudioEQ_Treble": 4.0,
+              "Rack_StudioEQ_LoMidQ": 0.0,
+              "Rack_StudioEQ_Bass": 4.0,
+              "Rack_StudioEQ_HiMid": 3.0,
+              "Rack_StudioEQ_LoMid": 3.0,
+              "Rack_StudioEQ_HiMidQ": 0.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW26_Pres": 95.0,
+              "Amp_TW26_Gain": 18.0,
+              "Amp_TW26_Bass": 45.0,
+              "Amp_TW26_Mid": 29.0,
+              "Amp_TW26_Treble": 94.0
+            },
+            "Key": "Amp_TW26"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_GB412CMKIII_Condenser_Edge"
+          },
+          "PostPedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_PlateVerb_Mix": 50.0,
+              "Pedal_PlateVerb_Time": 40.0,
+              "Pedal_PlateVerb_Voice": 1.0,
+              "Pedal_PlateVerb_Depth": 51.0
+            },
+            "Key": "Pedal_PlateVerb",
+            "Category": "Reverb"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 1.0,
+              "Pedal_EQ8_100": 1.0,
+              "Pedal_EQ8_6400": -1.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": 1.0,
+              "Pedal_EQ8_3200": 3.0,
+              "Pedal_EQ8_1600": 4.0,
+              "Pedal_EQ8_800": 2.0
+            },
+            "Key": "Pedal_EQ8"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35720]CLEAN"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -22.289439,
+        "Key": "lead_warm",
+        "Name": "Lead Warm"
+      }
+    },
+    "lead_drive": {
+      "instrument": "guitar",
+      "base_tone": "lead_drive",
+      "in_project": true,
+      "title": "Singing overdrive",
+      "description": "A germanium drive pedal in front of a British-style amp: light, warm distortion that makes long notes sustain and \"sing\" without getting heavy. Style: 70s Latin rock.",
+      "style": "70s Latin rock",
+      "label": {
+        "H": "overdrive",
+        "E": "overdrive",
+        "X": "Overdrive"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 200.0,
+              "Rack_StudioEQ_HiMidFreq": 2.0,
+              "Rack_StudioEQ_TrebleFreq": 6.6,
+              "Rack_StudioEQ_LoMidFreq": 860.0,
+              "Rack_StudioEQ_Treble": 7.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Bass": -7.0,
+              "Rack_StudioEQ_HiMid": -2.0,
+              "Rack_StudioEQ_LoMid": -2.0,
+              "Rack_StudioEQ_HiMidQ": 1.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Rack2": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioPlate_Tone": 47.0,
+              "Rack_StudioPlate_Time": 47.0,
+              "Rack_StudioPlate_Depth": 81.0,
+              "Rack_StudioPlate_Mix": 18.0
+            },
+            "Key": "Rack_StudioPlate"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_GB100_Bass": 99.0,
+              "Amp_GB100_Mid": 60.0,
+              "Amp_GB100_Gain": 26.0,
+              "Amp_GB100_Treble": 100.0,
+              "Amp_GB100_Pres": 57.0
+            },
+            "Key": "Amp_GB100"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW112C_Condenser_Cone"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_GermaniumDrive_Gain": 44.0,
+              "Pedal_GermaniumDrive_Tone": 53.0
+            },
+            "Key": "Pedal_GermaniumDrive"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35716]OVERDRIVE"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -22.4,
+        "Key": "lead_drive",
+        "Name": "Lead Drive"
+      }
+    },
+    "lead_echo": {
+      "instrument": "guitar",
+      "base_tone": "lead_echo",
+      "in_project": true,
+      "title": "Clean with soft echo",
+      "description": "A compressed clean amp with an analogue delay and hall reverb; every note gets a quiet repeat. Spacious and floating. Style: 80s pop rock.",
+      "style": "80s pop rock",
+      "label": {
+        "H": "visszhang",
+        "E": "echo",
+        "X": "Echo"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Key": "Amp_CS90",
+            "KnobValues": {
+              "Amp_CS90_Bass": 71.0,
+              "Amp_CS90_Gain": 55.0,
+              "Amp_CS90_Mid": 72.0,
+              "Amp_CS90_Treble": 70.0
+            },
+            "Type": "Amps"
+          },
+          "Cabinet": {
+            "Key": "Cab_CS212C_Condenser_Edge",
+            "KnobValues": {},
+            "Type": "Cabinets"
+          },
+          "PrePedal1": {
+            "Key": "Pedal_Compression",
+            "KnobValues": {
+              "Pedal_Compression_Attack": 28.0,
+              "Pedal_Compression_Comp": 53.0,
+              "Pedal_Compression_Release": 175.0
+            },
+            "Type": "Pedals"
+          },
+          "PrePedal2": {
+            "Key": "Pedal_AnalogueDelay",
+            "KnobValues": {
+              "Pedal_AnalogueDelay_Feedback": 19.0,
+              "Pedal_AnalogueDelay_Mix": 10.0,
+              "Pedal_AnalogueDelay_Time": 264.0
+            },
+            "Type": "Pedals"
+          },
+          "Rack1": {
+            "Key": "Rack_StudioVerb",
+            "KnobValues": {
+              "Rack_StudioVerb_Depth": 11.0,
+              "Rack_StudioVerb_Mix": 24.0,
+              "Rack_StudioVerb_Time": 24.0,
+              "Rack_StudioVerb_Tone": 60.0
+            },
+            "Type": "Racks"
+          },
+          "Rack2": {
+            "Key": "Rack_StudioEQ",
+            "KnobValues": {
+              "Rack_StudioEQ_Bass": 1.0,
+              "Rack_StudioEQ_BassFreq": 120.0,
+              "Rack_StudioEQ_HiMid": 0.0,
+              "Rack_StudioEQ_HiMidFreq": 6.0,
+              "Rack_StudioEQ_HiMidQ": 0.0,
+              "Rack_StudioEQ_LoMid": 0.0,
+              "Rack_StudioEQ_LoMidFreq": 1600.0,
+              "Rack_StudioEQ_LoMidQ": 0.0,
+              "Rack_StudioEQ_Treble": 2.5,
+              "Rack_StudioEQ_TrebleFreq": 20.0
+            },
+            "Type": "Racks"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35720]CLEAN"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -18.40972,
+        "Key": "lead_echo",
+        "Name": "Lead Echo"
+      }
+    },
+    "lead_tremolo": {
+      "instrument": "guitar",
+      "base_tone": "lead_tremolo",
+      "in_project": true,
+      "title": "Clean with tremolo",
+      "description": "A clean combo with amp tremolo (a gentle, regular pulse in the volume) and spring reverb: dreamy and vintage. Style: 60s folk rock.",
+      "style": "60s folk rock",
+      "label": {
+        "H": "tremoló",
+        "E": "tremolo",
+        "X": "Tremolo"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Key": "Amp_TW40",
+            "KnobValues": {
+              "Amp_TW40_Bass": 56.0,
+              "Amp_TW40_Gain": 90.0,
+              "Amp_TW40_Mid": 50.0,
+              "Amp_TW40_Pres": 88.0,
+              "Amp_TW40_Treble": 78.0
+            },
+            "Type": "Amps"
+          },
+          "Cabinet": {
+            "Key": "Cab_TW112C_Condenser_Edge",
+            "KnobValues": {},
+            "Type": "Cabinets"
+          },
+          "PostPedal1": {
+            "Key": "Pedal_AmpTrem",
+            "KnobValues": {
+              "Pedal_AmpTrem_Depth": 50.0,
+              "Pedal_AmpTrem_Speed": 55.0
+            },
+            "Type": "Pedals"
+          },
+          "PostPedal2": {
+            "Key": "Pedal_SpringReverb",
+            "KnobValues": {
+              "Pedal_SpringReverb_Depth": 51.0,
+              "Pedal_SpringReverb_Mix": 30.0,
+              "Pedal_SpringReverb_Time": 60.0
+            },
+            "Type": "Pedals"
+          },
+          "PrePedal1": {
+            "Key": "Pedal_Compression",
+            "KnobValues": {
+              "Pedal_Compression_Attack": 31.0,
+              "Pedal_Compression_Comp": 50.0,
+              "Pedal_Compression_Release": 110.0
+            },
+            "Type": "Pedals"
+          },
+          "PrePedal2": {
+            "Key": "Pedal_EQ8",
+            "KnobValues": {
+              "Pedal_EQ8_100": 1.0,
+              "Pedal_EQ8_1600": 0.0,
+              "Pedal_EQ8_200": 0.0,
+              "Pedal_EQ8_3200": 0.0,
+              "Pedal_EQ8_400": 0.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_6400": 0.0,
+              "Pedal_EQ8_800": 0.0
+            },
+            "Type": "Pedals"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35724]LEAD"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -18.157628,
+        "Key": "lead_tremolo",
+        "Name": "Lead Tremolo"
+      }
+    },
+    "lead_blues": {
+      "instrument": "guitar",
+      "base_tone": "lead_blues",
+      "in_project": true,
+      "title": "Warm blues lead",
+      "description": "An almost clean valve combo pushed just to the edge of break-up, with a plate reverb: touch-sensitive and warm, made for expressive bends and vibrato. Style: 60s blues.",
+      "style": "60s blues",
+      "label": {
+        "H": "blues",
+        "E": "blues",
+        "X": "Blues"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioPlate_Tone": 60.0,
+              "Rack_StudioPlate_Time": 60.0,
+              "Rack_StudioPlate_Depth": 51.0,
+              "Rack_StudioPlate_Mix": 20.0
+            },
+            "Key": "Rack_StudioPlate"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW40_Gain": 95.0,
+              "Amp_TW40_Bass": 61.0,
+              "Amp_TW40_Treble": 92.0,
+              "Amp_TW40_Mid": 68.0,
+              "Amp_TW40_Pres": 88.0
+            },
+            "Key": "Amp_TW40"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW112C_57_Edge"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 0.0,
+              "Pedal_EQ8_100": 1.0,
+              "Pedal_EQ8_6400": 1.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": 0.0,
+              "Pedal_EQ8_3200": 2.0,
+              "Pedal_EQ8_1600": 0.0,
+              "Pedal_EQ8_800": 0.0
+            },
+            "Key": "Pedal_EQ8"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35724]LEAD"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -22.903493,
+        "Key": "lead_blues",
+        "Name": "Lead Blues"
+      }
+    },
+    "lead_twang": {
+      "instrument": "guitar",
+      "base_tone": "lead_twang",
+      "in_project": true,
+      "title": "Bright twang",
+      "description": "A bright, snappy, slightly pushed clean tone with a short plate reverb: the classic country / soul guitar sound that cuts through. Style: 70s soul.",
+      "style": "70s soul",
+      "label": {
+        "H": "twang",
+        "E": "twang",
+        "X": "Twang"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioPlate_Tone": 60.0,
+              "Rack_StudioPlate_Time": 60.0,
+              "Rack_StudioPlate_Depth": 51.0,
+              "Rack_StudioPlate_Mix": 20.0
+            },
+            "Key": "Rack_StudioPlate"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW40_Pres": 94.0,
+              "Amp_TW40_Gain": 88.0,
+              "Amp_TW40_Bass": 55.0,
+              "Amp_TW40_Treble": 96.0,
+              "Amp_TW40_Mid": 66.0
+            },
+            "Key": "Amp_TW40"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW112C_57_Edge"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 2.0,
+              "Pedal_EQ8_100": 1.0,
+              "Pedal_EQ8_6400": 1.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": 4.0,
+              "Pedal_EQ8_3200": 6.0,
+              "Pedal_EQ8_1600": 2.0,
+              "Pedal_EQ8_800": -6.0
+            },
+            "Key": "Pedal_EQ8"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35716]OVERDRIVE"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -20.273571,
+        "Key": "lead_twang",
+        "Name": "Lead Twang"
+      }
+    },
+    "lead_jazz": {
+      "instrument": "guitar",
+      "base_tone": "lead_jazz",
+      "in_project": true,
+      "title": "Dark jazz clean",
+      "description": "A solid-state clean amp with the treble rolled off and a digital reverb: dark, mellow, soft attack, like a hollow-body jazz guitar. Style: jazz rock.",
+      "style": "jazz rock",
+      "label": {
+        "H": "jazz",
+        "E": "jazz",
+        "X": "Jazz"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_CS90_Bass": 2.0,
+              "Amp_CS90_Gain": 1.0,
+              "Amp_CS90_Mid": 1.0,
+              "Amp_CS90_Treble": 1.0
+            },
+            "Key": "Amp_CS90"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_CS212C_Ribbon_Edge"
+          },
+          "PostPedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_DigitalVerb_Mix": 32.0,
+              "Pedal_DigitalVerb_Time": 52.0,
+              "Pedal_DigitalVerb_Depth": 67.0,
+              "Pedal_DigitalVerb_Tone": 50.0
+            },
+            "Key": "Pedal_DigitalVerb"
+          },
+          "PostPedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ5_5700": -15.0,
+              "Pedal_EQ5_2200": -5.0,
+              "Pedal_EQ5_63": -3.0,
+              "Pedal_EQ5_250": -3.0,
+              "Pedal_EQ5_750": -6.0
+            },
+            "Key": "Pedal_EQ5"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35720]CLEAN"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -22.4,
+        "Key": "lead_jazz",
+        "Name": "Lead Jazz"
+      }
+    },
+    "rhythm_clean": {
+      "instrument": "guitar",
+      "base_tone": "rhythm_clean",
+      "in_project": true,
+      "title": "Clean electric strum",
+      "description": "A sparkling clean valve combo with spring and plate reverb: chords ring clearly, the strums stay light. Style: 70s reggae.",
+      "style": "70s reggae",
+      "label": {
+        "H": "tiszta",
+        "E": "clean",
+        "X": "clean"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 485,
+              "Rack_StudioEQ_HiMidFreq": 2.6,
+              "Rack_StudioEQ_TrebleFreq": 2.2,
+              "Rack_StudioEQ_LoMidFreq": 140,
+              "Rack_StudioEQ_Treble": 1.5,
+              "Rack_StudioEQ_LoMidQ": 1,
+              "Rack_StudioEQ_Bass": 2,
+              "Rack_StudioEQ_HiMid": 1,
+              "Rack_StudioEQ_LoMid": -2,
+              "Rack_StudioEQ_HiMidQ": 0
+            },
+            "Key": "Rack_StudioEQ",
+            "Category": "30785"
+          },
+          "Rack2": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioPlate_Tone": 25,
+              "Rack_StudioPlate_Time": 70,
+              "Rack_StudioPlate_Depth": 99,
+              "Rack_StudioPlate_Mix": 21
+            },
+            "Key": "Rack_StudioPlate",
+            "Category": "30792"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW40_Pres": 28,
+              "Amp_TW40_Gain": 15,
+              "Amp_TW40_Bass": 39,
+              "Amp_TW40_Treble": 71,
+              "Amp_TW40_Mid": 57
+            },
+            "Key": "Amp_TW40"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW110C_57_Cone"
+          },
+          "PostPedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_SpringReverb_Time": 66,
+              "Pedal_SpringReverb_Mix": 18,
+              "Pedal_SpringReverb_Depth": 79
+            },
+            "Key": "Pedal_SpringReverb",
+            "Category": "30792"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35720]CLEAN"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -20.15,
+        "Key": "rhythm_clean",
+        "Name": "Rhythm Clean"
+      }
+    },
+    "rhythm_crunch": {
+      "instrument": "guitar",
+      "base_tone": "rhythm_crunch",
+      "in_project": true,
+      "title": "Crunch",
+      "description": "A British-style amp at medium gain straight into a 4x12 cabinet: chords with bite and body, ideal for power chords. Style: 70s hard rock.",
+      "style": "70s hard rock",
+      "label": {
+        "H": "crunch",
+        "E": "crunch",
+        "X": "Crunch"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_GB100_Bass": 77.0,
+              "Amp_GB100_Mid": 66.0,
+              "Amp_GB100_Gain": 88.0,
+              "Amp_GB100_Treble": 80.0,
+              "Amp_GB100_Pres": 25.0
+            },
+            "Key": "Amp_GB100"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_GB412CMKII_57_Cone"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35716]OVERDRIVE"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -19.4,
+        "Key": "rhythm_crunch",
+        "Name": "Rhythm Crunch"
+      }
+    },
+    "guitar_acoustic": {
+      "instrument": "guitar",
+      "base_tone": "guitar_acoustic",
+      "in_project": true,
+      "title": "Strummed acoustic",
+      "description": "The acoustic emulator with compression: an even, full steel-string sound for strumming and for a melody on an acoustic. Style: 60s folk rock.",
+      "style": "60s folk rock",
+      "label": {
+        "H": "akusztikus",
+        "E": "acoustic",
+        "X": "akustisch"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Key": "Amp_AT20",
+            "KnobValues": {
+              "Amp_AT20_Bass": 75.0,
+              "Amp_AT20_Gain": 50.0,
+              "Amp_AT20_Treble": 60.0
+            },
+            "Type": "Amps"
+          },
+          "Cabinet": {
+            "Key": "Cab_TW410C_Condenser_Cone",
+            "KnobValues": {},
+            "Type": "Cabinets"
+          },
+          "PrePedal1": {
+            "Key": "Pedal_AcousticEmulator",
+            "KnobValues": {
+              "Pedal_AcousticEmulator_Body": 41.0,
+              "Pedal_AcousticEmulator_Mid": 30.0,
+              "Pedal_AcousticEmulator_MidShift": 800.0,
+              "Pedal_AcousticEmulator_Tone": 75.0
+            },
+            "Type": "Pedals"
+          },
+          "PrePedal2": {
+            "Key": "Pedal_Compression",
+            "KnobValues": {
+              "Pedal_Compression_Attack": 30.0,
+              "Pedal_Compression_Comp": 45.0,
+              "Pedal_Compression_Release": 75.0
+            },
+            "Type": "Pedals"
+          },
+          "Rack1": {
+            "Key": "Rack_StudioEQ",
+            "KnobValues": {
+              "Rack_StudioEQ_Bass": -1.0,
+              "Rack_StudioEQ_BassFreq": 120.0,
+              "Rack_StudioEQ_HiMid": -3.0,
+              "Rack_StudioEQ_HiMidFreq": 5.0,
+              "Rack_StudioEQ_HiMidQ": 0.0,
+              "Rack_StudioEQ_LoMid": -8.0,
+              "Rack_StudioEQ_LoMidFreq": 500.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Treble": 2.0,
+              "Rack_StudioEQ_TrebleFreq": 7.6
+            },
+            "Type": "Racks"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35721]ACOUSTIC"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -24.151167,
+        "Key": "guitar_acoustic",
+        "Name": "Acoustic"
+      }
+    },
+    "guitar_12string": {
+      "instrument": "guitar",
+      "base_tone": "guitar_12string",
+      "in_project": true,
+      "title": "12-string acoustic",
+      "description": "An octave-up pedal before the acoustic emulator plus a studio chorus: the shimmering, doubled sound of a 12-string guitar. Style: 90s grunge.",
+      "style": "90s grunge",
+      "label": {
+        "H": "12 húros",
+        "E": "12-string",
+        "X": "12-saitig"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 120.0,
+              "Rack_StudioEQ_HiMidFreq": 3.0,
+              "Rack_StudioEQ_TrebleFreq": 2.6,
+              "Rack_StudioEQ_LoMidFreq": 361.0,
+              "Rack_StudioEQ_Treble": 4.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Bass": 3.0,
+              "Rack_StudioEQ_HiMid": 4.0,
+              "Rack_StudioEQ_LoMid": -7.0,
+              "Rack_StudioEQ_HiMidQ": 0.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Rack2": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioChorus_LoFilter": 75.0,
+              "Rack_StudioChorus_Mix": 22.0,
+              "Rack_StudioChorus_Depth": 65.0,
+              "Rack_StudioChorus_HiFilter": 4.0,
+              "Rack_StudioChorus_Delay": 26.0,
+              "Rack_StudioChorus_Rate": 2.5,
+              "Rack_StudioChorus_Stereo": 45.0
+            },
+            "Key": "Rack_StudioChorus",
+            "Category": "Modulation"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "DI_Amp_TubePre_Treble": 67.0,
+              "DI_Amp_TubePre_MidFreq": 0.0,
+              "DI_Amp_TubePre_Bass": 59.0,
+              "DI_Amp_TubePre_Mid": 47.0,
+              "DI_Amp_TubePre_Gain": 1.0
+            },
+            "Key": "DI_Amp_TubePre"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_PA999C"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_OctaveUp_Mix": 12.0,
+              "Pedal_OctaveUp_Tone": 69.0
+            },
+            "Key": "Pedal_OctaveUp",
+            "Category": "Pitch"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_AcousticEmulator_Tone": 84.0,
+              "Pedal_AcousticEmulator_MidShift": 775.0,
+              "Pedal_AcousticEmulator_Body": 71.0,
+              "Pedal_AcousticEmulator_Mid": 23.0
+            },
+            "Key": "Pedal_AcousticEmulator",
+            "Category": "Filter"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35721]ACOUSTIC"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -24.182881,
+        "Key": "guitar_12string",
+        "Name": "Acoustic 12-String"
+      }
+    },
+    "guitar_fingerpick": {
+      "instrument": "guitar",
+      "base_tone": "guitar_fingerpick",
+      "in_project": true,
+      "title": "Picked acoustic",
+      "description": "The acoustic emulator into a tube DI and a PA cabinet with a chamber reverb: intimate and detailed, every picked string is heard. Style: indie pop.",
+      "style": "indie pop",
+      "label": {
+        "H": "akusztikus, pengetve",
+        "E": "acoustic, picked",
+        "X": "akustisch, gezupft"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 415.0,
+              "Rack_StudioEQ_HiMidFreq": 7.399998,
+              "Rack_StudioEQ_TrebleFreq": 5.000001,
+              "Rack_StudioEQ_LoMidFreq": 700.0,
+              "Rack_StudioEQ_Treble": 2.0,
+              "Rack_StudioEQ_LoMidQ": 0.0,
+              "Rack_StudioEQ_Bass": 5.5,
+              "Rack_StudioEQ_HiMid": -4.5,
+              "Rack_StudioEQ_LoMid": -5.0,
+              "Rack_StudioEQ_HiMidQ": 1.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Rack2": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioCompressor_Attack": 1.0,
+              "Rack_StudioCompressor_Threshold": -21.5,
+              "Rack_StudioCompressor_Release": 160.0,
+              "Rack_StudioCompressor_Ratio": 1.0
+            },
+            "Key": "Rack_StudioCompressor",
+            "Category": "30781"
+          },
+          "Rack3": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioChamber_Mix": 28.0,
+              "Rack_StudioChamber_Depth": 59.0,
+              "Rack_StudioChamber_Tone": 23.0,
+              "Rack_StudioChamber_Time": 21.0
+            },
+            "Key": "Rack_StudioChamber",
+            "Category": "30792"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "DI_Amp_TubePre_Treble": 55.0,
+              "DI_Amp_TubePre_MidFreq": 0.0,
+              "DI_Amp_TubePre_Bass": 58.0,
+              "DI_Amp_TubePre_Mid": 16.0,
+              "DI_Amp_TubePre_Gain": 42.0
+            },
+            "Key": "DI_Amp_TubePre"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_PA600C"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_AcousticEmulator_Tone": 53.0,
+              "Pedal_AcousticEmulator_MidShift": 1625.0,
+              "Pedal_AcousticEmulator_Body": 90.0,
+              "Pedal_AcousticEmulator_Mid": 10.0
+            },
+            "Key": "Pedal_AcousticEmulator"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35721]ACOUSTIC"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -20.447824,
+        "Key": "guitar_fingerpick",
+        "Name": "Acoustic Fingerpick"
+      }
+    },
+    "guitar_chorus": {
+      "instrument": "guitar",
+      "base_tone": "guitar_chorus",
+      "in_project": true,
+      "title": "Clean chorus",
+      "description": "A clean combo with compression and chorus: the chorus doubles and slightly detunes every note, so simple triads sound wide and shimmering. Style: 80s new wave.",
+      "style": "80s new wave",
+      "label": {
+        "H": "chorus",
+        "E": "chorus",
+        "X": "Chorus"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW22_Mid": 36.0,
+              "Amp_TW22_Treble": 94.0,
+              "Amp_TW22_Bass": 71.0,
+              "Amp_TW22_Gain": 80.0
+            },
+            "Key": "Amp_TW22"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW112C_57_Cone"
+          },
+          "PrePedal4": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_Chorus_Mix": 86.0,
+              "Pedal_Chorus_Rate": 2.0
+            },
+            "Key": "Pedal_Chorus"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 2.0,
+              "Pedal_EQ8_100": 2.0,
+              "Pedal_EQ8_6400": 2.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": 2.0,
+              "Pedal_EQ8_3200": 3.0,
+              "Pedal_EQ8_1600": 2.0,
+              "Pedal_EQ8_800": 0.0
+            },
+            "Key": "Pedal_EQ8"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_SpringReverb_Time": 65.0,
+              "Pedal_SpringReverb_Mix": 28.0,
+              "Pedal_SpringReverb_Depth": 29.0
+            },
+            "Key": "Pedal_SpringReverb"
+          },
+          "PrePedal3": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_Compression_Release": 75.0,
+              "Pedal_Compression_Attack": 31.0,
+              "Pedal_Compression_Comp": 45.0
+            },
+            "Key": "Pedal_Compression"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35723]CHORUS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -18.908439,
+        "Key": "guitar_chorus",
+        "Name": "Clean Chorus"
+      }
+    },
+    "guitar_tremolo": {
+      "instrument": "guitar",
+      "base_tone": "guitar_tremolo",
+      "in_project": true,
+      "title": "Clean tremolo",
+      "description": "A clean valve combo with a tremolo pedal: chords pulse gently in volume, giving a strummed part a swampy, vintage colour. Style: 60s swamp rock.",
+      "style": "60s swamp rock",
+      "label": {
+        "H": "tremoló",
+        "E": "tremolo",
+        "X": "Tremolo"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 120.0,
+              "Rack_StudioEQ_HiMidFreq": 2.0,
+              "Rack_StudioEQ_TrebleFreq": 5.6,
+              "Rack_StudioEQ_LoMidFreq": 860.0,
+              "Rack_StudioEQ_Treble": -3.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Bass": 4.0,
+              "Rack_StudioEQ_HiMid": -2.0,
+              "Rack_StudioEQ_LoMid": -2.0,
+              "Rack_StudioEQ_HiMidQ": 1.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Amp_TW26_Pres": 71.0,
+              "Amp_TW26_Gain": 78.0,
+              "Amp_TW26_Bass": 26.0,
+              "Amp_TW26_Mid": 48.0,
+              "Amp_TW26_Treble": 85.0
+            },
+            "Key": "Amp_TW26"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Cab_TW112C_Condenser_Edge"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_Compression_Release": 80.0,
+              "Pedal_Compression_Attack": 31.0,
+              "Pedal_Compression_Comp": 35.0
+            },
+            "Key": "Pedal_Compression"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 0.0,
+              "Pedal_EQ8_100": 0.0,
+              "Pedal_EQ8_6400": 2.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": -1.0,
+              "Pedal_EQ8_3200": 4.0,
+              "Pedal_EQ8_1600": 0.0,
+              "Pedal_EQ8_800": 0.0
+            },
+            "Key": "Pedal_EQ8"
+          },
+          "PrePedal3": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_Tremolo_Speed": 56.0,
+              "Pedal_Tremolo_Mix": 57.0
+            },
+            "Key": "Pedal_Tremolo"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35727]TREMOLO"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -21.9079,
+        "Key": "guitar_tremolo",
+        "Name": "Clean Tremolo"
+      }
+    },
+    "bass_default": {
+      "instrument": "bass",
+      "base_tone": "bass_default",
+      "in_project": true,
+      "title": "Round finger bass",
+      "description": "A big valve bass head into an 8x10 cabinet with a multi-band compressor: full, round and even; the all-round bass sound. Style: 70s soft rock.",
+      "style": "70s soft rock",
+      "label": {
+        "H": "alap",
+        "E": "standard",
+        "X": "Standard"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 65.0,
+              "Rack_StudioEQ_HiMidFreq": 4.0,
+              "Rack_StudioEQ_TrebleFreq": 6.0,
+              "Rack_StudioEQ_LoMidFreq": 1250.0,
+              "Rack_StudioEQ_Treble": 2.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Bass": 2.0,
+              "Rack_StudioEQ_HiMid": 3.0,
+              "Rack_StudioEQ_LoMid": 5.0,
+              "Rack_StudioEQ_HiMidQ": 0.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Bass_Amp_HT300B_LoShift": 1.0,
+              "Bass_Amp_HT300B_Mid": 70.0,
+              "Bass_Amp_HT300B_MidFreq": 3.0,
+              "Bass_Amp_HT300B_HiShift": 0.0,
+              "Bass_Amp_HT300B_Bass": 68.0,
+              "Bass_Amp_HT300B_Gain": 10.0,
+              "Bass_Amp_HT300B_Treble": 73.0
+            },
+            "Key": "Bass_Amp_HT300B"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Bass_Cab_AT810BC_Condenser_Cone"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_MBComp_Filter": 600.0,
+              "Bass_Pedal_MBComp_Compress": 49.0,
+              "Bass_Pedal_MBComp_Rate": 40.0
+            },
+            "Key": "Bass_Pedal_MBComp"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 1.0,
+              "Pedal_EQ8_100": 1.0,
+              "Pedal_EQ8_6400": 0.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": 0.0,
+              "Pedal_EQ8_3200": 2.0,
+              "Pedal_EQ8_1600": 5.0,
+              "Pedal_EQ8_800": 3.0
+            },
+            "Key": "Pedal_EQ8"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -16.908823,
+        "Key": "bass_default",
+        "Name": "Bass"
+      }
+    },
+    "bass_vintage": {
+      "instrument": "bass",
+      "base_tone": "bass_vintage",
+      "in_project": true,
+      "title": "Vintage tube bass",
+      "description": "A small vintage tube bass amp into a 1x15: warm, woody, short notes with a soft attack, the sound of old country and gospel records. Style: 70s country rock.",
+      "style": "70s country rock",
+      "label": {
+        "H": "vintage",
+        "E": "vintage",
+        "X": "Vintage"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioCompressor_Attack": 31.0,
+              "Rack_StudioCompressor_Threshold": -16.5,
+              "Rack_StudioCompressor_Release": 80.0,
+              "Rack_StudioCompressor_Ratio": 1.0
+            },
+            "Key": "Rack_StudioCompressor"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Bass_Amp_LT25B_Mid": 62.0,
+              "Bass_Amp_LT25B_Treble": 72.0,
+              "Bass_Amp_LT25B_MidFreq": 1.0,
+              "Bass_Amp_LT25B_LoShift": 0.0,
+              "Bass_Amp_LT25B_HiShift": 1.0,
+              "Bass_Amp_LT25B_Bass": 77.0,
+              "Bass_Amp_LT25B_Gain": 25.0
+            },
+            "Key": "Bass_Amp_LT25B"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Bass_Cab_AT1150BC_Tube_Edge"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -13.749058,
+        "Key": "bass_vintage",
+        "Name": "Bass Vintage"
+      }
+    },
+    "bass_mellow": {
+      "instrument": "bass",
+      "base_tone": "bass_mellow",
+      "in_project": true,
+      "title": "Soft, warm bass",
+      "description": "A vintage valve bass head into a 2x15 with compression: deep and soft with almost no click, so a bass melody can sing. Style: 60s soul pop.",
+      "style": "60s soul pop",
+      "label": {
+        "H": "lágy",
+        "E": "mellow",
+        "X": "weich"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 400,
+              "Rack_StudioEQ_HiMidFreq": 1,
+              "Rack_StudioEQ_TrebleFreq": 8.2,
+              "Rack_StudioEQ_LoMidFreq": 140,
+              "Rack_StudioEQ_Treble": -6.5,
+              "Rack_StudioEQ_LoMidQ": 1,
+              "Rack_StudioEQ_Bass": 2,
+              "Rack_StudioEQ_HiMid": 3,
+              "Rack_StudioEQ_LoMid": -2.5,
+              "Rack_StudioEQ_HiMidQ": 0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Bass_Amp_LT85B_Gain": 8,
+              "Bass_Amp_LT85B_Mid": 99,
+              "Bass_Amp_LT85B_Treble": 62,
+              "Bass_Amp_LT85B_HiShift": 0,
+              "Bass_Amp_LT85B_Bass": 50
+            },
+            "Key": "Bass_Amp_LT85B"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Bass_Cab_TW215BC_Tube_Cone"
+          },
+          "PostPedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_MBComp_Filter": 120,
+              "Bass_Pedal_MBComp_Compress": 28,
+              "Bass_Pedal_MBComp_Rate": 76
+            },
+            "Key": "Bass_Pedal_MBComp",
+            "Category": "30781"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -19.9,
+        "Key": "bass_mellow",
+        "Name": "Bass Mellow"
+      }
+    },
+    "bass_pick": {
+      "instrument": "bass",
+      "base_tone": "bass_pick",
+      "in_project": true,
+      "title": "Punchy picked bass",
+      "description": "A modern bass head into a 1x15 with two EQs lifting the upper mids: bright, punchy, a clear attack; double stops stay distinct. Style: 90s alternative rock.",
+      "style": "90s alternative rock",
+      "label": {
+        "H": "pengetős",
+        "E": "picked",
+        "X": "Plektrum"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 68.0,
+              "Rack_StudioEQ_HiMidFreq": 4.0,
+              "Rack_StudioEQ_TrebleFreq": 5.6,
+              "Rack_StudioEQ_LoMidFreq": 800.0,
+              "Rack_StudioEQ_Treble": 0.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Bass": 5.0,
+              "Rack_StudioEQ_HiMid": 1.0,
+              "Rack_StudioEQ_LoMid": 2.0,
+              "Rack_StudioEQ_HiMidQ": 0.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Bass_Amp_BT600B_2600": -1.0,
+              "Bass_Amp_BT600B_180": -1.0,
+              "Bass_Amp_BT600B_340": 0.0,
+              "Bass_Amp_BT600B_Gain": 4.0,
+              "Bass_Amp_BT600B_Compression": 43.0,
+              "Bass_Amp_BT600B_Treble": 90.0,
+              "Bass_Amp_BT600B_1200": 5.0,
+              "Bass_Amp_BT600B_Mid": 28.0,
+              "Bass_Amp_BT600B_Bass": 84.0
+            },
+            "Key": "Bass_Amp_BT600B"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Bass_Cab_BT115BC_57_Cone"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_MBComp_Filter": 600.0,
+              "Bass_Pedal_MBComp_Compress": 51.0,
+              "Bass_Pedal_MBComp_Rate": 40.0
+            },
+            "Key": "Bass_Pedal_MBComp"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_BassEQ8_2700": 1.0,
+              "Bass_Pedal_BassEQ8_1100": 6.0,
+              "Bass_Pedal_BassEQ8_460": 0.0,
+              "Bass_Pedal_BassEQ8_16000": 2.0,
+              "Bass_Pedal_BassEQ8_30": 2.0,
+              "Bass_Pedal_BassEQ8_75": 1.0,
+              "Bass_Pedal_BassEQ8_185": -3.0,
+              "Bass_Pedal_BassEQ8_6800": 2.0
+            },
+            "Key": "Bass_Pedal_BassEQ8"
+          },
+          "PrePedal3": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 0.0,
+              "Pedal_EQ8_100": 2.0,
+              "Pedal_EQ8_6400": 0.0,
+              "Pedal_EQ8_50": 2.0,
+              "Pedal_EQ8_200": 1.0,
+              "Pedal_EQ8_3200": 1.0,
+              "Pedal_EQ8_1600": 3.0,
+              "Pedal_EQ8_800": 2.0
+            },
+            "Key": "Pedal_EQ8"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -16.056964,
+        "Key": "bass_pick",
+        "Name": "Bass Pick"
+      }
+    },
+    "bass_chorus": {
+      "instrument": "bass",
+      "base_tone": "bass_chorus",
+      "in_project": true,
+      "title": "Bass chorus",
+      "description": "A chorus pedal in front of the valve bass head: a wide, shimmering, slightly detuned sheen, typical of melodic 80s bass lines. Style: 80s new wave.",
+      "style": "80s new wave",
+      "label": {
+        "H": "chorus",
+        "E": "chorus",
+        "X": "Chorus"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 120.0,
+              "Rack_StudioEQ_HiMidFreq": 2.0,
+              "Rack_StudioEQ_TrebleFreq": 6.6,
+              "Rack_StudioEQ_LoMidFreq": 1600.0,
+              "Rack_StudioEQ_Treble": -1.0,
+              "Rack_StudioEQ_LoMidQ": 0.0,
+              "Rack_StudioEQ_Bass": 1.0,
+              "Rack_StudioEQ_HiMid": 1.0,
+              "Rack_StudioEQ_LoMid": 5.0,
+              "Rack_StudioEQ_HiMidQ": 0.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Bass_Amp_HT300B_LoShift": 1.0,
+              "Bass_Amp_HT300B_Mid": 92.0,
+              "Bass_Amp_HT300B_MidFreq": 3.0,
+              "Bass_Amp_HT300B_HiShift": 0.0,
+              "Bass_Amp_HT300B_Bass": 86.0,
+              "Bass_Amp_HT300B_Gain": 40.0,
+              "Bass_Amp_HT300B_Treble": 90.0
+            },
+            "Key": "Bass_Amp_HT300B"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Bass_Cab_AT810BC_57_Cone"
+          },
+          "PostPedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_BassEQ8_2700": 1.0,
+              "Bass_Pedal_BassEQ8_1100": 5.0,
+              "Bass_Pedal_BassEQ8_460": 2.0,
+              "Bass_Pedal_BassEQ8_16000": 0.0,
+              "Bass_Pedal_BassEQ8_30": 1.0,
+              "Bass_Pedal_BassEQ8_75": 2.0,
+              "Bass_Pedal_BassEQ8_185": 0.0,
+              "Bass_Pedal_BassEQ8_6800": 0.0
+            },
+            "Key": "Bass_Pedal_BassEQ8"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_BassChorus_Depth": 66.0,
+              "Bass_Pedal_BassChorus_Mix": 55.0,
+              "Bass_Pedal_BassChorus_LoFilter": 62.0,
+              "Bass_Pedal_BassChorus_Rate": 1.0
+            },
+            "Key": "Bass_Pedal_BassChorus"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_MBComp_Filter": 595.0,
+              "Bass_Pedal_MBComp_Compress": 34.0,
+              "Bass_Pedal_MBComp_Rate": 24.0
+            },
+            "Key": "Bass_Pedal_MBComp"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -16.658229,
+        "Key": "bass_chorus",
+        "Name": "Bass Chorus"
+      }
+    },
+    "bass_twobeat": {
+      "instrument": "bass",
+      "base_tone": "bass_twobeat",
+      "in_project": true,
+      "title": "Two-beat bass",
+      "description": "A compact bass amp into an 8x10 cabinet with a compressor and an EQ: tight, short, punchy notes that leave room between the beats, so the root and the fifth bounce. The bass of country and gospel bands. Style: 70s folk rock.",
+      "style": "70s folk rock",
+      "label": {
+        "H": "country",
+        "E": "country",
+        "X": "Country"
+      },
+      "gear": {
+        "GearList": {
+          "Rack1": {
+            "Type": "Racks",
+            "KnobValues": {
+              "Rack_StudioEQ_BassFreq": 75.0,
+              "Rack_StudioEQ_HiMidFreq": 3.0,
+              "Rack_StudioEQ_TrebleFreq": 6.0,
+              "Rack_StudioEQ_LoMidFreq": 1600.0,
+              "Rack_StudioEQ_Treble": 0.0,
+              "Rack_StudioEQ_LoMidQ": 0.0,
+              "Rack_StudioEQ_Bass": 3.0,
+              "Rack_StudioEQ_HiMid": 0.0,
+              "Rack_StudioEQ_LoMid": 2.0,
+              "Rack_StudioEQ_HiMidQ": 0.0
+            },
+            "Key": "Rack_StudioEQ"
+          },
+          "Amp": {
+            "Type": "Amps",
+            "KnobValues": {
+              "Bass_Amp_CS75B_Mid": 6.0,
+              "Bass_Amp_CS75B_Bass": 12.0,
+              "Bass_Amp_CS75B_Gain": 15.0,
+              "Bass_Amp_CS75B_Treble": 2.0
+            },
+            "Key": "Bass_Amp_CS75B"
+          },
+          "Cabinet": {
+            "Type": "Cabinets",
+            "KnobValues": {},
+            "Key": "Bass_Cab_AT810BC_Condenser_Cone"
+          },
+          "PrePedal1": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Bass_Pedal_MBComp_Filter": 600.0,
+              "Bass_Pedal_MBComp_Compress": 59.0,
+              "Bass_Pedal_MBComp_Rate": 40.0
+            },
+            "Key": "Bass_Pedal_MBComp"
+          },
+          "PrePedal2": {
+            "Type": "Pedals",
+            "KnobValues": {
+              "Pedal_EQ8_400": 0.0,
+              "Pedal_EQ8_100": 2.0,
+              "Pedal_EQ8_6400": 1.0,
+              "Pedal_EQ8_50": 0.0,
+              "Pedal_EQ8_200": 1.0,
+              "Pedal_EQ8_3200": 0.0,
+              "Pedal_EQ8_1600": 2.0,
+              "Pedal_EQ8_800": 1.0
+            },
+            "Key": "Pedal_EQ8"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -17.250366,
+        "Key": "bass_twobeat",
+        "Name": "Bass Two-Beat"
+      }
+    },
+    "bass_round": {
+      "instrument": "bass",
+      "base_tone": "bass_round",
+      "in_project": true,
+      "title": "Round bass",
+      "description": "A clean bass amp into an 8x10 cabinet with only an EQ, no compressor: round, open notes with a natural decay, so every note of a broken chord rings evenly. Made for steady ballad arpeggios. Style: 80s pop rock.",
+      "style": "80s pop rock",
+      "label": {
+        "H": "kerek",
+        "E": "round",
+        "X": "rund"
+      },
+      "gear": {
+        "GearList": {
+          "Amp": {
+            "Key": "Bass_Amp_BT975B",
+            "KnobValues": {
+              "Bass_Amp_BT975B_Bass": 4.0,
+              "Bass_Amp_BT975B_Gain": 50.0,
+              "Bass_Amp_BT975B_HiShift": 0.0,
+              "Bass_Amp_BT975B_LoShift": 1,
+              "Bass_Amp_BT975B_Mid": 7.0,
+              "Bass_Amp_BT975B_Treble": 2.0
+            },
+            "Type": "Amps"
+          },
+          "Cabinet": {
+            "Key": "Bass_Cab_AT810BC_Condenser_Cone",
+            "KnobValues": {},
+            "Type": "Cabinets"
+          },
+          "Rack1": {
+            "Key": "Rack_StudioEQ",
+            "KnobValues": {
+              "Rack_StudioEQ_Bass": 1.0,
+              "Rack_StudioEQ_BassFreq": 75.0,
+              "Rack_StudioEQ_HiMid": 2.0,
+              "Rack_StudioEQ_HiMidFreq": 4.0,
+              "Rack_StudioEQ_HiMidQ": 0.0,
+              "Rack_StudioEQ_LoMid": 2.0,
+              "Rack_StudioEQ_LoMidFreq": 1600.0,
+              "Rack_StudioEQ_LoMidQ": 1.0,
+              "Rack_StudioEQ_Treble": 1.0,
+              "Rack_StudioEQ_TrebleFreq": 5.0
+            },
+            "Type": "Racks"
+          }
+        },
+        "ToneDescriptors": [
+          "$[35715]BASS"
+        ],
+        "NameSeparator": " - ",
+        "Volume": -25.506894,
+        "Key": "bass_round",
+        "Name": "Bass Round"
+      }
+    }
+  },
+  "packages": [
+    {
+      "id": "blue",
+      "name": "Blue",
+      "rgb": [
+        26,
+        54,
+        93
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        220,
+        230,
+        245
+      ],
+      "folder": "",
+      "dlc_suffix": "",
+      "title_suffix": {
+        "H": "",
+        "E": "",
+        "X": ""
+      },
+      "heading": {
+        "H": "Kék csomag",
+        "E": "Blue package",
+        "X": "Blaues Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_simple",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        }
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "rgb": [
+        214,
+        110,
+        24
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        255,
+        235,
+        215
+      ],
+      "folder": "orange",
+      "dlc_suffix": "o",
+      "title_suffix": {
+        "H": " [akusztikus]",
+        "E": " [acoustic]",
+        "X": " [akustisch]"
+      },
+      "heading": {
+        "H": "Narancs csomag",
+        "E": "Orange package",
+        "X": "Oranges Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_warm"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_pattern",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_full",
+          "tone": "guitar_12string"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_expr",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_default"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow",
+      "rgb": [
+        232,
+        190,
+        40
+      ],
+      "text": [
+        40,
+        30,
+        0
+      ],
+      "title_text": [
+        60,
+        45,
+        0
+      ],
+      "folder": "yellow",
+      "dlc_suffix": "y",
+      "title_suffix": {
+        "H": " [kórus]",
+        "E": " [choir]",
+        "X": " [Chor]"
+      },
+      "heading": {
+        "H": "Sárga csomag",
+        "E": "Yellow package",
+        "X": "Gelbes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead",
+          "tone": "guitar_fingerpick"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_voices",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_voices_simple",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_voices_bass",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_dropd",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "Red",
+      "rgb": [
+        150,
+        36,
+        36
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        250,
+        225,
+        225
+      ],
+      "folder": "red",
+      "dlc_suffix": "r",
+      "title_suffix": {
+        "H": " [orgona]",
+        "E": " [organ]",
+        "X": " [Orgel]"
+      },
+      "heading": {
+        "H": "Piros csomag",
+        "E": "Red package",
+        "X": "Rotes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_harmony",
+          "tone": "guitar_chorus"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_voices_bass",
+          "tone": "guitar_tremolo"
+        },
+        {
+          "variant": "rhythm_hymnbass",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_voices",
+          "tone": "guitar_fingerpick"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_chords",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_chords_low",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        }
+      ]
+    },
+    {
+      "id": "purple",
+      "name": "Purple",
+      "rgb": [
+        92,
+        46,
+        128
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        235,
+        222,
+        245
+      ],
+      "folder": "purple",
+      "dlc_suffix": "p",
+      "title_suffix": {
+        "H": " [cserélt szerepek]",
+        "E": " [swapped roles]",
+        "X": " [vertauschte Rollen]"
+      },
+      "heading": {
+        "H": "Lila csomag",
+        "E": "Purple package",
+        "X": "Lila Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_melody_chords_low",
+          "tone": "lead_drive"
+        },
+        {
+          "variant": "lead_low",
+          "tone": "lead_jazz"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_bassline",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_bassline_dropd",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_hymnbass",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_melody",
+          "tone": "bass_mellow"
+        },
+        {
+          "variant": "bass_melody_expr",
+          "tone": "bass_chorus"
+        }
+      ]
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "rgb": [
+        110,
+        70,
+        38
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        240,
+        225,
+        210
+      ],
+      "folder": "brown",
+      "dlc_suffix": "b",
+      "title_suffix": {
+        "H": " [felvétel]",
+        "E": " [recording]",
+        "X": " [Aufnahme]"
+      },
+      "heading": {
+        "H": "Barna csomag",
+        "E": "Brown package",
+        "X": "Braunes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_low_expr",
+          "tone": "lead_warm"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_stembass",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_bassline_expr",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_hymnbass",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_stem",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_arp_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_arp",
+          "tone": "bass_round"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "rgb": [
+        30,
+        98,
+        56
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        220,
+        240,
+        225
+      ],
+      "folder": "green",
+      "dlc_suffix": "g",
+      "title_suffix": {
+        "H": " [rock]",
+        "E": " [rock]",
+        "X": " [Rock]"
+      },
+      "heading": {
+        "H": "Zöld csomag",
+        "E": "Green package",
+        "X": "Grünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_fills",
+          "tone": "lead_blues"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_power",
+          "tone": "rhythm_crunch"
+        },
+        {
+          "variant": "rhythm_chug",
+          "tone": "rhythm_crunch"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_octaves",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_slap",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_eighths",
+          "tone": "bass_pick"
+        }
+      ]
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "rgb": [
+        16,
+        148,
+        152
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        215,
+        242,
+        242
+      ],
+      "folder": "teal",
+      "dlc_suffix": "t",
+      "title_suffix": {
+        "H": " [oktávok]",
+        "E": " [octaves]",
+        "X": " [Oktaven]"
+      },
+      "heading": {
+        "H": "Kékeszöld csomag",
+        "E": "Teal package",
+        "X": "Türkises Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_melody_chords",
+          "tone": "lead_drive"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_bassline_chords",
+          "tone": "rhythm_crunch"
+        },
+        {
+          "variant": "rhythm_power",
+          "tone": "rhythm_crunch"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_melody_octaves",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_melody_octaves_expr",
+          "tone": "bass_chorus"
+        },
+        {
+          "variant": "bass_melody_chords",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_octaves",
+          "tone": "bass_default"
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "rgb": [
+        236,
+        234,
+        226
+      ],
+      "text": [
+        30,
+        30,
+        30
+      ],
+      "title_text": [
+        70,
+        70,
+        70
+      ],
+      "folder": "white",
+      "dlc_suffix": "w",
+      "title_suffix": {
+        "H": " [fingerstyle]",
+        "E": " [fingerstyle]",
+        "X": " [Fingerstyle]"
+      },
+      "heading": {
+        "H": "Fehér csomag",
+        "E": "White package",
+        "X": "Weißes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_echo"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_finger",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_arp",
+          "tone": "guitar_12string"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_arp",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_arp_high",
+          "tone": "bass_round"
+        }
+      ]
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "rgb": [
+        176,
+        156,
+        214
+      ],
+      "text": [
+        36,
+        24,
+        60
+      ],
+      "title_text": [
+        52,
+        38,
+        84
+      ],
+      "folder": "lavender",
+      "dlc_suffix": "v",
+      "title_suffix": {
+        "H": " [kamarazene]",
+        "E": " [chamber]",
+        "X": " [Kammermusik]"
+      },
+      "heading": {
+        "H": "Levendula csomag",
+        "E": "Lavender package",
+        "X": "Lavendelfarbenes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_descant",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_arp_expr",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_harmonics",
+          "tone": "guitar_chorus"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_arp_high_expr",
+          "tone": "bass_chorus"
+        },
+        {
+          "variant": "bass_melody_chords",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_arp_high",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_melody",
+          "tone": "bass_mellow"
+        }
+      ]
+    },
+    {
+      "id": "khaki",
+      "name": "Khaki",
+      "rgb": [
+        196,
+        176,
+        126
+      ],
+      "text": [
+        40,
+        32,
+        12
+      ],
+      "title_text": [
+        64,
+        52,
+        24
+      ],
+      "folder": "khaki",
+      "dlc_suffix": "a",
+      "title_suffix": {
+        "H": " [country]",
+        "E": " [country]",
+        "X": " [Country]"
+      },
+      "heading": {
+        "H": "Khaki csomag",
+        "E": "Khaki package",
+        "X": "Khakifarbenes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_harmony",
+          "tone": "lead_twang"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_travis",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_carter",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_boomchick",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_walk_expr",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_boomchick",
+          "tone": "bass_twobeat"
+        }
+      ]
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "rgb": [
+        110,
+        110,
+        30
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        233,
+        233,
+        221
+      ],
+      "folder": "olive",
+      "dlc_suffix": "e",
+      "title_suffix": {
+        "H": " [bluegrass]",
+        "E": " [bluegrass]",
+        "X": " [Bluegrass]"
+      },
+      "heading": {
+        "H": "Olívzöld csomag",
+        "E": "Olive package",
+        "X": "Olivgrünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_tremolo",
+          "tone": "lead_tremolo"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_roll",
+          "tone": "guitar_12string"
+        },
+        {
+          "variant": "rhythm_boomchick",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_boomchick",
+          "tone": "bass_twobeat"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        }
+      ]
+    },
+    {
+      "id": "pink",
+      "name": "Pink",
+      "rgb": [
+        200,
+        44,
+        132
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        250,
+        222,
+        238
+      ],
+      "folder": "pink",
+      "dlc_suffix": "m",
+      "title_suffix": {
+        "H": " [dzsessz]",
+        "E": " [jazz]",
+        "X": " [Jazz]"
+      },
+      "heading": {
+        "H": "Rózsaszín csomag",
+        "E": "Pink package",
+        "X": "Rosa Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_low",
+          "tone": "lead_jazz"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_walk",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_walk_comp",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_walk_expr",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_walk_expr",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        }
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "rgb": [
+        122,
+        204,
+        162
+      ],
+      "text": [
+        16,
+        48,
+        32
+      ],
+      "title_text": [
+        24,
+        64,
+        44
+      ],
+      "folder": "mint",
+      "dlc_suffix": "n",
+      "title_suffix": {
+        "H": " [bossa nova]",
+        "E": " [bossa nova]",
+        "X": " [Bossa nova]"
+      },
+      "heading": {
+        "H": "Mentazöld csomag",
+        "E": "Mint package",
+        "X": "Mintgrünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_chord_melody",
+          "tone": "lead_jazz"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_bossa",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_bossa_expr",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_bossa",
+          "tone": "bass_mellow"
+        },
+        {
+          "variant": "bass_bossa_expr",
+          "tone": "bass_mellow"
+        },
+        {
+          "variant": "bass_boomchick",
+          "tone": "bass_twobeat"
+        }
+      ]
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "rgb": [
+        240,
+        112,
+        96
+      ],
+      "text": [
+        40,
+        16,
+        12
+      ],
+      "title_text": [
+        64,
+        28,
+        24
+      ],
+      "folder": "coral",
+      "dlc_suffix": "c",
+      "title_suffix": {
+        "H": " [ska]",
+        "E": " [ska]",
+        "X": " [Ska]"
+      },
+      "heading": {
+        "H": "Korallpiros csomag",
+        "E": "Coral package",
+        "X": "Korallrotes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_ska",
+          "tone": "lead_twang"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_ska",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_walk_expr",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_walk",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_walk_expr",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_eighths",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        }
+      ]
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "rgb": [
+        150,
+        200,
+        40
+      ],
+      "text": [
+        24,
+        40,
+        0
+      ],
+      "title_text": [
+        38,
+        50,
+        10
+      ],
+      "folder": "lime",
+      "dlc_suffix": "i",
+      "title_suffix": {
+        "H": " [funk]",
+        "E": " [funk]",
+        "X": " [Funk]"
+      },
+      "heading": {
+        "H": "Limezöld csomag",
+        "E": "Lime package",
+        "X": "Limettengrünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_fills",
+          "tone": "lead_echo"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_funk",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_triads",
+          "tone": "guitar_chorus"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_slap_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_octaves_expr",
+          "tone": "bass_default"
+        }
+      ]
+    },
+    {
+      "id": "slate",
+      "name": "Slate",
+      "rgb": [
+        84,
+        98,
+        114
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        222,
+        228,
+        236
+      ],
+      "folder": "slate",
+      "dlc_suffix": "l",
+      "title_suffix": {
+        "H": " [slap]",
+        "E": " [slap]",
+        "X": " [Slap]"
+      },
+      "heading": {
+        "H": "Palaszürke csomag",
+        "E": "Slate package",
+        "X": "Schiefergraues Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_ska",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_funk",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_ska",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_melody_slap",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_melody_slap_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_slap",
+          "tone": "bass_round"
+        }
+      ]
+    }
+  ]
+}

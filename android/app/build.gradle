@@ -1,0 +1,157 @@
+plugins {
+    id 'com.android.application'
+    id 'jacoco'
+}
+
+android {
+    namespace 'hu.sjj.tapmarker'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'hu.sjj.tapmarker'
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        // tools/build_apk.py passes the program version (VERSION file) as -PsjjVersion
+        versionName(project.findProperty('sjjVersion') ?: '1.0')
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // ParcelFileDescriptor (the fake Downloads provider of the export test) reads FileDescriptor.fd
+                jvmArgs '--add-opens=java.base/java.io=ALL-UNNAMED'
+                // Robolectric loads the app classes through its own class loader: JaCoCo must see them too
+                jacoco {
+                    includeNoLocationClasses = true
+                    excludes = ['jdk.internal.*']
+                }
+            }
+        }
+    }
+}
+
+// --- calibration material ----------------------------------------------------------------------------------
+// The tap calibration pieces of ../../calibration (tools/make_calibration.py) are packaged as the assets
+// calibration/...: only what the app reads (the MP3s, their reference tap files, calibration.json, the songs' beat
+// tightness scores song_beat_scores.json) - not the MIDI sources, the licence notes, the test vectors or the
+// (gitignored) SoundFont.
+
+def calibrationAssets = layout.buildDirectory.dir('generated/calibrationAssets')
+
+tasks.register('copyCalibrationAssets', Copy) {
+    from('../../calibration') {
+        include '*.mp3', '*_marks.txt', 'calibration.json', 'song_beat_scores.json'
+    }
+    into calibrationAssets.map { it.dir('calibration') }
+}
+
+android.sourceSets.main.assets.srcDirs += calibrationAssets
+preBuild.dependsOn 'copyCalibrationAssets'
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18'
+}
+
+// --- coverage check -----------------------------------------------------------------------------------------
+// The targets are the ones of the Python code, read from [tool.sjj.coverage] in the pyproject.toml of the
+// repository: `./gradlew coverageCheck` runs the unit tests and fails below them.
+
+def coverageTarget = { String key ->
+    def m = file('../../pyproject.toml').text =~ /(?m)^${key}\s*=\s*([0-9.]+)/
+    if (!m.find()) {
+        throw new GradleException("pyproject.toml has no ${key}")
+    }
+    return new BigDecimal(m.group(1)) / 100
+}
+
+def coverageClasses = fileTree("${buildDir}/intermediates/javac/debug/compileDebugJavaWithJavac/classes").matching {
+    exclude '**/R.class', '**/R$*.class', '**/BuildConfig.*'
+}
+def coverageExec = fileTree(dir: "${buildDir}/outputs/unit_test_code_coverage/debugUnitTest", include: '*.exec')
+
+tasks.register('coverageReport', JacocoReport) {
+    dependsOn 'testDebugUnitTest'
+    executionData.from(coverageExec)
+    classDirectories.from(coverageClasses)
+    sourceDirectories.from(files('src/main/java'))
+    reports {
+        html.required = true
+        xml.required = true
+    }
+}
+
+tasks.register('coverageCheck', JacocoCoverageVerification) {
+    dependsOn 'coverageReport'
+    executionData.from(coverageExec)
+    classDirectories.from(coverageClasses)
+    sourceDirectories.from(files('src/main/java'))
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = coverageTarget('min_line')
+            }
+            limit {
+                counter = 'BRANCH'
+                value = 'COVEREDRATIO'
+                minimum = coverageTarget('min_branch')
+            }
+        }
+    }
+}
+
+// --- mutation testing ---------------------------------------------------------------------------------------
+// `./gradlew mutationTest` runs PIT (pitest.org) on the app classes: every mutant is checked against the
+// Robolectric unit tests, run on the very classpath of testDebugUnitTest. The Gradle plugins for PIT do not
+// support this AGP / JDK 17 pair, so the command-line runner is called directly. Report:
+// app/build/reports/pitest/ (index.html, mutations.xml); tests/android_mutants.py turns it into a list.
+// -PpitClasses=hu.sjj.tapmarker.Calibration* limits the mutated classes, -PpitThreads=N the parallel minions.
+
+configurations {
+    pitest
+}
+dependencies {
+    pitest 'org.pitest:pitest-command-line:1.30.2'
+}
+
+tasks.register('mutationTest', JavaExec) {
+    def unitTest = tasks.named('testDebugUnitTest')
+    dependsOn unitTest
+    def reportDir = layout.buildDirectory.dir('reports/pitest')
+    outputs.dir reportDir
+    outputs.upToDateWhen { false }
+    mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
+    doFirst {
+        // PIT only mutates classes found in directories: the app classes come from javac's output folder
+        // instead of the classes.jar the unit tests normally get
+        def appClasses = file("${buildDir}/intermediates/javac/debug/compileDebugJavaWithJavac/classes")
+        def testClasspath = unitTest.get().classpath.files.findAll { it.exists() && it.name != 'classes.jar' }
+        classpath = configurations.pitest + files(appClasses) + files(testClasspath)
+        args = [
+            '--reportDir', reportDir.get().asFile.path,
+            '--targetClasses', project.findProperty('pitClasses') ?: 'hu.sjj.tapmarker.*',
+            '--targetTests', 'hu.sjj.tapmarker.*',
+            '--sourceDirs', file('src/main/java').path,
+            '--threads', (project.findProperty('pitThreads') ?: Runtime.runtime.availableProcessors()).toString(),
+            '--outputFormats', 'HTML,XML',
+            '--timestampedReports=false',
+            '--mutators', 'STRONGER',
+            '--timeoutConst', '10000',
+            '--jvmArgs', '--add-opens=java.base/java.io=ALL-UNNAMED',
+            '--excludedClasses', 'hu.sjj.tapmarker.R,hu.sjj.tapmarker.R$*,hu.sjj.tapmarker.BuildConfig,hu.sjj.tapmarker.*Test,hu.sjj.tapmarker.*Test$*,hu.sjj.tapmarker.Fixtures*,hu.sjj.tapmarker.CapturingAudioTrack*',
+            '--verbosity', 'DEFAULT',
+        ]
+    }
+}

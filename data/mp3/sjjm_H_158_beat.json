@@ -1,0 +1,23 @@
+{
+ "file": "sjjm_H_158.mp3",
+ "mp3_sha256": "67a6138dee797a8c64e6322ce1f90f40c51965903941ae9edfb8b4939e4b2594",
+ "demucs_model": "htdemucs",
+ "demucs_shifts": 0,
+ "hpss": {
+  "presence": 0.00012,
+  "rate": 1.19129,
+  "stick": 5.4337,
+  "regularity": 0.5548,
+  "raw": 0.1974,
+  "score": 6.9
+ },
+ "demucs": {
+  "presence": 0.0008,
+  "rate": 2.74692,
+  "stick": 10.30762,
+  "regularity": 0.87293,
+  "raw": 0.1135,
+  "score": 7.3
+ },
+ "score": 7.3
+}

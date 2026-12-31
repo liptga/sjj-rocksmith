@@ -1,0 +1,85 @@
+@startuml overview
+' Overview of what the program ships and what it generates on the user's own computer.
+' Render (needs Graphviz for the orthogonal arrows): java -jar plantuml.jar -charset UTF-8 -tpng docs/overview.puml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam rectangle {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle<<private>> {
+  BorderColor #D62728
+  BorderThickness 4
+}
+skinparam rectangle<<zip>> {
+  BackgroundColor #D5E8D4
+}
+hide stereotype
+left to right direction
+
+legend bottom right
+  |<back:#D5E8D4>      </back>| in the release zip: code and the hand-made tap files (note timings only) |
+  |<back:#D62728>      </back>| thick red frame: copyrighted, downloaded or generated on your own computer - personal use only, never shared |
+  |<color:#1F77B4><b>- - -</b></color>| downloaded from jw.org |
+  |<color:#333333><b>────</b></color>| generation (data flow) |
+  |<color:#2CA02C><b>· · · ·</b></color>| used while tapping (playback, edit) |
+  |<color:#FF7F0E><b>────</b></color>| builds the Android app from its sources on your own computer (the release has no ready-made app) |
+  |<color:#9467BD><b>────</b></color>| tap files: export to the phone, import from the phone |
+endlegend
+
+rectangle "jw.org" as jw {
+  rectangle "Songbook PDF" as pdf <<private>>
+  rectangle "JWPUB\n(score graphics, titles)" as jwpub <<private>>
+  rectangle "Songbook EPUB\n(text of the lines)" as txt <<private>>
+  rectangle "Fallback Web Page Reader\n(song page text, only for songs\nthe EPUB lacks or gets wrong)" as web <<private>>
+  rectangle "MP3 recordings" as mp3 <<private>>
+}
+
+rectangle "Python app (start.cmd)" as py <<zip>> {
+  rectangle "Downloads\n(data/: PDF, JWPUB, MP3, text)" as dl <<private>>
+  rectangle "MusicXML\n(scores)" as mxl <<private>>
+  rectangle "Taps\n(note onsets)" as taps <<zip>>
+  rectangle "Tap editor" as editor <<zip>>
+  rectangle "Android sources\n+ build process" as apkb <<zip>>
+  rectangle "Check & generate\n(arrangements, vocals, audio)" as gen <<zip>>
+}
+
+rectangle "DLC files\n(.psarc)" as dlc <<private>>
+
+rectangle "Rocksmith 2014" as rs
+
+rectangle "Android app\n(tap marker)" as apk <<zip>>
+
+' downloaded from jw.org
+txt -[#1F77B4,dashed,thickness=2]-> apk
+mp3 -[#1F77B4,dashed,thickness=2]-> apk
+pdf -[#1F77B4,dashed,thickness=2]-> dl
+jwpub -[#1F77B4,dashed,thickness=2]-> dl
+txt -[#1F77B4,dashed,thickness=2]-> dl
+web -[#1F77B4,dashed,thickness=2]-> apk
+web -[#1F77B4,dashed,thickness=2]-> dl
+mp3 -[#1F77B4,dashed,thickness=2]-> dl
+
+' generation
+dl -[#333333,thickness=2]-> mxl
+dl -[#333333,thickness=2]-> gen
+mxl -[#333333,thickness=2]-> gen
+taps -[#333333,thickness=2]-> gen
+gen -[#333333,thickness=2]-> dlc
+dlc -[#333333,thickness=2]-> rs
+
+' keeps MusicXML right under the tap editor
+mxl -[hidden]> editor
+
+' tapping
+dl -[#2CA02C,dotted,thickness=2]-> editor
+editor <-[#2CA02C,dotted,thickness=2]-> taps
+
+' Android app
+apkb -[#FF7F0E,thickness=2,norank]-> apk
+taps <-[#9467BD,thickness=2,norank]-> apk
+@enduml

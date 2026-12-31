@@ -1,0 +1,61 @@
+__pycache__/
+.venv*/
+*.npy
+*.wav
+output/
+experiments/**/score136.json
+experiments/**/paths.json
+
+# Copyrighted material: must not be distributed, everyone downloads and generates it themselves
+data/
+*.pdf
+*.mp3
+*.ogg
+*.wem
+*.psarc
+*.musicxml
+*.gp5
+
+# generated from the copyrighted score / recording
+experiments/**/*.xml
+experiments/**/*.csv
+experiments/**/*.png
+
+# .NET build output
+bin/
+obj/
+
+# test and mutation-testing output
+.coverage*
+coverage.json
+mutants/
+.pytest_cache/
+
+# tap-marker ground truth timing (our own annotations, not copyrighted): keep tracked
+!data/
+data/*
+!data/mp3/
+data/mp3/*
+# data/mp3/sjjm_<lang>_NNN_text.json (lyric lines, tools/sjjrs/webtext.py) is copyrighted text: stays ignored
+!data/mp3/*marks.txt
+!data/mp3/*_beat.json
+!data/mp3/*.mp3.sha256
+# the user's own colour-package layout (machine-specific; the built-in default is tools/sjjrs/packages_default.json)
+data/packages.json
+
+# the real_data/slow tests' own persistent scratch area (never the real data/ above): delete any time to force
+# a clean re-run
+testData/
+
+# tap calibration material (tools/make_calibration.py, our own synthesized audio): keep tracked; the SoundFont it is
+# rendered with is a dev-only download
+!calibration/*.mp3
+calibration/*.sf2
+.sonar-token
+sonar-project.properties
+.scannerwork/
+coverage.xml
+
+# dist/: only the release zips are tracked (unpacked releases and test clones are not)
+dist/*
+!dist/*.zip

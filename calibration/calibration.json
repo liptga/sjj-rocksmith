@@ -1,0 +1,105 @@
+{
+ "sample_rate": 44100,
+ "lead_s": 1.0,
+ "merge_s": 0.04,
+ "soundfont": {
+  "name": "GeneralUser GS v2.0.3 by S. Christian Collins",
+  "url": "https://github.com/mrbumpy409/GeneralUser-GS",
+  "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+ },
+ "pieces": [
+  {
+   "stem": "cal_01_morse",
+   "title": "Morse SOS",
+   "tap": "Tap every beep",
+   "meter": "free (Morse timing)",
+   "tempo_bpm": null,
+   "melody_track": null,
+   "bars": null,
+   "percussive": true,
+   "beat_target": null,
+   "source": "the Morse code of SOS (... --- ...), sent eight times; the beeps are our own synthesis (the Morse code and its timing are public domain)",
+   "licence": "part of sjj-rocksmith, under its LICENSE.md",
+   "duration_s": 42.75,
+   "n_ref": 72,
+   "checks": {
+    "lag_ms": 0.0,
+    "click_err_ms": 0.52,
+    "onset_median_ms": 0.73
+   },
+   "beat": {
+    "hpss": 85.3,
+    "score": 85.3
+   }
+  },
+  {
+   "stem": "cal_02_elise",
+   "title": "Fuer Elise",
+   "tap": "Tap every note of the melody (clarinet)",
+   "meter": "3/8",
+   "tempo_bpm": 64,
+   "melody_track": "melody",
+   "bars": null,
+   "percussive": false,
+   "beat_target": "soft",
+   "source": "the first theme of \"Fuer Elise\" (Bagatelle No. 25) by Ludwig van Beethoven (1770-1827, public domain), arranged",
+   "licence": "arrangement: part of sjj-rocksmith, under its LICENSE.md",
+   "duration_s": 37.148,
+   "n_ref": 105,
+   "checks": {
+    "lag_ms": 0.0,
+    "onset_median_ms": 28.19
+   },
+   "beat": {
+    "hpss": 0.0,
+    "score": 0.0
+   }
+  },
+  {
+   "stem": "cal_03_ode",
+   "title": "Ode to Joy",
+   "tap": "Tap every note of the melody (trumpet), not the drums",
+   "meter": "4/4",
+   "tempo_bpm": 104,
+   "melody_track": "melody",
+   "bars": null,
+   "percussive": true,
+   "beat_target": "snappy",
+   "source": "the \"Ode to Joy\" theme from the last movement of Symphony No. 9 by Ludwig van Beethoven (1770-1827, public domain), arranged",
+   "licence": "arrangement: part of sjj-rocksmith, under its LICENSE.md",
+   "duration_s": 39.865,
+   "n_ref": 62,
+   "checks": {
+    "lag_ms": 0.0,
+    "onset_median_ms": 2.04
+   },
+   "beat": {
+    "hpss": 100.0,
+    "score": 100.0
+   }
+  },
+  {
+   "stem": "cal_04_minuet",
+   "title": "Minuet",
+   "tap": "Tap every note of the melody (oboe)",
+   "meter": "3/4",
+   "tempo_bpm": 112,
+   "melody_track": "melody",
+   "bars": null,
+   "percussive": false,
+   "beat_target": null,
+   "source": "melody after the Minuet in G major BWV Anh. 114 by Christian Petzold (1677-1733, public domain), arranged",
+   "licence": "arrangement: part of sjj-rocksmith, under its LICENSE.md",
+   "duration_s": 54.348,
+   "n_ref": 128,
+   "checks": {
+    "lag_ms": 0.0,
+    "onset_median_ms": 6.44
+   },
+   "beat": {
+    "hpss": 49.4,
+    "score": 49.4
+   }
+  }
+ ]
+}

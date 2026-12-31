@@ -1,0 +1,1371 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "id": "blue",
+      "name": "Blue",
+      "rgb": [
+        26,
+        54,
+        93
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        220,
+        230,
+        245
+      ],
+      "folder": "",
+      "dlc_suffix": "",
+      "title_suffix": {
+        "H": "",
+        "E": "",
+        "X": ""
+      },
+      "heading": {
+        "H": "Kék csomag",
+        "E": "Blue package",
+        "X": "Blaues Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        },
+        {
+          "variant": "lead",
+          "tone": "guitar_12string"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_simple",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_dropd",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "rgb": [
+        30,
+        98,
+        56
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        220,
+        240,
+        225
+      ],
+      "folder": "green",
+      "dlc_suffix": "g",
+      "title_suffix": {
+        "H": " [akkordos]",
+        "E": " [chords]",
+        "X": " [Akkorde]"
+      },
+      "heading": {
+        "H": "Zöld csomag",
+        "E": "Green package",
+        "X": "Grünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_melody_chords",
+          "tone": "lead_drive"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_drive"
+        },
+        {
+          "variant": "lead_expr",
+          "tone": "lead_blues"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_power",
+          "tone": "rhythm_crunch"
+        },
+        {
+          "variant": "rhythm_bassline_chords",
+          "tone": "rhythm_crunch"
+        },
+        {
+          "variant": "rhythm_finger",
+          "tone": "guitar_fingerpick"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_chords_low",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_chords",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_melody_chords",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow",
+      "rgb": [
+        232,
+        190,
+        40
+      ],
+      "text": [
+        40,
+        30,
+        0
+      ],
+      "title_text": [
+        60,
+        45,
+        0
+      ],
+      "folder": "yellow",
+      "dlc_suffix": "y",
+      "title_suffix": {
+        "H": " [szóló]",
+        "E": " [solo]",
+        "X": " [Solo]"
+      },
+      "heading": {
+        "H": "Sárga csomag",
+        "E": "Yellow package",
+        "X": "Gelbes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_echo"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_voices_simple",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_voices",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_simple",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_melody",
+          "tone": "bass_mellow"
+        },
+        {
+          "variant": "bass_melody_chords",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_melody_expr",
+          "tone": "bass_mellow"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "red",
+      "name": "Red",
+      "rgb": [
+        150,
+        36,
+        36
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        250,
+        225,
+        225
+      ],
+      "folder": "red",
+      "dlc_suffix": "r",
+      "title_suffix": {
+        "H": " [drop D]",
+        "E": " [drop D]",
+        "X": " [Drop D]"
+      },
+      "heading": {
+        "H": "Piros csomag",
+        "E": "Red package",
+        "X": "Rotes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead",
+          "tone": "lead_twang"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_voices",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_voices_bass",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_simple",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_dropd",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_default"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "purple",
+      "name": "Purple",
+      "rgb": [
+        92,
+        46,
+        128
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        235,
+        222,
+        245
+      ],
+      "folder": "purple",
+      "dlc_suffix": "p",
+      "title_suffix": {
+        "H": " [díszített]",
+        "E": " [expressive]",
+        "X": " [ausdrucksvoll]"
+      },
+      "heading": {
+        "H": "Lila csomag",
+        "E": "Purple package",
+        "X": "Lila Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_low_expr",
+          "tone": "lead_warm"
+        },
+        {
+          "variant": "lead_expr",
+          "tone": "lead_warm"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_tremolo"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_bassline_expr",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_triads",
+          "tone": "guitar_chorus"
+        },
+        {
+          "variant": "rhythm_arp",
+          "tone": "guitar_fingerpick"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_melody_expr",
+          "tone": "bass_chorus"
+        },
+        {
+          "variant": "bass_expr",
+          "tone": "bass_chorus"
+        },
+        {
+          "variant": "bass_melody",
+          "tone": "bass_mellow"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "rgb": [
+        214,
+        110,
+        24
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        255,
+        235,
+        215
+      ],
+      "folder": "orange",
+      "dlc_suffix": "o",
+      "title_suffix": {
+        "H": " [pengetés]",
+        "E": " [strumming]",
+        "X": " [Anschlag]"
+      },
+      "heading": {
+        "H": "Narancs csomag",
+        "E": "Orange package",
+        "X": "Oranges Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_warm"
+        },
+        {
+          "variant": "lead",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_pattern",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_boomchick",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_stem",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_boomchick",
+          "tone": "bass_twobeat"
+        },
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_default"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "rgb": [
+        110,
+        70,
+        38
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        240,
+        225,
+        210
+      ],
+      "folder": "brown",
+      "dlc_suffix": "b",
+      "title_suffix": {
+        "H": " [teljes]",
+        "E": " [full]",
+        "X": " [voll]"
+      },
+      "heading": {
+        "H": "Barna csomag",
+        "E": "Brown package",
+        "X": "Braunes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_full",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_walk",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_stem",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_arp_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_pick"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "rgb": [
+        236,
+        234,
+        226
+      ],
+      "text": [
+        30,
+        30,
+        30
+      ],
+      "title_text": [
+        70,
+        70,
+        70
+      ],
+      "folder": "white",
+      "dlc_suffix": "w",
+      "title_suffix": {
+        "H": " [arpeggio]",
+        "E": " [arpeggio]",
+        "X": " [Arpeggio]"
+      },
+      "heading": {
+        "H": "Fehér csomag",
+        "E": "White package",
+        "X": "Weißes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_echo"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_arp",
+          "tone": "guitar_12string"
+        },
+        {
+          "variant": "rhythm_finger",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_simple",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_arp",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_high_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_round"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "rgb": [
+        20,
+        20,
+        22
+      ],
+      "text": [
+        235,
+        235,
+        235
+      ],
+      "title_text": [
+        200,
+        200,
+        205
+      ],
+      "folder": "black",
+      "dlc_suffix": "k",
+      "title_suffix": {
+        "H": " [mély]",
+        "E": " [low]",
+        "X": " [tief]"
+      },
+      "heading": {
+        "H": "Fekete csomag",
+        "E": "Black package",
+        "X": "Schwarzes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_low",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "lead_melody_chords_low",
+          "tone": "lead_drive"
+        },
+        {
+          "variant": "lead_low_expr",
+          "tone": "lead_warm"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_stembass",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_bassline_dropd",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_hymnbass",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_bassline",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_walk",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        }
+      ],
+      "drop_bonus": "bass"
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "rgb": [
+        16,
+        148,
+        152
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        215,
+        242,
+        242
+      ],
+      "folder": "teal",
+      "dlc_suffix": "t",
+      "title_suffix": {
+        "H": " [gitárbasszus]",
+        "E": " [bassline]",
+        "X": " [Basslinie]"
+      },
+      "heading": {
+        "H": "Kékeszöld csomag",
+        "E": "Teal package",
+        "X": "Türkises Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_melody_chords",
+          "tone": "lead_clean"
+        },
+        {
+          "variant": "lead_low_expr",
+          "tone": "lead_warm"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_hymnbass",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_bassline",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm_triads",
+          "tone": "guitar_chorus"
+        },
+        {
+          "variant": "rhythm_stembass",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_stem",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_high",
+          "tone": "bass_pick"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "pink",
+      "name": "Pink",
+      "rgb": [
+        200,
+        44,
+        132
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        250,
+        222,
+        238
+      ],
+      "folder": "pink",
+      "dlc_suffix": "m",
+      "title_suffix": {
+        "H": " [jazz]",
+        "E": " [jazz]",
+        "X": " [Jazz]"
+      },
+      "heading": {
+        "H": "Rózsaszín csomag",
+        "E": "Pink package",
+        "X": "Rosa Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_jazz"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_walk_comp",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_walk_expr",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_walk",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_walk_expr",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "sky",
+      "name": "Sky",
+      "rgb": [
+        96,
+        176,
+        228
+      ],
+      "text": [
+        20,
+        36,
+        56
+      ],
+      "title_text": [
+        24,
+        52,
+        80
+      ],
+      "folder": "sky",
+      "dlc_suffix": "s",
+      "title_suffix": {
+        "H": " [magas arpeggio]",
+        "E": " [high arpeggio]",
+        "X": " [hohes Arpeggio]"
+      },
+      "heading": {
+        "H": "Égszínkék csomag",
+        "E": "Sky package",
+        "X": "Himmelblaues Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_expr",
+          "tone": "lead_echo"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_finger",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_triads",
+          "tone": "guitar_chorus"
+        },
+        {
+          "variant": "rhythm_simple",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_arp_high",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_arp_high_expr",
+          "tone": "bass_chorus"
+        },
+        {
+          "variant": "bass_arp_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_arp",
+          "tone": "bass_round"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "khaki",
+      "name": "Khaki",
+      "rgb": [
+        196,
+        176,
+        126
+      ],
+      "text": [
+        40,
+        32,
+        12
+      ],
+      "title_text": [
+        64,
+        52,
+        24
+      ],
+      "folder": "khaki",
+      "dlc_suffix": "a",
+      "title_suffix": {
+        "H": " [country]",
+        "E": " [country]",
+        "X": " [Country]"
+      },
+      "heading": {
+        "H": "Khaki csomag",
+        "E": "Khaki package",
+        "X": "Khakifarbenes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_harmony",
+          "tone": "lead_twang"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_twang"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_travis",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_carter",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm_roll",
+          "tone": "guitar_12string"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_eighths",
+          "tone": "bass_pick"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "slate",
+      "name": "Slate",
+      "rgb": [
+        84,
+        98,
+        114
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        222,
+        228,
+        236
+      ],
+      "folder": "slate",
+      "dlc_suffix": "l",
+      "title_suffix": {
+        "H": " [rock]",
+        "E": " [rock]",
+        "X": " [Rock]"
+      },
+      "heading": {
+        "H": "Palaszürke csomag",
+        "E": "Slate package",
+        "X": "Schiefergraues Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_fills",
+          "tone": "lead_blues"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_chug",
+          "tone": "rhythm_crunch"
+        },
+        {
+          "variant": "rhythm_power",
+          "tone": "rhythm_crunch"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_octaves",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_slap",
+          "tone": "bass_round"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "rgb": [
+        122,
+        204,
+        162
+      ],
+      "text": [
+        16,
+        48,
+        32
+      ],
+      "title_text": [
+        24,
+        64,
+        44
+      ],
+      "folder": "mint",
+      "dlc_suffix": "n",
+      "title_suffix": {
+        "H": " [bossa nova]",
+        "E": " [bossa nova]",
+        "X": " [Bossa nova]"
+      },
+      "heading": {
+        "H": "Mentazöld csomag",
+        "E": "Mint package",
+        "X": "Mintgrünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_chord_melody",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_jazz"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_bossa_expr",
+          "tone": "lead_jazz"
+        },
+        {
+          "variant": "rhythm_bossa",
+          "tone": "lead_jazz"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_bossa_expr",
+          "tone": "bass_mellow"
+        },
+        {
+          "variant": "bass_bossa",
+          "tone": "bass_mellow"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "rgb": [
+        176,
+        156,
+        214
+      ],
+      "text": [
+        36,
+        24,
+        60
+      ],
+      "title_text": [
+        52,
+        38,
+        84
+      ],
+      "folder": "lavender",
+      "dlc_suffix": "v",
+      "title_suffix": {
+        "H": " [kamara]",
+        "E": " [chamber]",
+        "X": " [Kammermusik]"
+      },
+      "heading": {
+        "H": "Levendula csomag",
+        "E": "Lavender package",
+        "X": "Lavendelfarbenes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_descant",
+          "tone": "lead_clean"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_harmonics",
+          "tone": "guitar_chorus"
+        },
+        {
+          "variant": "rhythm_arp_expr",
+          "tone": "guitar_fingerpick"
+        },
+        {
+          "variant": "rhythm_finger",
+          "tone": "guitar_fingerpick"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_hymn",
+          "tone": "bass_vintage"
+        }
+      ],
+      "drop_bonus": "lead"
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "rgb": [
+        240,
+        112,
+        96
+      ],
+      "text": [
+        40,
+        16,
+        12
+      ],
+      "title_text": [
+        64,
+        28,
+        24
+      ],
+      "folder": "coral",
+      "dlc_suffix": "c",
+      "title_suffix": {
+        "H": " [ska]",
+        "E": " [ska]",
+        "X": " [Ska]"
+      },
+      "heading": {
+        "H": "Korallpiros csomag",
+        "E": "Coral package",
+        "X": "Korallrotes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_ska",
+          "tone": "lead_twang"
+        },
+        {
+          "variant": "lead_harmony",
+          "tone": "lead_twang"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_ska",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_walk_expr",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass_walk",
+          "tone": "bass_vintage"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_default"
+        }
+      ],
+      "drop_bonus": "rhythm"
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "rgb": [
+        110,
+        110,
+        30
+      ],
+      "text": [
+        255,
+        255,
+        255
+      ],
+      "title_text": [
+        233,
+        233,
+        221
+      ],
+      "folder": "olive",
+      "dlc_suffix": "e",
+      "title_suffix": {
+        "H": " [bluegrass]",
+        "E": " [bluegrass]",
+        "X": " [Bluegrass]"
+      },
+      "heading": {
+        "H": "Olívzöld csomag",
+        "E": "Olive package",
+        "X": "Olivgrünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_tremolo",
+          "tone": "lead_tremolo"
+        },
+        {
+          "variant": "lead_harmony",
+          "tone": "lead_twang"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_twang"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_roll",
+          "tone": "guitar_12string"
+        },
+        {
+          "variant": "rhythm_carter",
+          "tone": "guitar_acoustic"
+        },
+        {
+          "variant": "rhythm",
+          "tone": "guitar_acoustic"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_boomchick",
+          "tone": "bass_twobeat"
+        },
+        {
+          "variant": "bass",
+          "tone": "bass_twobeat"
+        }
+      ],
+      "drop_bonus": "bass"
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "rgb": [
+        150,
+        200,
+        40
+      ],
+      "text": [
+        24,
+        40,
+        0
+      ],
+      "title_text": [
+        38,
+        50,
+        10
+      ],
+      "folder": "lime",
+      "dlc_suffix": "i",
+      "title_suffix": {
+        "H": " [funk]",
+        "E": " [funk]",
+        "X": " [Funk]"
+      },
+      "heading": {
+        "H": "Limezöld csomag",
+        "E": "Lime package",
+        "X": "Limettengrünes Paket"
+      },
+      "lead": [
+        {
+          "variant": "lead_ska",
+          "tone": "lead_clean"
+        },
+        {
+          "variant": "lead_fills",
+          "tone": "lead_blues"
+        },
+        {
+          "variant": "lead",
+          "tone": "lead_clean"
+        }
+      ],
+      "rhythm": [
+        {
+          "variant": "rhythm_funk",
+          "tone": "rhythm_clean"
+        },
+        {
+          "variant": "rhythm",
+          "tone": "rhythm_clean"
+        }
+      ],
+      "bass": [
+        {
+          "variant": "bass_slap_expr",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_octaves_expr",
+          "tone": "bass_default"
+        },
+        {
+          "variant": "bass_slap",
+          "tone": "bass_round"
+        },
+        {
+          "variant": "bass_octaves",
+          "tone": "bass_default"
+        }
+      ],
+      "drop_bonus": "rhythm"
+    }
+  ]
+}

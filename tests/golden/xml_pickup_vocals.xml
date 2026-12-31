@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vocals count="10">
+  <vocal time="9.500" note="254" length="0.500" lyric="la" />
+  <vocal time="10.000" note="254" length="0.108" lyric="s" />
+  <vocal time="10.120" note="254" length="0.880" lyric="ne-" />
+  <vocal time="11.000" note="254" length="0.050" lyric="a" />
+  <vocal time="11.040" note="254" length="0.050" lyric="b" />
+  <vocal time="11.080" note="254" length="0.120" lyric="c" />
+  <vocal time="11.500" note="254" length="0.060" lyric="x" />
+  <vocal time="11.567" note="254" length="0.060" lyric="&amp;" />
+  <vocal time="11.633" note="254" length="0.060" lyric="&quot;y&quot;" />
+  <vocal time="11.700" note="254" length="0.300" lyric="&lt;z&gt;" />
+</vocals>

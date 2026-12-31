@@ -1,0 +1,70 @@
+{
+  "_comment": "Settings of tools/make_all.py. If a download fails, update the URL below (links: see the pages in 'source_pages') and run again.",
+  "data_dir": "data",
+  "languages": [
+    "H"
+  ],
+  "scores": {
+    "H": {
+      "file": "sjjls_H.pdf",
+      "url": "https://cfp2.jw-cdn.org/a/8f3295/1/o/sjjls_H.pdf",
+      "source_page": "https://www.jw.org/hu/konyvtar/zene-enekek/enekeljunk-orommel/"
+    },
+    "E": {
+      "file": "sjjls_E.pdf",
+      "url": "https://cfp2.jw-cdn.org/a/965e09/1/o/sjjls_E.pdf",
+      "source_page": "https://www.jw.org/en/library/music-songs/sing-out-joyfully/"
+    },
+    "X": {
+      "file": "sjjls_X.pdf",
+      "url": "https://cfp2.jw-cdn.org/a/473402/2/o/sjjls_X.pdf",
+      "source_page": "https://www.jw.org/de/bibliothek/musik-lieder/singt-jehova-freudig/"
+    }
+  },
+  "recordings": {
+    "dir": "mp3",
+    "language": "H",
+    "songs": 151,
+    "file_pattern": "sjjm_{lang}_{n:03d}.mp3",
+    "api": "https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS?output=json&pub=sjjm&fileformat=MP3&alllangs=0&langwritten={lang}&txtCMSLang={lang}",
+    "source_page": "https://www.jw.org/hu/konyvtar/zene-enekek/enekeljunk-orommel/?media=sjjm"
+  },
+  "jwpub": {
+    "dir": "jwpub",
+    "file_pattern": "sjj_{lang}.jwpub",
+    "note": "JW Library's own publication file for the songbook; its Document table is used only for its unencrypted parts: the lead sheet graphics, the song titles and the book name (the printed lines come from the EPUB, see \"text\")",
+    "H": {
+      "url": "https://cfp2.jw-cdn.org/a/d022bb/14/o/sjj_H.jwpub",
+      "source_page": "https://www.jw.org/hu/konyvtar/zene-enekek/enekeljunk-orommel/"
+    },
+    "E": {
+      "url": "https://cfp2.jw-cdn.org/a/762e8e/12/o/sjj_E.jwpub",
+      "source_page": "https://www.jw.org/en/library/music-songs/sing-out-joyfully/"
+    },
+    "X": {
+      "url": "https://cfp2.jw-cdn.org/a/7e0fc9/11/o/sjj_X.jwpub",
+      "source_page": "https://www.jw.org/de/bibliothek/musik-lieder/singt-jehova-freudig/"
+    }
+  },
+  "text": {
+    "epub_api": "https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS?output=json&pub=sjj&fileformat=EPUB&alllangs=0&langwritten={lang}&txtCMSLang={lang}",
+    "pause_s": 1.0,
+    "retries": 2,
+    "page_songs": {"H": [35]},
+    "note": "page_songs = songs read from their web page although the EPUB has them (H 35: the EPUB breaks verse 2 after \"Isten\", the page and the score before it; remove the entry when the EPUB is corrected). The printed lines of every song come from the songbook EPUB that jw.org offers for download (tools/sjjrs/webtext.py; epub_api = media API answer with its link), saved as data/epub/sjj_<lang>.epub and split into data/mp3/sjjm_<lang>_NNN_text.json; a song the EPUB lacks (H 159-164) is read from its public jw.org page instead (pause_s = pause between two page requests, retries = repeats of a failed request). The text is copyrighted: the files are gitignored, for personal use only."
+  },
+  "beat": {
+    "_comment": "Python of the Demucs venv used by the beat step of tools/make_all.py (relative to the repo root; on Linux/macOS the Scripts/python.exe of a venv is tried as bin/python). Needed only when a recording has no up-to-date data/mp3/sjjm_H_NNN_beat.json; setup lines in the docstring of tools/beat_tightness.py. \"bass_stem\" (default true): the same Demucs run also writes the recording's bass stem (data/mp3/sjjm_H_NNN_bass.flac, gitignored; the bass_stem variant needs it), and a recording whose beat file is up to date but whose stem is missing gets a bass-only run; false = the step makes no bass stems. Without the Demucs venv only the missing stems are reported.",
+    "python": ".venv_demucs/Scripts/python.exe",
+    "bass_stem": true
+  },
+  "rocksmith": {
+    "_comment": "Optional \"jobs\": N - how many songs are generated / built (and processes run in the other tools) at the same time (default: logical processors x 1.5, within the free memory, 1000 MB each). Lower it, down to 1, when the computer runs out of memory or concurrent builds fail. Optional \"platforms\": [\"pc\", \"mac\"] - which packages to build (default only pc; --platforms and the window's Package for checkboxes override it). \"packages_file\" - the user's colour-package layout (when missing, the built-in tools/sjjrs/packages_default.json is used). \"bass_short_scale\": true - the bass has a short scale: the bass parts are fretted for a hand that spans four frets also below the 7th fret (else three), and the fingered ones get one finger per fret instead of Simandl's 1-2-4 there (default false; --bass-short-scale and the window's Short-scale bass checkbox override it). \"pick_direction_song\" - an experiment: the number of the one song whose lead_expr gets pick directions by the pendulum rule (null = none).",
+    "rocksmith2014net_repo": "https://github.com/iminashi/Rocksmith2014.NET",
+    "rocksmith2014net_commit": "4cf3325174e13f1dc5ce997e7663b2851c6afcce",
+    "rocksmith2014net_dir": "data/rs2014net/Rocksmith2014.NET",
+    "dlc_dir": "dlc",
+    "packages_file": "data/packages.json",
+    "pick_direction_song": null
+  }
+}

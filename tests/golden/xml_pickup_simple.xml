@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<song version="8">
+  <title>007 - Próba &amp; "dal"</title>
+  <arrangement>Simple</arrangement>
+  <part>1</part>
+  <offset>-6.000</offset>
+  <centOffset>0</centOffset>
+  <songLength>19.500</songLength>
+  <songNameSort>007 - Próba &amp; "dal"</songNameSort>
+  <startBeat>6.000</startBeat>
+  <averageTempo>120.000</averageTempo>
+  <tuning string0="0" string1="0" string2="0" string3="0" string4="0" string5="0" />
+  <capo>0</capo>
+  <artistName>Próba</artistName>
+  <artistNameSort>Próba</artistNameSort>
+  <albumName>Próba &amp; "könyv"</albumName>
+  <albumNameSort>Próba &amp; "könyv"</albumNameSort>
+  <albumYear>2016</albumYear>
+  <crowdSpeed>1</crowdSpeed>
+  <arrangementProperties represent="0" bonusArr="1" standardTuning="1" nonStandardChords="0" barreChords="0" powerChords="0" dropDPower="0" openChords="0" fingerPicking="0" pickDirection="0" doubleStops="0" palmMutes="0" harmonics="0" pinchHarmonics="0" hopo="0" tremolo="0" slides="0" unpitchedSlides="0" bends="0" tapping="0" vibrato="0" fretHandMutes="0" slapPop="0" twoFingerPicking="0" fifthsAndOctaves="0" syncopation="0" bassPick="0" sustain="0" pathLead="0" pathRhythm="1" pathBass="0" routeMask="2" />
+  <lastConversionDateTime/>
+  <phrases count="3">
+    <phrase disparity="0" ignore="0" maxDifficulty="0" name="COUNT" solo="0" />
+    <phrase disparity="0" ignore="0" maxDifficulty="0" name="line1" solo="0" />
+    <phrase disparity="0" ignore="0" maxDifficulty="0" name="END" solo="0" />
+  </phrases>
+  <phraseIterations count="4">
+    <phraseIteration time="6.000" phraseId="0" variation="" />
+    <phraseIteration time="10.000" phraseId="1" variation="" />
+    <phraseIteration time="14.000" phraseId="1" variation="" />
+    <phraseIteration time="17.500" phraseId="2" variation="" />
+  </phraseIterations>
+  <newLinkedDiffs count="0" />
+  <linkedDiffs count="0" />
+  <phraseProperties count="0" />
+  <chordTemplates count="0">
+  </chordTemplates>
+  <fretHandMuteTemplates count="0" />
+  <ebeats count="31">
+    <ebeat time="6.000" measure="1" />
+    <ebeat time="6.500" measure="-1" />
+    <ebeat time="7.000" measure="-1" />
+    <ebeat time="7.500" measure="-1" />
+    <ebeat time="8.000" measure="2" />
+    <ebeat time="8.500" measure="-1" />
+    <ebeat time="9.000" measure="-1" />
+    <ebeat time="9.500" measure="-1" />
+    <ebeat time="10.000" measure="3" />
+    <ebeat time="10.500" measure="-1" />
+    <ebeat time="11.000" measure="-1" />
+    <ebeat time="11.500" measure="-1" />
+    <ebeat time="12.000" measure="4" />
+    <ebeat time="12.500" measure="-1" />
+    <ebeat time="13.000" measure="-1" />
+    <ebeat time="13.500" measure="-1" />
+    <ebeat time="14.000" measure="5" />
+    <ebeat time="14.500" measure="-1" />
+    <ebeat time="15.000" measure="-1" />
+    <ebeat time="15.500" measure="-1" />
+    <ebeat time="16.000" measure="6" />
+    <ebeat time="16.500" measure="-1" />
+    <ebeat time="17.000" measure="-1" />
+    <ebeat time="17.500" measure="7" />
+    <ebeat time="18.000" measure="-1" />
+    <ebeat time="18.500" measure="-1" />
+    <ebeat time="19.000" measure="-1" />
+    <ebeat time="19.500" measure="8" />
+    <ebeat time="20.000" measure="-1" />
+    <ebeat time="20.500" measure="-1" />
+    <ebeat time="21.000" measure="-1" />
+  </ebeats>
+  <sections count="3">
+    <section name="verse" number="1" startTime="6.000" />
+    <section name="verse" number="2" startTime="14.000" />
+    <section name="noguitar" number="1" startTime="17.500" />
+  </sections>
+  <events count="0" />
+  <transcriptionTrack difficulty="-1">
+    <notes count="0" />
+    <chords count="0" />
+    <anchors count="0" />
+    <handShapes count="0" />
+  </transcriptionTrack>
+  <levels count="1">
+    <level difficulty="0">
+      <notes count="0">
+      </notes>
+      <chords count="0">
+      </chords>
+      <anchors count="1">
+        <anchor time="6.000" fret="1" width="4.000" />
+      </anchors>
+      <handShapes count="0">
+      </handShapes>
+    </level>
+  </levels>
+</song>
