@@ -474,7 +474,7 @@ def test_reset_to_minimum_is_one_valid_package_with_the_basic_arrangements(ed):
     ed.reset_to_minimum()
     p, = ed.packages
     assert {i: [(e['variant'], e['tone']) for e in p[i]] for i in ('lead', 'rhythm', 'bass')} == {
-        'lead': [('lead', 'lead_clean')], 'rhythm': [('rhythm', 'rhythm_clean')], 'bass': [('bass', 'bass_default')]}
+        'lead': [('lead', 'lead_clean')], 'rhythm': [('rhythm', 'rhythm_clean')], 'bass': [('bass', 'bass_default'), ('bass_high', 'bass_pick')]}   # the high one: songs without the first
     assert ed.changed()
     assert ed.errors() == []
     PK.validate(PK.minimum())

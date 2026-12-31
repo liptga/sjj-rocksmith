@@ -83,12 +83,13 @@ def default():
 
 
 def minimum():
-    """The smallest built-in configuration: the default's first package with only the basic arrangement (the first
-    entry of the slot) of each instrument, so one package per song and no bass stem."""
+    """The smallest built-in configuration: the default's first package with only the basic arrangement of each
+    instrument, so one package per song and no bass stem. The bass keeps its second entry (the high one) too: some songs
+    do not have the first (arrange.bass_parts), and there it takes its place."""
     cfg = default()
     first = cfg['packages'][0]
-    for inst in ('lead', 'rhythm', 'bass'):
-        first[inst] = first[inst][:1]
+    for inst, n in (('lead', 1), ('rhythm', 1), ('bass', 2)):
+        first[inst] = first[inst][:n]
     cfg['packages'] = [first]
     return cfg
 

@@ -862,3 +862,9 @@ from old_layout import use_old_layout as _use_old_layout  # noqa: E402
 def _old_package_layout(monkeypatch):
     """These tests were written for the package layout before 2026-12-19 (tests/old_layout.py)."""
     _use_old_layout(monkeypatch)
+
+
+def test_a_song_without_a_bass_part_is_still_checked():
+    """The packages may list only bass variants this song cannot have (17 songs have no low-octave bass)."""
+    assert sjj_rs._onset_parts({'lead': 1, 'rhythm': 1}) == {'lead': 'lead'}
+    assert sjj_rs._onset_parts({'lead': 1, 'bass_high': 1}) == {'lead': 'lead', 'bass': 'bass_high'}

@@ -107,7 +107,7 @@ A 2. revízió (2026-11-26) öt ponton változtatta meg az első változatot:
    Save-ig semmi sem íródik ki), Load..., Save as..., Cancel, Save (az alapértelmezett gomb). A Save és a Save as... le
    van tiltva, amíg egy csomag nem kész (8. megjegyzés); az ok pirosan a Cancel bal oldalán áll.
    - **Minimum** megerősítés után a szerkesztőpéldányt egyetlen csomagra cseréli, amelyben csak az alap szóló-, ritmus- és
-     basszus-arrangement van: énekenként egy fájl, a legkevesebb hely és idő, és a basszussávok (Demucs) sem kellenek
+     basszus-arrangement van (a basszus a magas oktávban is, ez lép a mély helyére, ha egy énekhez az nem készül): énekenként egy fájl, a legkevesebb hely és idő, és a basszussávok (Demucs) sem kellenek
      hozzá. A Save-ig semmi sem íródik ki.
    - **Load...** a szerkesztőpéldányt egy saját csomagfájlra cseréli (kérdés után, ha vannak mentetlen változtatások).
      Az érvénytelen csomagfájlt az ok megadásával elutasítja, és semmi sem változik. A Save-ig semmi sem íródik ki, az

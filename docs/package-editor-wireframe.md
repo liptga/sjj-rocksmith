@@ -101,7 +101,8 @@ Revision 2 (2026-11-26) changed the first version in five points:
    nothing is written until Save), Load..., Save as..., Cancel, Save (the default button). Save and Save as... are
    disabled while a package is unfinished (callout 8); the reason stands left of Cancel in red.
    - **Minimum** replaces the editing copy, after a confirmation, with a single package holding only the basic lead,
-     rhythm and bass arrangement: one file per song, the least disk space and time, and the bass stems (Demucs) are not
+     rhythm and bass arrangement (the bass also in the high octave, which stands in for the low one where a song does not
+     have it): one file per song, the least disk space and time, and the bass stems (Demucs) are not
      needed. Nothing is written until Save.
    - **Load...** replaces the editing copy with a package file of your own (after a question when there are unsaved
      changes). A file that is not a valid package file is refused with the reason and nothing changes. Nothing is written

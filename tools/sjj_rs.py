@@ -93,8 +93,7 @@ def judge(rep):
         why.append(f'{fixes["kept"]} stray tap(s) could not be corrected without breaking the order')
     nh = s.get('note_onsets')
     if nh:
-        for key in ('lead', 'bass'):
-            h = nh[key]
+        for key, h in nh.items():
             if h['shift_s'] is not None and abs(h['shift_s']) >= MIN_SHIFT_S and h['shift_hit_pct'] - h['zero_hit_pct'] >= SHIFT_GAIN_PCT:
                 why.append(f'{key} notes fit the onsets of the recording {h["shift_hit_pct"]}% at a shift of '
                            f'{h["shift_s"] * 1000:+.0f} ms but {h["zero_hit_pct"]}% as tapped (tapping latency?)')
@@ -372,9 +371,12 @@ def _write_check_audio(out, n, parts, y22, sr, tl, items_check, only_missing=Fal
 
 
 def _onset_parts(parts):
-    """{'lead': variant, 'bass': variant}: the parts whose notes _note_hits compares with the recording."""
-    return {'lead': next(k for k in VR.of('lead') if k in parts),         # 'lead' unless the packages do not build it
-            'bass': next(k for k in AR.BASS_VARIANTS if k in parts)}      # the onsets are the same in every bass variant
+    """{'lead': variant, 'bass': variant}: the parts whose notes _note_hits compares with the recording, the first
+    variant of each the song has ('lead' unless the packages do not build it; the onsets are the same in every bass
+    variant). An instrument without a part is left out: the packages may list only variants this song cannot have."""
+    first = {'lead': next((k for k in VR.of('lead') if k in parts), None),
+             'bass': next((k for k in AR.BASS_VARIANTS if k in parts), None)}
+    return {inst: k for inst, k in first.items() if k}
 
 
 def _note_hits(plan, parts, y22, sr):
