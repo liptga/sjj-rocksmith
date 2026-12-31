@@ -634,6 +634,11 @@ _ENTRIES = (
 VARIANTS = {v.key: v for v in _ENTRIES}
 
 
+def needs_stem(key):
+    """Whether the variant `key` can only be made from the recording's bass stem (tools/bass_stem.py)."""
+    return VARIANTS[key].available is _has_stem
+
+
 def of(instrument):
     """{key: Variant} of one instrument, in registry order."""
     return {k: v for k, v in VARIANTS.items() if v.instrument == instrument}

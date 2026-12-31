@@ -59,7 +59,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from sjjrs import config, jwpub_align, progress, rsbuild, songsel, taps, webtext  # noqa: E402
+from sjjrs import config, jwpub_align, packages, progress, rsbuild, songsel, taps, variants, webtext  # noqa: E402
 import bass_stem  # noqa: E402
 import beat_tightness  # noqa: E402
 
@@ -415,6 +415,7 @@ def stale_beat_songs(cfg, nums):
 
 
 BEAT_S_PER_AUDIO_MIN = 25          # Demucs on CPU: about 25 s per minute of audio (measured on songs 1-20)
+BEAT_S_PER_AUDIO_MIN_GPU = 5       # on an NVIDIA card (GTX 1050 Ti: 164 songs, 491 min of audio in 39 min)
 BEAT_FALLBACK_MIN = 3.0            # length assumed for a recording whose duration cannot be read
 
 
@@ -428,8 +429,18 @@ def audio_minutes(path):
 
 
 def bass_stem_wanted(cfg):
-    """Whether the beat step also makes the recordings' bass stems (config "beat.bass_stem", default true)."""
-    return bool(cfg.get('beat', {}).get('bass_stem', True))
+    """Whether the beat step also makes the recordings' bass stems: a configured package has a variant made from them,
+    and the config does not switch them off ("beat.bass_stem", default true)."""
+    return bool(cfg.get('beat', {}).get('bass_stem', True)) and bool(stem_variants(cfg))
+
+
+def stem_variants(cfg):
+    """The variants of the configured packages that need the recording's bass stem, sorted."""
+    try:
+        used = packages.used(packages.load(packages.user_path(cfg)))
+    except packages.ConfigError as e:
+        raise Stop(str(e)) from e
+    return sorted(k for k in used if variants.needs_stem(k))
 
 
 def stale_stem_songs(cfg, nums):
@@ -443,10 +454,11 @@ def beat_plan_message(cfg, songs):
     """What the beat step is about to do, printed before the (long, silent at first) analysis starts."""
     rec, d = cfg['recordings'], mp3_dir(cfg)
     minutes = sum(audio_minutes(d / rec['file_pattern'].format(lang=rec['language'], n=n)) for n in songs)
-    est = max(1, round(minutes * BEAT_S_PER_AUDIO_MIN / 60))
-    return (f'  Beat tightness analysis of {len(songs)} recordings ({minutes:.0f} min of audio) with Demucs on the CPU:\n'
-            f'  about {est} min. First the Demucs model loads (downloaded once, about 80 MB), so nothing is printed\n'
-            f'  for a minute or two; then one line per finished song (about {BEAT_S_PER_AUDIO_MIN} s per minute of audio).\n'
+    cpu, gpu = (max(1, round(minutes * s / 60)) for s in (BEAT_S_PER_AUDIO_MIN, BEAT_S_PER_AUDIO_MIN_GPU))
+    return (f'  Beat tightness analysis of {len(songs)} recordings ({minutes:.0f} min of audio) with Demucs:\n'
+            f'  about {cpu} min on the CPU, about {gpu} min on an NVIDIA card.\n'
+            f'  First the Demucs model loads (downloaded once, about 80 MB), so nothing is printed\n'
+            f'  for a minute or two; then one line per finished song.\n'
             f'  The run can be interrupted: finished songs are kept and skipped next time.')
 
 
@@ -476,13 +488,15 @@ def step_beat(cfg, ctx):
     todo = sorted(set(stale) | set(no_stem))
     if no_mp3:
         print(f'  without a recording (skipped): {no_mp3}')
+    if not stem and cfg.get('beat', {}).get('bass_stem', True):
+        print('  no bass stems: no package needs them')
     if not todo:
         print(f'  {len(ctx["nums"]) - len(no_mp3)} beat tightness files are up to date')
         write_song_scores(cfg)
         return
     print(f'  {len(stale)} songs to analyse (missing or outdated beat file): {stale}')
     if no_stem:
-        print(f'  {len(no_stem)} recordings without an up-to-date bass stem (the bass_stem variant needs it): {no_stem}')
+        print(f'  {len(no_stem)} recordings without an up-to-date bass stem (needed by {", ".join(stem_variants(cfg))}): {no_stem}')
     py = beat_python(cfg)
     setup = (f'  Set "beat.python" in {config.path().name} to the Python of a venv with Demucs, or create\n'
              f'  the default one (Python 3.11, a large download - about 1 GB):\n'

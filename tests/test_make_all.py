@@ -699,12 +699,49 @@ def test_stale_stem_songs(cfg, tmp_path):
     assert MA.bass_stem_wanted(cfg) is False
 
 
+def packages_file(cfg, tmp_path, monkeypatch, packages):
+    import json
+    monkeypatch.delenv(MA.packages.FORCE_DEFAULT_ENV, raising=False)                     # conftest forces the default packages
+    f = tmp_path / 'packages.json'
+    f.write_text(json.dumps({'version': MA.packages.VERSION, 'packages': packages}), encoding='utf-8')
+    cfg.setdefault('rocksmith', {})['packages_file'] = str(f)
+    return f
+
+
+def test_bass_stems_are_made_only_for_packages_that_need_them(cfg, ctx, monkeypatch, tmp_path, capsys):
+    beat_files(tmp_path, [1, 2, 3], beat_for=[1, 2, 3])                   # no stem at all
+    cfg['beat'] = {'python': str(tmp_path / 'missing.exe')}               # Demucs is not needed either
+    minimum = MA.packages.minimum()['packages']
+    packages_file(cfg, tmp_path, monkeypatch, minimum)
+    assert MA.stem_variants(cfg) == []
+    assert MA.bass_stem_wanted(cfg) is False
+    MA.step_beat(cfg, ctx)
+    out = capsys.readouterr().out
+    assert 'no bass stems: no package needs them' in out
+    assert 'WARNING' not in out
+    minimum[0]['bass'].append({'variant': 'bass_stem', 'tone': 'bass_default'})
+    packages_file(cfg, tmp_path, monkeypatch, minimum)                                 # added later: the next run makes them
+    assert MA.stem_variants(cfg) == ['bass_stem']
+    assert MA.bass_stem_wanted(cfg) is True
+
+
+def test_the_stem_variants_of_the_default_packages(cfg, monkeypatch, tmp_path):
+    packages_file(cfg, tmp_path, monkeypatch, MA.packages.default()['packages'])
+    assert {'bass_stem', 'rhythm_stembass'} <= set(MA.stem_variants(cfg))
+
+
+def test_a_broken_package_file_stops_the_beat_step(cfg, monkeypatch, tmp_path):
+    packages_file(cfg, tmp_path, monkeypatch, []).write_text('{', encoding='utf-8')
+    with pytest.raises(MA.Stop, match='package configuration'):
+        MA.bass_stem_wanted(cfg)
+
+
 def test_beat_plan_message_estimates_the_time(cfg, monkeypatch, tmp_path):
     beat_files(tmp_path, [1, 2])
     assert MA.audio_minutes(tmp_path / 'data' / 'mp3' / 'sjjm_H_001.mp3') == MA.BEAT_FALLBACK_MIN   # not real audio
     msg = MA.beat_plan_message(cfg, [1, 2])
     assert '2 recordings (6 min of audio)' in msg
-    assert 'about 2 min' in msg
+    assert 'about 2 min on the CPU, about 1 min on an NVIDIA card' in msg
     assert 'interrupted' in msg
     monkeypatch.setattr(MA, 'audio_minutes', lambda p: 0.01)
     assert 'about 1 min' in MA.beat_plan_message(cfg, [1])
