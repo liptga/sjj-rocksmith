@@ -2,6 +2,14 @@
 
 What changed in each release of sjj-rocksmith, the newest first. To use a release, download `sjj-rocksmith-<version>.zip` from the [releases](https://github.com/liptga/sjj-rocksmith/releases), unzip it anywhere and double-click `start.cmd`.
 
+## 1.8.1
+
+### Fixes
+
+* **Song 156 in German no longer stops the run.** Its melody differs from the Hungarian one the taps were made on, so its
+  times come from the Hungarian lead sheet, which was missing when only German was chosen. The program now reads the
+  Hungarian lead sheets (songs 152-164) for every language. Nothing more is downloaded, and the tap file was right.
+
 ## 1.8.0
 
 ### New
