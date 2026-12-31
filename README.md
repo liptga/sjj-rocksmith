@@ -7,6 +7,36 @@ bass guitar arrangements (several variants of each) and vocals for every song, s
 hand-tapped note onsets. The program itself is free to share; the songbook material it downloads and everything
 generated from it are for personal use only.
 
+## Requirements
+
+| | Minimum | Recommended |
+|---|---|---|
+| Operating system | Windows 10 or 11, 64-bit | Windows 11 |
+| Processor | 4 cores | 6 or more cores |
+| Memory | 8 GB | 16 GB or more |
+| Free disk space | 12 GB (Minimum package) | 45 GB (all 17 packages), on an SSD |
+| Graphics card | not needed | NVIDIA card: speeds up extracting the bass stems |
+| Internet | for the installation and the downloads | |
+| Game | Rocksmith 2014 Remastered, prepared for custom DLC (see "Preparing Rocksmith for custom DLC") | |
+
+**Disk space and time.** All 164 songs with all 17 packages (2788 `.psarc` files) in one language take **37 GB** and were
+made in **80 minutes** on a PC with an Intel Core i5-12400F, 32 GB RAM and an NVIDIA GTX 1050 Ti. 39 minutes of that is
+extracting the bass stems, which takes several hours without a graphics card. The first installation and the downloads took
+about 7 more minutes; that depends on the internet connection.
+
+**Space and time depend on the number of songs and packages, and you can reduce both:**
+
+- **Fewer songs:** in the song list you can choose one by one which songs to make.
+- **Fewer packages:** the **Minimum** button of the "⚙ Packages" window leaves a single package per song, with the basic lead,
+  rhythm and bass arrangements. All 164 songs then take about **8 GB**, and the long extraction of the bass stems (Demucs) is
+  not needed.
+- You can add more at any time: the next START makes only the missing files.
+
+A new program version makes everything again in a new folder. The old `data/V<version>/` folder can be deleted when you no
+longer need it.
+
+## What it makes
+
 ![What the program ships and what it generates on your own computer](docs/overview.png)
 
 The release zip contains only the program code and the hand-made tap files (note timings, no music or text). The
@@ -236,11 +266,11 @@ place, `config.default_jobs()`: the `rocksmith.jobs` setting of `sjj_config.json
 processors x 1.5, but no more than the memory that is still free allows (1000 MB per process: free RAM + page file on
 Windows, available RAM + free swap on Linux / WSL; on macOS the memory is not checked), and at least 1. A `--jobs N` on a
 command line overrides both. A full run (`make_all.py`, Hungarian edition, all 164 songs, the 17 default packages =
-2788 `.psarc` files, the committed beat files, a clean `data/V<version>/`) took about **1 h 24 min** on a PC with an
-Intel Core i5-12400F (6 cores, 12 logical processors), 32 GB RAM and an NVIDIA GeForce GTX 1050 Ti (4 GB): about 6 min
-for the downloads and the score extraction, about 39 min for the bass stems of the recordings (Demucs on the GPU) and
-about 39 min for the arrangements and the packages. (Measured once from the file times of a run with the default
-settings, so only roughly; the recordings and PDFs were downloaded again in it.)
+2788 `.psarc` files, the committed beat files, a clean `data/V<version>/`) took **80 min** on a PC with an
+Intel Core i5-12400F (6 cores, 12 logical processors), 32 GB RAM and an NVIDIA GeForce GTX 1050 Ti (4 GB): 2 min for the
+setup and the scores, 39 min for the bass stems of the recordings (Demucs on the GPU), 27 min for the arrangements and
+their previews, 5 min for the checks and 7.5 min for the packages. (Measured from the log of a run of version 1.7.0; the
+installation of the requirements, 5 min, and the downloads, 2 min, are not in it.)
 
 Note on English: `scores.E` points to the large-print edition `sjjls_E.pdf` (the only one with guitar chord symbols,
 needed by the extractor and the rhythm parts); the default `languages` is `["H"]` only - add `"E"` (or the German `"X"`)

@@ -7,6 +7,36 @@ verschiedene Lead-, Rhythmus- und Bassgitarren-Arrangements (jeweils mehrere Var
 den Aufnahmen durch von Hand getappte Toneinsätze. Das Programm selbst darf frei weitergegeben werden; das
 Liederbuchmaterial, das es herunterlädt, und alles, was daraus erzeugt wird, ist nur für den persönlichen Gebrauch.
 
+## Voraussetzungen
+
+| | Minimum | Empfohlen |
+|---|---|---|
+| Betriebssystem | Windows 10 oder 11, 64 Bit | Windows 11 |
+| Prozessor | 4 Kerne | 6 oder mehr Kerne |
+| Arbeitsspeicher | 8 GB | 16 GB oder mehr |
+| Freier Speicherplatz | 12 GB (Minimum-Paket) | 45 GB (alle 17 Pakete), auf einer SSD |
+| Grafikkarte | nicht nötig | NVIDIA-Karte: beschleunigt das Herauslösen der Bassspuren |
+| Internet | für die Installation und die Downloads | |
+| Spiel | Rocksmith 2014 Remastered, für Custom DLC vorbereitet (siehe „Rocksmith für Custom DLC vorbereiten“) | |
+
+**Speicherplatz und Zeit.** Alle 164 Lieder mit allen 17 Paketen (2788 `.psarc`-Dateien) in einer Sprache brauchen
+**37 GB** und waren auf einem PC mit Intel Core i5-12400F, 32 GB RAM und NVIDIA GTX 1050 Ti in **80 Minuten** fertig. 39
+Minuten davon entfallen auf das Herauslösen der Bassspuren, das ohne Grafikkarte mehrere Stunden dauert. Die erste
+Installation und die Downloads dauerten zusätzlich etwa 7 Minuten; das hängt von der Internetverbindung ab.
+
+**Platz und Zeit hängen von der Zahl der Lieder und Pakete ab, beides lässt sich verringern:**
+
+- **Weniger Lieder:** In der Liederliste kannst du einzeln auswählen, welche Lieder erstellt werden.
+- **Weniger Pakete:** Der Knopf **Minimum** im Fenster „⚙ Packages“ lässt pro Lied ein einziges Paket übrig, mit den
+  einfachen Lead-, Rhythmus- und Bass-Arrangements. Alle 164 Lieder brauchen dann etwa **8 GB**, und das lange Herauslösen
+  der Bassspuren (Demucs) entfällt.
+- Du kannst jederzeit erweitern: Der nächste START erstellt nur die fehlenden Dateien.
+
+Eine neue Programmversion erstellt alles neu in einem neuen Ordner. Den alten Ordner `data/V<Version>/` kannst du löschen,
+wenn du ihn nicht mehr brauchst.
+
+## Was das Programm erzeugt
+
 ![Was das Programm enthält und was es auf deinem eigenen Computer erzeugt](docs/overview.de.png)
 
 Das Release-Zip enthält nur den Programmcode und die von Hand erstellten Tap-Dateien (Zeitpunkte der Toneinsätze,
@@ -249,11 +279,11 @@ die Zahl der Prozesse an einer einzigen Stelle, `config.default_jobs()`: aus der
 erlaubt (1000 MB je Prozess: unter Windows freier RAM + Auslagerungsdatei, unter Linux / WSL verfügbarer RAM + freier
 Swap; unter macOS wird der Speicher nicht geprüft), und mindestens 1. Ein `--jobs N` auf der Kommandozeile überschreibt
 beides. Ein vollständiger Lauf (`make_all.py`, ungarische Ausgabe, alle 164 Lieder, die 17 Standardpakete = 2788
-`.psarc`-Dateien, die eingecheckten Beat-Dateien, ein leeres `data/V<Version>/`) dauerte etwa **1 Std. 24 Min.** auf einem
-PC mit Intel Core i5-12400F (6 Kerne, 12 logische Prozessoren), 32 GB RAM und NVIDIA GeForce GTX 1050 Ti (4 GB): etwa
-6 Min. für die Downloads und die Noten-Extraktion, etwa 39 Min. für die Bass-Stems der Aufnahmen (Demucs auf der GPU)
-und etwa 39 Min. für die Arrangements und die Pakete. (Einmal aus den Dateizeiten eines Laufs mit den
-Standardeinstellungen gemessen, daher nur ungefähr; Aufnahmen und PDFs wurden dabei neu heruntergeladen.)
+`.psarc`-Dateien, die eingecheckten Beat-Dateien, ein leeres `data/V<Version>/`) dauerte **80 Min.** auf einem
+PC mit Intel Core i5-12400F (6 Kerne, 12 logische Prozessoren), 32 GB RAM und NVIDIA GeForce GTX 1050 Ti (4 GB): 2 Min.
+für die Vorbereitung und die Noten, 39 Min. für die Bassspuren der Aufnahmen (Demucs auf der GPU), 27 Min. für die
+Arrangements und ihre Vorschauen, 5 Min. für die Prüfungen und 7,5 Min. für die Pakete. (Aus dem Protokoll eines Laufs der
+Version 1.7.0 gemessen; die Installation der Voraussetzungen, 5 Min., und die Downloads, 2 Min., sind nicht enthalten.)
 
 Hinweis zum Englischen: `scores.E` zeigt auf die Großdruckausgabe `sjjls_E.pdf` (die einzige mit
 Gitarren-Akkordsymbolen, die der Extraktor und die Rhythmusstimmen brauchen); die Voreinstellung von `languages` ist

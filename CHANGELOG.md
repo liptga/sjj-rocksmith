@@ -7,13 +7,15 @@ What changed in each release of sjj-rocksmith, the newest first. To use a releas
 ### New
 
 * **Minimum button in the package editor** (⚙ Packages): one package per song with the basic lead, rhythm and bass
-  arrangement, for the least disk space and time.
+  arrangements, for the least disk space and time.
 
 ### Changes
 
 * **The bass stems are made only when a package needs them.** Separating the recordings with Demucs is the longest step; it
   is now skipped when no configured package has an arrangement made from the recording's bass.
 * The time estimate printed before the Demucs run tells the CPU and the NVIDIA card apart.
+* The READMEs start with the requirements: hardware, disk space and measured times.
+* A song that has none of the listed bass arrangements no longer stops with an error.
 * The READMEs say that Rocksmith has to be prepared for custom DLC, and that the generated DLC files must not be shared on
   CustomsForge either.
 

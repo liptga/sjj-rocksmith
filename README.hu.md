@@ -7,6 +7,35 @@ ritmus- és basszusgitár-arrangement (mindegyikből több változat) és ének,
 felvételekhez szinkronizálva. Maga a program szabadon terjeszthető; az általa letöltött énekeskönyv-anyag és minden,
 ami ebből készül, csak személyes használatra való.
 
+## Mire van szükség?
+
+| | Minimum | Ajánlott |
+|---|---|---|
+| Operációs rendszer | Windows 10 vagy 11, 64 bites | Windows 11 |
+| Processzor | 4 mag | 6 vagy több mag |
+| Memória | 8 GB | 16 GB vagy több |
+| Szabad lemezhely | 12 GB (Minimum csomag) | 45 GB (mind a 17 csomag), SSD-n |
+| Videokártya | nem kell | NVIDIA kártya: gyorsítja a basszussávok kinyerését |
+| Internet | a telepítéshez és a letöltésekhez | |
+| Játék | Rocksmith 2014 Remastered, egyéni DLC-kre felkészítve (lásd „A Rocksmith felkészítése az egyéni DLC-kre”) | |
+
+**Helyigény és idő.** Mind a 164 ének mind a 17 csomaggal (2788 `.psarc` fájl) egy nyelven **37 GB**, és **80 percig**
+készült egy Intel Core i5-12400F, 32 GB RAM, NVIDIA GTX 1050 Ti gépen. Ebből 39 perc a basszussávok kinyerése, ami
+videokártya nélkül több óra. Az első telepítés és a letöltések ezen felül kb. 7 percig tartottak, ez az
+internetkapcsolattól függ.
+
+**A hely és az idő az énekek és a csomagok számától függ, mindkettő csökkenthető:**
+
+- **Kevesebb ének:** a dalok listájában egyenként kiválaszthatod, melyik énekek készüljenek el.
+- **Kevesebb csomag:** a „⚙ Packages” ablak **Minimum** gombja énekenként egyetlen csomagot hagy meg, az alap szóló-,
+  ritmus- és basszusváltozattal. Így mind a 164 ének kb. **8 GB**, és a hosszú basszussáv-kinyerés, vagyis a Demucs sem
+  kell hozzá.
+- Később bármikor bővíthetsz: a következő START csak a hiányzó fájlokat készíti el.
+
+Egy új programverzió mindent újra elkészít egy új mappába. A régi `data/V<verzió>/` mappát törölheted, ha már nem kell.
+
+## Mit állít elő a program
+
 ![Mit tartalmaz a program, és mit állít elő a saját gépeden](docs/overview.hu.png)
 
 A release zip csak a program kódját és a kézzel készült tap fájlokat tartalmazza (hangkezdési időpontok, se zene, se
@@ -247,10 +276,10 @@ különben a logikai processzorok száma x 1,5, de legfeljebb annyi, amennyit a 
 1000 MB: Windowson a szabad RAM + a lapozófájl, Linuxon / WSL-ben az elérhető RAM + a szabad swap; macOS-en a memóriát
 nem ellenőrzi), és legalább 1. A parancssori `--jobs N` mindkettőt felülírja. Egy teljes futás (`make_all.py`, magyar
 kiadás, mind a 164 ének, a 17 alapértelmezett csomag = 2788 `.psarc` fájl, a git-ben lévő beat fájlok, tiszta
-`data/V<verzió>/`) körülbelül **1 óra 24 percig** tartott egy Intel Core i5-12400F (6 mag, 12 logikai processzor),
-32 GB RAM és NVIDIA GeForce GTX 1050 Ti (4 GB) gépen: kb. 6 perc a letöltés és a kotta kinyerése, kb. 39 perc a
-felvételek basszus-sávjai (Demucs a GPU-n), és kb. 39 perc az aranzsmanok és a csomagok. (Egyszer mérve, egy
-alapbeállításos futás fájlidőiből, ezért csak nagyjából; a felvételeket és a PDF-eket újra letöltötte.)
+`data/V<verzió>/`) **80 percig** tartott egy Intel Core i5-12400F (6 mag, 12 logikai processzor), 32 GB RAM és
+NVIDIA GeForce GTX 1050 Ti (4 GB) gépen: 2 perc az előkészítés és a kották, 39 perc a felvételek basszussávjai (Demucs a
+GPU-n), 27 perc az arrangementek és az előnézeteik, 5 perc az ellenőrzés és 7,5 perc a csomagok. (Az 1.7.0-s verzió egy
+futásának naplójából mérve; a szükséges programok telepítése, 5 perc, és a letöltések, 2 perc, nincsenek benne.)
 
 Megjegyzés az angolról: a `scores.E` a nagybetűs `sjjls_E.pdf` kiadásra mutat (csak ebben vannak gitárakkord-jelek,
 amelyekre a kinyerőnek és a ritmusszólamoknak szükségük van); az alapértelmezett `languages` csak `["H"]` - vedd fel
