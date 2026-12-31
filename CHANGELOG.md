@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in each release of sjj-rocksmith, the newest first. To use a release, download `dist/sjj-rocksmith-<version>.zip`, unzip it anywhere and double-click `start.cmd`.
+What changed in each release of sjj-rocksmith, the newest first. To use a release, download `sjj-rocksmith-<version>.zip` from the [releases](https://github.com/liptga/sjj-rocksmith/releases), unzip it anywhere and double-click `start.cmd`.
 
 ## 1.8.0
 

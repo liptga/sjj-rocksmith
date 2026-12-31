@@ -44,7 +44,8 @@ too. For any other copyrighted work used with the code, its user is responsible.
 
 ## Download
 
-The ready-to-use releases are in [`dist/`](dist/): download `sjj-rocksmith-<version>.zip`, unzip it anywhere and
+Download `sjj-rocksmith-<version>.zip` from the [latest release](https://github.com/liptga/sjj-rocksmith/releases/latest)
+(not the "Source code" archives), unzip it anywhere and
 double-click `start.cmd` (see "Usage"). What changed in each release: [`CHANGELOG.md`](CHANGELOG.md).
 The unpacked folder holds this text as `README.html` (`README.hu.html`, `README.de.html`) to open in a browser; every
 Markdown file of the release has such an HTML page next to it.
@@ -74,11 +75,11 @@ files are in `.gitignore`). Everyone downloads them from jw.org themselves:
 
 ## Program version and generated files
 
-The program's own version lives in a plain `VERSION` file at the repository root (currently `1.0.4`). Everything the
+The program's own version lives in a plain `VERSION` file at the repository root (shown in the window's title). Everything the
 program *generates* - as opposed to what it downloads (the PDF, the jwpub, the recordings) or what you hand-make
 (the tap files) - is written under `data/V<version>/` instead of directly under `data/`: MusicXML, the learned
 glyph dictionaries, the Rocksmith arrangements, the tap debug pages, the Android APK and the built `.psarc` packages
-(whose file names also carry the version, before the `_p` suffix: `<name>_V1.0.4_p.psarc` - Rocksmith only lists a
+(whose file names also carry the version, before the `_p` suffix: `<name>_V<version>_p.psarc` - Rocksmith only lists a
 PC package whose name ends in `_p.psarc`). The main window's title shows the version too. Bumping `VERSION` leaves an earlier version's generated files on disk untouched and makes every step
 below (re)generate fresh output under the new version directory; `make_all.py` and `sjj_gui.py` only ever look
 inside the *current* version's directory to decide what is already done.
@@ -727,7 +728,7 @@ checkout and the zoomed window state.
 
 ## Making a release
 
-    python tools/make_release.py              # dist/sjj-rocksmith-<version>.zip, committed and tagged v<version>
+    python tools/make_release.py              # dist/sjj-rocksmith-<version>.zip, and the tag v<version>
     python tools/make_release.py --no-git     # only build the zip, to look at it
 
 Write the `## <version>` section of `CHANGELOG.md` first and commit everything: the script stops on a dirty working tree, a missing
@@ -770,7 +771,7 @@ I try to process issues quickly; how quickly depends on how many there are and o
 ## Further documents
 
 * `docs/technicalDecisions.md` - everything that was tried to align the score with the recordings, and why the timing
-  is tapped; the deleted code is in git (`git show pre-tap-pipeline:<path>`).
+  is tapped; the deleted code is only in the developer's private git history.
 * `docs/android-tap-marker.md` - the Android tap app: screens, tap file format, how its files reach the PC.
 * `CLAUDE.md` - short map of the project for the coding assistant; the details per area are in its skills
   (`.claude/skills/<area>/SKILL.md`).

@@ -8,22 +8,29 @@ commit holding the content of a release. Never merge them, and never push `main`
     python tests/publish_public.py --pick 1a2b3c    # copy these commits (in the order of main); several are allowed
     python tests/publish_public.py --pick all       # copy every waiting commit
     python tests/publish_public.py --push           # push the public branch and the tags of the copied release commits
+    python tests/publish_public.py --release        # draft GitHub release of VERSION: dist/ zip + its CHANGELOG section
     python tests/publish_public.py --setup          # once per clone: the pre-push guard and the settings of the remote
 
 Copying needs no checkout: the commit is merged onto the public branch in the object database (`git merge-tree`), so the
 working tree is never touched. The author, date and message are kept; a "(cherry picked from commit ...)" line records
 which commits are done. A commit that conflicts stops the run (the ones before it stay copied): something it builds on was
 left out. The local v* tags point into the private history, so a release tag is pushed as `<public commit>:refs/tags/v...`.
+
+--release needs the GitHub CLI (gh, logged in), the zip of tools/make_release.py and the pushed tag. It only makes a draft:
+look at it on GitHub and publish it there.
 """
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE, PUBLIC, REMOTE = 'main', 'public', 'public'
+REPO, NAME = 'liptga/sjj-rocksmith', 'sjj-rocksmith'
+GH_DEFAULT = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'GitHub CLI' / 'gh.exe'
 PICKED = re.compile(r'^\(cherry picked from commit ([0-9a-f]{40})\)$', re.M)
 
 HOOK = r'''#!/bin/sh
@@ -103,6 +110,33 @@ def refspecs(done):
     return specs
 
 
+def notes(version):
+    """The text of the `## <version>` section of CHANGELOG.md, without its heading."""
+    text = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8')
+    found = re.search(rf'^## {re.escape(version)}[ \t]*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
+    if not found or not found[1].strip():
+        sys.exit(f'CHANGELOG.md has no "## {version}" section')
+    return found[1].strip() + '\n'
+
+
+def release():
+    """Makes the draft GitHub release of the current VERSION; its tag has to be in the public repository already."""
+    version = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
+    zip_file = ROOT / 'dist' / f'{NAME}-{version}.zip'
+    if not zip_file.is_file():
+        sys.exit(f'{zip_file} is missing: run tools/make_release.py first')
+    public = copied().get(git('rev-parse', f'v{version}^{{commit}}'))
+    pushed = git('ls-remote', '--tags', REMOTE, f'refs/tags/v{version}').split()
+    if not public or pushed[:1] != [public]:
+        sys.exit(f'the public repository does not have the tag v{version} of the released commit: --pick and --push first')
+    gh = shutil.which('gh') or str(GH_DEFAULT)
+    text = f'**Download `{zip_file.name}` below** (not the "Source code" archives), unzip it and start `start.cmd`.\n\n'
+    r = subprocess.run([gh, 'release', 'create', f'v{version}', str(zip_file), '--repo', REPO, '--draft', '--verify-tag',
+                        '--title', f'{NAME} {version}', '--notes-file', '-'],
+                       cwd=ROOT, input=text + notes(version), encoding='utf-8')
+    return r.returncode
+
+
 def setup():
     """The guard hook, and no tags from the public remote (they have the names of the private ones)."""
     hook = Path(git('rev-parse', '--path-format=absolute', '--git-path', 'hooks/pre-push'))
@@ -121,7 +155,10 @@ def main(argv=None):
     what.add_argument('--pick', nargs='+', metavar='COMMIT', help='copy these commits, or "all"')
     what.add_argument('--push', action='store_true', help='push the public branch and its release tags')
     what.add_argument('--setup', action='store_true', help='install the pre-push guard')
+    what.add_argument('--release', action='store_true', help='make the draft GitHub release of the current VERSION')
     a = ap.parse_args(argv)
+    if a.release:
+        return release()
     if a.setup:
         setup()
         return 0

@@ -10,7 +10,7 @@ git checkout pre-tap-pipeline -- tools/jwpub_v16_poc.py  # restore it into the t
 git ls-tree -r --name-only pre-tap-pipeline tools/       # list what existed
 ```
 
-`pre-tap-pipeline` is a local tag (never pushed) on the last commit that still holds all the old code.
+`pre-tap-pipeline` is a tag of the developer's private repository (not in the public one) on the last commit that still holds all the old code.
 
 ## 1. Overview
 

@@ -3,9 +3,9 @@
 Talk to the user in Hungarian. README, code, comments and this file are always written in English.
 The README exists in three languages: `README.md` (English, the source), `README.hu.md` and `README.de.md`; every
 README change must be made in all three, and each links to the other two at the top.
-The program itself is free and distributable (release zips in `dist/`); nothing from jw.org, nothing generated from
-it and no Rocksmith audio/video recordings may be shared. The git repository contains code, docs, the tap files and
-the release zips only: `data/` (except the tap and hash files), PDFs, audio and generated MusicXML/GP5 files are
+The program itself is free and distributable (release zips: GitHub releases); nothing from jw.org, nothing generated from
+it and no Rocksmith audio/video recordings may be shared. The git repository contains code, docs, and the tap
+files only: `data/` (except the tap and hash files), PDFs, audio and generated MusicXML/GP5 files are
 gitignored (copyrighted, must not be distributed).
 
 ## Goal
@@ -124,14 +124,14 @@ the measured calibrations (the one-off script was removed after use, see the git
 `python tools/make_release.py` zips the git-tracked files the program needs (the Python files found by following
 start.cmd's scripts' imports and script/data-file names, Android sources without tests, tracked `data/`, top-level
 run files; every shipped `.md` also gets a generated `.html` page, `tools/md2html.py`) into
-`dist/sjj-rocksmith-<version>.zip`, then commits and tags `v<version>` (no push). It needs
+`dist/sjj-rocksmith-<version>.zip`, then tags `v<version>` (no commit of the zip, `dist/` is gitignored; no push). It needs
 a `## <version>` section in `CHANGELOG.md` (newest first), a clean tree and an unreleased version. A new runtime file that is reached neither by an
 import nor by a string literal naming it next to the referring file will be missed - check the zip's file list.
 
 ### 10. Private and public repository (`tests/publish_public.py`)
 Work happens on `main`, pushed to the private repository (remote `origin`, `sjj-rocksmith-private`). The public one (remote
 `public`, `sjj-rocksmith`) gets the local branch `public`: no shared history, one starting commit with the content of 1.7.0,
-then selected commits of `main` copied one by one (`--pick`, `--push`; `--setup` installs the pre-push guard, once per clone).
+then selected commits of `main` copied one by one (`--pick`, `--push`, `--release` = draft GitHub release; `--setup` installs the pre-push guard, once per clone).
 **Never merge the two branches, never push `main` or `--tags` to `public`.** See the script's docstring.
 
 ## Possible next steps

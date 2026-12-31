@@ -49,7 +49,8 @@ a feltételeket (és egy linket a teljes licencre).
 
 ## Letöltés
 
-A használatra kész kiadások a [`dist/`](dist/) mappában vannak: töltsd le az `sjj-rocksmith-<verzió>.zip` fájlt,
+Töltsd le az `sjj-rocksmith-<verzió>.zip` fájlt a [legfrissebb kiadásból](https://github.com/liptga/sjj-rocksmith/releases/latest)
+(ne a „Source code” csomagokat),
 csomagold ki bárhová, és kattints duplán a `start.cmd` fájlra (lásd „Használat”). Mi változott az egyes kiadásokban:
 [`CHANGELOG.md`](CHANGELOG.md). A kicsomagolt mappában ez a szöveg `README.html`-ként (`README.hu.html`,
 `README.de.html`) is megvan, böngészőben megnyitható; a kiadás minden Markdown fájlja mellett ott van egy ilyen HTML
@@ -80,11 +81,11 @@ hangfájlok a `.gitignore`-ban vannak). Mindenki maga tölti le őket a jw.org-r
 
 ## Programverzió és a generált fájlok
 
-A program saját verziója egy egyszerű `VERSION` fájlban van a repository gyökerében (jelenleg `1.0.4`). Mindaz, amit
+A program saját verziója egy egyszerű `VERSION` fájlban van a repository gyökerében (az ablak címsora mutatja). Mindaz, amit
 a program *előállít* - szemben azzal, amit letölt (a PDF, a jwpub, a felvételek), vagy amit kézzel készítesz (a tap
 fájlok) -, nem közvetlenül a `data/` alá, hanem a `data/V<verzió>/` alá kerül: a MusicXML, a tanult
 glifaszótárak, a Rocksmith-szólamok, a tap-hibakereső oldalak, az Android APK és az elkészült `.psarc` csomagok
-(amelyek fájlnevében szintén ott a verzió, a `_p` utótag előtt: `<név>_V1.0.4_p.psarc` - a Rocksmith csak azt a
+(amelyek fájlnevében szintén ott a verzió, a `_p` utótag előtt: `<név>_V<verzió>_p.psarc` - a Rocksmith csak azt a
 PC-s csomagot listázza, amelynek neve `_p.psarc`-ra végződik). A főablak címsora is mutatja a verziót. A `VERSION`
 megemelése érintetlenül hagyja egy korábbi verzió generált fájljait, és az alábbi lépések mind újra, friss kimenetet
 készítenek az új verzió mappájába; a `make_all.py` és az `sjj_gui.py` mindig csak az *aktuális* verzió mappájában
@@ -767,7 +768,7 @@ mindig kimaradnak: a valódi git-munkapéldány kiadási tesztje és a teljes m�
 
 ## Kiadás készítése
 
-    python tools/make_release.py              # dist/sjj-rocksmith-<version>.zip, commitolva és v<version> taggel ellátva
+    python tools/make_release.py              # dist/sjj-rocksmith-<version>.zip és a v<version> tag
     python tools/make_release.py --no-git     # csak a zip elkészítése, hogy meg lehessen nézni
 
 Előbb írd meg a `CHANGELOG.md` `## <verzió>` szakaszát, és commitolj mindent: a szkript megáll, ha a munkakönyvtár nem
@@ -809,7 +810,7 @@ A hibajegyeket igyekszem gyorsan feldolgozni; hogy milyen gyorsan, az attól fü
 ## További dokumentumok
 
 * `docs/technicalDecisions.md` - minden, amit kipróbáltunk a kotta és a felvételek összeillesztésére, és hogy miért
-  tappolt az időzítés; a törölt kód a gitben van (`git show pre-tap-pipeline:<útvonal>`).
+  tappolt az időzítés; a törölt kód csak a fejlesztő privát git-történetében van meg.
 * `docs/android-tap-marker.md` - az Android tapapp: képernyők, a tap fájl formátuma, hogyan jutnak el a fájljai a
   PC-re.
 * `CLAUDE.md` - a projekt rövid térképe a kódoló asszisztens számára; a területenkénti részletek a skilljeiben vannak

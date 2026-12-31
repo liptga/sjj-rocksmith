@@ -85,3 +85,48 @@ def test_the_guard_refuses_a_merged_public_branch_and_lets_other_remotes_pass(re
     assert 'private history' in sh(repo, 'push', 'public', 'public:main', check=False).stderr
     subprocess.run(['git', 'init', '-q', '--bare', str(tmp_path / 'other.git')], check=True)
     sh(repo, 'push', str(tmp_path / 'other.git'), 'main')
+
+
+@pytest.fixture
+def gh(monkeypatch):
+    """Records the gh calls (nothing reaches GitHub); git still runs."""
+    calls, run = [], subprocess.run
+
+    def fake(cmd, **kw):
+        if cmd[0] == 'gh.exe':
+            calls.append((cmd[1:], kw['input']))
+            return subprocess.CompletedProcess(cmd, 0)
+        return run(cmd, **kw)
+    monkeypatch.setattr(PP.shutil, 'which', lambda name: 'gh.exe')
+    monkeypatch.setattr(PP.subprocess, 'run', fake)
+    return calls
+
+
+def test_release_makes_a_draft_with_the_zip_and_the_notes(repo, gh):
+    commit(repo, '.gitignore', 'dist/\n', 'ignore dist')
+    commit(repo, 'CHANGELOG.md', '# C\n\n## 2.0\n\nnew things\n\n## 1\n\nold things\n', 'notes')
+    commit(repo, 'VERSION', '2.0\n', 'version 2.0')
+    with pytest.raises(SystemExit, match='make_release.py first'):
+        PP.main(['--release'])
+    (repo / 'dist').mkdir()
+    (repo / 'dist' / 'sjj-rocksmith-2.0.zip').write_bytes(b'zip')
+    sh(repo, 'tag', '-a', 'v2.0', '-m', 'Release 2.0')
+    PP.main(['--pick', 'all'])
+    with pytest.raises(SystemExit, match='does not have the tag v2.0'):
+        PP.main(['--release'])
+    assert PP.main(['--push']) == 0
+    assert gh == []
+    assert PP.main(['--release']) == 0
+    (args, text), = gh
+    assert args[:3] == ['release', 'create', 'v2.0']
+    assert args[3].endswith('sjj-rocksmith-2.0.zip')
+    assert '--draft' in args and '--verify-tag' in args
+    assert args[args.index('--repo') + 1] == 'liptga/sjj-rocksmith'
+    assert 'new things' in text and 'old things' not in text
+
+
+def test_release_without_notes_stops(repo):
+    commit(repo, 'CHANGELOG.md', '# C\n\n## 2.0\n\n## 1\n\nold\n', 'notes')
+    for version in ('2.0', '3.0'):
+        with pytest.raises(SystemExit, match='no "## '):
+            PP.notes(version)

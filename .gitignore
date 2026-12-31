@@ -56,6 +56,5 @@ sonar-project.properties
 .scannerwork/
 coverage.xml
 
-# dist/: only the release zips are tracked (unpacked releases and test clones are not)
-dist/*
-!dist/*.zip
+# dist/: the release zips (attached to the GitHub releases), unpacked releases and test clones
+dist/

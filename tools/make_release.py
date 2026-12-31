@@ -22,10 +22,11 @@ generated from them) can ever slip in:
   A page name that is a tracked file stops the release. Building needs markdown-it-py (a development dependency).
 
 A release needs its notes, a `## <version>` section in CHANGELOG.md, a clean working tree and a version not released yet (no zip
-and no v<version> tag); the zip is then committed ("Release <version>") and tagged v<version>. Nothing is pushed.
+and no v<version> tag); the last commit is then tagged v<version>. The zip is not committed (dist/ is gitignored): it is
+attached to the GitHub release (tests/publish_public.py --release). Nothing is pushed.
 
-    python tools/make_release.py              # build, commit and tag the release of the current VERSION
-    python tools/make_release.py --no-git     # only build the zip (to look at it; no checks, commit or tag)
+    python tools/make_release.py              # build the zip and tag the release of the current VERSION
+    python tools/make_release.py --no-git     # only build the zip (to look at it; no checks, no tag)
 """
 import argparse
 import ast
@@ -249,7 +250,7 @@ def check_releasable(version, out):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--no-git', action='store_true', help='only build the zip: no checks, no commit, no tag')
+    ap.add_argument('--no-git', action='store_true', help='only build the zip: no checks, no tag')
     a = ap.parse_args(argv)
     version = config.version()
     out = zip_path(version)
@@ -265,10 +266,8 @@ def main(argv=None):
           f'{out.stat().st_size / 1e6:.1f} MB')
     if a.no_git:
         return 0
-    git('add', rel)
-    git('commit', '-q', '-m', f'Release {version}')
     git('tag', '-a', f'v{version}', '-m', f'Release {version}')
-    print(f'committed and tagged v{version} (push with: git push --follow-tags)')
+    print(f'tagged v{version} (push with: git push --follow-tags)')
     return 0
 
 

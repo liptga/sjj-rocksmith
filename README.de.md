@@ -49,7 +49,8 @@ dieselben Bedingungen (und einen Link zur vollständigen Lizenz) bei jedem Start
 
 ## Download
 
-Die einsatzbereiten Releases liegen in [`dist/`](dist/): Lade `sjj-rocksmith-<Version>.zip` herunter, entpacke es
+Lade `sjj-rocksmith-<Version>.zip` vom [neuesten Release](https://github.com/liptga/sjj-rocksmith/releases/latest) herunter
+(nicht die „Source code“-Archive), entpacke es
 an einen beliebigen Ort und doppelklicke auf `start.cmd` (siehe „Benutzung“). Was sich in jedem Release geändert hat:
 [`CHANGELOG.md`](CHANGELOG.md). Der entpackte Ordner enthält diesen Text als `README.html` (`README.hu.html`,
 `README.de.html`) zum Öffnen im Browser; neben jeder Markdown-Datei des Releases liegt eine solche HTML-Seite.
@@ -80,11 +81,11 @@ Audiodateien stehen in `.gitignore`). Jeder lädt sie selbst von jw.org herunter
 ## Programmversion und erzeugte Dateien
 
 Die eigene Version des Programms steht in einer einfachen `VERSION`-Datei im Wurzelverzeichnis des Repositorys
-(derzeit `1.0.4`). Alles, was das Programm *erzeugt* - im Gegensatz zu dem, was es herunterlädt (das PDF, das jwpub,
+(im Fenstertitel zu sehen). Alles, was das Programm *erzeugt* - im Gegensatz zu dem, was es herunterlädt (das PDF, das jwpub,
 die Aufnahmen), oder dem, was du von Hand erstellst (die Tap-Dateien) -, wird nicht direkt unter `data/`, sondern
 unter `data/V<Version>/` geschrieben: MusicXML, die gelernten Glyphen-Wörterbücher, die Rocksmith-Arrangements, die
 Tap-Debug-Seiten, die Android-APK und die gebauten `.psarc`-Pakete (deren Dateinamen ebenfalls die Version tragen,
-vor dem Suffix `_p`: `<Name>_V1.0.4_p.psarc` - Rocksmith listet nur ein PC-Paket, dessen Name auf `_p.psarc` endet).
+vor dem Suffix `_p`: `<Name>_V<Version>_p.psarc` - Rocksmith listet nur ein PC-Paket, dessen Name auf `_p.psarc` endet).
 Auch der Titel des Hauptfensters zeigt die Version. Wird `VERSION` erhöht, bleiben die erzeugten Dateien einer
 früheren Version unangetastet auf der Festplatte, und alle folgenden Schritte erzeugen frische Ausgaben im neuen
 Versionsverzeichnis; `make_all.py` und `sjj_gui.py` schauen immer nur im Verzeichnis der *aktuellen* Version nach,
@@ -778,7 +779,7 @@ werden immer ausgelassen: der Release-Test des echten Git-Checkouts und der maxi
 
 ## Ein Release erstellen
 
-    python tools/make_release.py              # dist/sjj-rocksmith-<version>.zip, committet und mit v<version> getaggt
+    python tools/make_release.py              # dist/sjj-rocksmith-<version>.zip und der Tag v<version>
     python tools/make_release.py --no-git     # nur das Zip bauen, um es anzusehen
 
 Schreibe zuerst den Abschnitt `## <Version>` der `CHANGELOG.md` und committe alles: Das Skript hält an bei einem unsauberen
@@ -823,7 +824,7 @@ Ich versuche, Issues schnell zu bearbeiten; wie schnell, hängt davon ab, wie vi
 ## Weitere Dokumente
 
 * `docs/technicalDecisions.md` - alles, was versucht wurde, um die Noten mit den Aufnahmen abzugleichen, und warum
-  das Timing getappt wird; der gelöschte Code ist in git (`git show pre-tap-pipeline:<Pfad>`).
+  das Timing getappt wird; der gelöschte Code liegt nur in der privaten Git-Historie des Entwicklers.
 * `docs/android-tap-marker.md` - die Android-Tap-App: Bildschirme, Tap-Dateiformat, wie ihre Dateien auf den PC
   gelangen.
 * `CLAUDE.md` - kurze Karte des Projekts für den Coding-Assistenten; die Details pro Bereich stehen in seinen Skills

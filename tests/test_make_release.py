@@ -172,7 +172,8 @@ def test_a_dirty_working_tree_stops(repo):
     assert not MR.zip_path('9.9.9').exists()
 
 
-def test_release_builds_commits_and_tags(repo, capsys):
+def test_release_builds_the_zip_and_tags_without_a_commit(repo, capsys):
+    (repo / '.gitignore').write_text('dist/\n')
     add_notes(repo)
     assert MR.main([]) == 0
     out = repo / 'dist' / 'sjj-rocksmith-9.9.9.zip'
@@ -185,8 +186,8 @@ def test_release_builds_commits_and_tags(repo, capsys):
     assert {'sjj-rocksmith-9.9.9/README.md', 'sjj-rocksmith-9.9.9/README.html',
             'sjj-rocksmith-9.9.9/CHANGELOG.html'} <= names
     assert not any('dev_only' in n or '/tests/' in n for n in names)
-    assert git(repo, 'log', '-1', '--format=%s').strip() == 'Release 9.9.9'
-    assert git(repo, 'show', '--name-only', '--format=', 'HEAD').split() == ['dist/sjj-rocksmith-9.9.9.zip']
+    assert git(repo, 'log', '-1', '--format=%s').strip() == 'notes'                  # no commit of its own
+    assert git(repo, 'ls-files', 'dist') == ''
     assert git(repo, 'rev-parse', 'v9.9.9^{commit}') == git(repo, 'rev-parse', 'HEAD')
     assert git(repo, 'status', '--porcelain') == ''
     assert 'tagged v9.9.9' in capsys.readouterr().out

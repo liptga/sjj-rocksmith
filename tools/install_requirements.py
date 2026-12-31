@@ -76,7 +76,7 @@ ITEMS = {
                 'ANDROID_HOME). By ticking it you accept the Android SDK License Agreement: '
                 f'{ANDROID_LICENCE_URL}'},
     'demucs': {
-        'name': 'Demucs venv (optional, bass stems)', 'size': 'about 1 GB (3 GB with an NVIDIA card)',
+        'name': 'Demucs venv (optional, bass stems)', 'size': 'about 1 GB (5 GB with an NVIDIA card)',
         'what': 'Python 3.11 (winget install Python.Python.3.11, from python.org, if missing), then the venv '
                 f'{DEMUCS_VENV} in the program folder with PyTorch (download.pytorch.org; the CUDA build when an NVIDIA '
                 'driver is found) and demucs, librosa, soundfile (pypi.org)'},

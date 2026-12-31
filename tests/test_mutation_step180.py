@@ -112,7 +112,7 @@ def test_main_help_shows_module_doc_verbatim_and_no_git_help(monkeypatch, capsys
     # RawDescriptionHelpFormatter keeps the doc's line breaks (no re-wrapping into one paragraph)
     assert MR.__doc__.strip().splitlines()[0] + '\n' in out
     help_line = next(l for l in out.splitlines() if l.lstrip().startswith('--no-git'))
-    assert help_line.split('  ')[-1].strip() == 'only build the zip: no checks, no commit, no tag'
+    assert help_line.split('  ')[-1].strip() == 'only build the zip: no checks, no tag'
 
 
 def _prepare_main(monkeypatch, tmp_path, size, git_calls):
@@ -138,7 +138,7 @@ def _prepare_main(monkeypatch, tmp_path, size, git_calls):
     return seen
 
 
-def test_main_reads_with_utf8_prints_megabytes_and_commits_quiet_and_tags_annotated(monkeypatch, tmp_path, capsys):
+def test_main_reads_with_utf8_prints_megabytes_and_tags_annotated(monkeypatch, tmp_path, capsys):
     calls = []
     seen = _prepare_main(monkeypatch, tmp_path, 1_250_001, calls)
     (tmp_path / 'a.txt').write_bytes('árvíztűrő'.encode('utf-8'))
@@ -152,9 +152,7 @@ def test_main_reads_with_utf8_prints_megabytes_and_commits_quiet_and_tags_annota
     out = capsys.readouterr().out
     assert out.splitlines()[0] == 'dist/sjj-rocksmith-9.9.9.zip: 1 files (0 generated HTML pages), 1.3 MB'
     assert seen['pages'] == {}
-    assert calls == [('add', 'dist/sjj-rocksmith-9.9.9.zip'),
-                     ('commit', '-q', '-m', 'Release 9.9.9'),
-                     ('tag', '-a', 'v9.9.9', '-m', 'Release 9.9.9')]
+    assert calls == [('tag', '-a', 'v9.9.9', '-m', 'Release 9.9.9')]
 
 
 def test_main_no_git_only_builds_the_zip(monkeypatch, tmp_path, capsys):
