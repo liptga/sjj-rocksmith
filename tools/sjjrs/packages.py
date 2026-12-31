@@ -82,6 +82,17 @@ def default():
     return _read(DEFAULT_PATH)
 
 
+def minimum():
+    """The smallest built-in configuration: the default's first package with only the basic arrangement (the first
+    entry of the slot) of each instrument, so one package per song and no bass stem."""
+    cfg = default()
+    first = cfg['packages'][0]
+    for inst in ('lead', 'rhythm', 'bass'):
+        first[inst] = first[inst][:1]
+    cfg['packages'] = [first]
+    return cfg
+
+
 def user_path(cfg=None):
     """The user's package file: sjj_config.json -> rocksmith.packages_file (relative to the repository root)."""
     cfg = config.load() if cfg is None else cfg

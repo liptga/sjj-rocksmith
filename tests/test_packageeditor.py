@@ -982,6 +982,17 @@ def test_save_dialog_buttons(root, monkeypatch):
     assert PE.ask_save(root, 'x') is False
 
 
+def test_minimum_asks_and_leaves_one_package(win, boxes):
+    before = len(win.model.packages)
+    boxes.answer = False
+    win.minimum()
+    assert len(win.model.packages) == before > 1
+    boxes.answer = True
+    win.minimum()
+    assert [p['id'] for p in win.model.packages] == ['blue']
+    assert win.saved == []                                                  # nothing is written until Save
+
+
 def test_cancel_and_reset(win, boxes):
     win.model.set_rgb('green', [60, 60, 60])
     boxes.answer = False

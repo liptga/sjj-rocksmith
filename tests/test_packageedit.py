@@ -470,6 +470,17 @@ def test_reset_to_default(ed):
     assert not ed.changed()
 
 
+def test_reset_to_minimum_is_one_valid_package_with_the_basic_arrangements(ed):
+    ed.reset_to_minimum()
+    p, = ed.packages
+    assert {i: [(e['variant'], e['tone']) for e in p[i]] for i in ('lead', 'rhythm', 'bass')} == {
+        'lead': [('lead', 'lead_clean')], 'rhythm': [('rhythm', 'rhythm_clean')], 'bass': [('bass', 'bass_default')]}
+    assert ed.changed()
+    assert ed.errors() == []
+    PK.validate(PK.minimum())
+    assert len(PK.default()['packages']) > 1                               # the default itself is untouched
+
+
 def test_errors_name_package_and_field(ed):
     ed.package('green')['dlc_suffix'] = 'y'
     ed.package('red')['folder'] = 'yellow'

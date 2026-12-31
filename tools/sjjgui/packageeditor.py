@@ -13,7 +13,7 @@ a variant dropped on a slot that has it already is added again with another tone
 (the Name entry with a red line of what the package still lacks under it, title suffix and heading per edition, the
 colour rectangle right of them, the drop-down of the instrument whose bonus goes when a song would get more than
 PK.MAX_ARRANGEMENTS arrangements (Rocksmith shows at most five and crashes over that; with a grey hint saying so), the
-folder / file key line below). Bottom: Reset to default, Load..., Save as..., the reason in red why
+folder / file key line below). Bottom: Reset to default, Minimum, Load..., Save as..., the reason in red why
 Save is disabled (an unfinished package, PackageEditor.unfinished()), Cancel, Save.
 
 Coverage: given the variant availability of the songs of the language selected in the main window
@@ -303,6 +303,7 @@ class PackageEditorWindow(tk.Toplevel):
         bottom = ttk.Frame(self)
         bottom.pack(side='bottom', fill='x', padx=8, pady=8)
         ttk.Button(bottom, text='Reset to default', command=self.reset).pack(side='left')
+        ttk.Button(bottom, text='Minimum', command=self.minimum).pack(side='left', padx=(6, 0))
         self.load_button = ttk.Button(bottom, text='Load...', command=self.load_file)
         self.load_button.pack(side='left', padx=(6, 0))
         self.save_as_button = ttk.Button(bottom, text='Save as...', command=self.save_as)
@@ -1054,6 +1055,14 @@ class PackageEditorWindow(tk.Toplevel):
         if messagebox.askyesno('Packages', 'Replace the packages with the built-in default? Nothing is written '
                                'until Save.', parent=self):
             self.model.reset_to_default()
+            self.refresh()
+
+    def minimum(self):
+        """Minimum: one package with the basic lead, rhythm and bass - the least disk space and time."""
+        if messagebox.askyesno('Packages', 'Replace the packages with the minimum: one package with the basic lead, '
+                               'rhythm and bass arrangement? It needs the least disk space and time. Nothing is '
+                               'written until Save.', parent=self):
+            self.model.reset_to_minimum()
             self.refresh()
 
     def _initial_dir(self):

@@ -475,7 +475,15 @@ class PackageEditor:
 
     def reset_to_default(self):
         """Replace the editing copy's tones and packages with the built-in default (nothing is written)."""
-        self.cfg.update(copy.deepcopy(_body(PK.default())))
+        self._replace(PK.default())
+
+    def reset_to_minimum(self):
+        """Replace the editing copy with the built-in minimum: one package with the basic arrangements (nothing is
+        written)."""
+        self._replace(PK.minimum())
+
+    def _replace(self, cfg):
+        self.cfg.update(copy.deepcopy(_body(cfg)))
         self.new.clear()
 
     def load_file(self, path):

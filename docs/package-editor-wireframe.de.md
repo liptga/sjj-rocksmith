@@ -112,6 +112,9 @@ geändert:
    eingebauten Standard; bis Save wird nichts geschrieben), Load..., Save as..., Cancel, Save (die Standardschaltfläche).
    Save und Save as... sind deaktiviert, solange ein Paket unfertig ist (Anmerkung 8); der Grund steht links von Cancel in
    Rot.
+   - **Minimum** ersetzt die Bearbeitungskopie nach einer Bestätigung durch ein einziges Paket mit nur dem einfachen
+     Lead-, Rhythmus- und Bass-Arrangement: eine Datei pro Lied, am wenigsten Speicherplatz und Zeit, und die Bassspuren
+     (Demucs) werden nicht gebraucht. Bis Save wird nichts geschrieben.
    - **Load...** ersetzt die Bearbeitungskopie durch eine eigene Paketdatei (nach einer Frage, wenn es ungespeicherte
      Änderungen gibt). Eine Datei, die keine gültige Paketdatei ist, wird mit Angabe des Grundes abgelehnt, und nichts
      ändert sich. Bis Save wird nichts geschrieben, das dann wie üblich die geänderten Pakete auflistet.
