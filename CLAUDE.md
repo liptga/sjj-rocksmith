@@ -124,7 +124,7 @@ the measured calibrations (the one-off script was removed after use, see the git
 `python tools/make_release.py` zips the git-tracked files the program needs (the Python files found by following
 start.cmd's scripts' imports and script/data-file names, Android sources without tests, tracked `data/`, top-level
 run files; every `.md` is shipped only as a generated `.html` page, `tools/md2html.py`; the `.md` files link the `docs/*.html` pictures by their
-GitHub Pages address, `PAGES_URL`, which the pages turn back to relative links; Pages serves the root of the `public` branch, `.nojekyll`) into
+GitHub Pages address, `PAGES_URL`, which the pages turn back to relative links; Pages serves the root of the public repository's `main` (our local branch `public`), `.nojekyll`) into
 `dist/sjj-rocksmith-<version>.zip`, then tags `v<version>` (no commit of the zip, `dist/` is gitignored; no push). It needs
 a `## <version>` section in `CHANGELOG.md` (newest first), a clean tree and an unreleased version. A new runtime file that is reached neither by an
 import nor by a string literal naming it next to the referring file will be missed - check the zip's file list.

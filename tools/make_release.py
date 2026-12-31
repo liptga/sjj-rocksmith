@@ -48,7 +48,7 @@ NAME = 'sjj-rocksmith'
 DIST = 'dist'
 CHANGELOG = 'CHANGELOG.md'
 CALIBRATION = 'calibration'
-PAGES_URL = 'https://liptga.github.io/sjj-rocksmith/'         # GitHub Pages: the root of the public branch
+PAGES_URL = 'https://liptga.github.io/sjj-rocksmith/'         # GitHub Pages: the root of the public repository's main
 TOP_FILES = ('start.cmd', 'requirements.txt', 'VERSION', 'sjj_config.json', 'LICENSE.md', 'LICENSE.hu.md', 'LICENSE.de.md', 'README.md', 'README.hu.md',
              'README.de.md', CHANGELOG, 'docs/overview.png', 'docs/overview.hu.png', 'docs/overview.de.png')
 WIREFRAMES = re.compile(r'docs/((wireframe-[\w-]+|package-editor-wireframe)(\.(hu|de))?\.(html|md)|default-packages(\.(hu|de))?\.html)')
