@@ -383,6 +383,36 @@ def test_step_leadsheets_builds_the_catalogue_then_reads_the_songs_and_skips_fin
     assert 'no lead sheet' in capsys.readouterr().out
 
 
+def test_step_leadsheets_also_reads_the_hungarian_score_for_another_language(cfg, ctx, lead, monkeypatch, capsys, web_texts):
+    """German 156 has another melody than the tapped Hungarian one: a German-only run needs the Hungarian score too."""
+    monkeypatch.setattr(MA.jwpub_align, 'download_jwpub_for', lambda *a: None)
+    lead['fresh'] = True
+    runs = []
+
+    def fake_run(cmd, **kw):
+        cmd = [str(c) for c in cmd]
+        runs.append((cmd[cmd.index('--lang') + 1], '--review' in cmd, cmd[cmd.index('--songs') + 1:]))
+        out = Path(cmd[cmd.index('-o') + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / '156_x.musicxml').write_text('x')
+        if '--review' in cmd:
+            review = Path(cmd[cmd.index('--review') + 1])
+            review.mkdir(parents=True, exist_ok=True)
+            (review / 'index.html').write_text('x')
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(MA, 'run', fake_run)
+    ctx.update(langs=['X'], songs=['156'], force=False)
+    MA.step_leadsheets(cfg, ctx)
+    assert runs == [('X', True, ['156']), ('H', False, ['156'])]
+    assert 'H: look at' not in capsys.readouterr().out
+    MA.step_leadsheets(cfg, ctx)                                      # both are there, H without its pictures
+    assert len(runs) == 2
+    assert '  H: 1 lead sheets are there\n' in capsys.readouterr().out
+    ctx['force'] = True
+    MA.step_leadsheets(cfg, ctx)
+    assert [r[:2] for r in runs[2:]] == [('X', True), ('H', False)]
+
+
 def test_step_leadsheets_stops_when_a_jwpub_or_the_reader_fails(cfg, ctx, lead, monkeypatch, tmp_path):
     def boom(jw, lang, data):
         raise OSError('404')

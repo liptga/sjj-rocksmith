@@ -14,7 +14,9 @@ Steps (each is skipped when its result is already there; --force redoes the chos
   leadsheets  songs 152-164 (no PDF: only in the jwpub; the later steps treat them like the others) -> MusicXML
            (data/V<version>/musicxml_lead_<lang>) and the pictures of what was read, to check by eye
            (data/V<version>/leadsheet_review/<lang>/index.html); needs the jwpub of H, E and X for the glyph catalogue
-           and the text of songs 152-164 in H, E and X (fetched here when missing)
+           and the text of songs 152-164 in H, E and X (fetched here when missing). The Hungarian lead sheets are read
+           for every language (without the pictures): the taps were made on them, and a song whose melody differs in
+           the chosen language (German 156) gets its times from them (sjjrs/taps.py load_taps)
   mp3      download the recordings (api: sjj_config.json "recordings")
   text     the printed lines of every selected song from its jw.org web page (tools/sjjrs/webtext.py, the docids come
            from the recordings' media API answer): data/mp3/sjjm_<lang>_NNN_text.json, gitignored, one polite request
@@ -312,17 +314,20 @@ def lead_texts(cfg, data, nums):
     fetch_texts(cfg, data, 'HEX', nums, False)
 
 
-def lead_lang(lang, nums, gen, force):
-    """Read the lead sheets `nums` of one language edition unless they are all there already."""
+def lead_lang(lang, nums, gen, force, pictures=True):
+    """Read the lead sheets `nums` of one language edition unless they are all there already. Without `pictures` only the
+    MusicXML is made (and looked for), not the review page."""
     out, review = gen / f'musicxml_lead_{lang}', gen / 'leadsheet_review' / lang
     have = [n for n in nums if list(out.glob(f'{n:03d}_*.musicxml'))]     # a missing `out` globs nothing
-    if len(have) == len(nums) and (review / 'index.html').exists() and not force:
-        print(f'  {lang}: {len(have)} lead sheets are there ({review / "index.html"})')
+    if len(have) == len(nums) and (not pictures or (review / 'index.html').exists()) and not force:
+        print(f'  {lang}: {len(have)} lead sheets are there' + (f' ({review / "index.html"})' if pictures else ''))
         return
-    r = run([sys.executable, HERE / 'leadsheet.py', '-o', out, '--lang', lang, '--review', review, '--songs', *songs_arg(nums)])
+    review_args = ['--review', review] if pictures else []
+    r = run([sys.executable, HERE / 'leadsheet.py', '-o', out, '--lang', lang, *review_args, '--songs', *songs_arg(nums)])
     if r.returncode:
         raise Stop(f'reading the lead sheets of the {lang} jwpub failed (see above)')
-    print(f'  {lang}: look at {review / "index.html"} (the notes read from every system, drawn on the page)')
+    if pictures:
+        print(f'  {lang}: look at {review / "index.html"} (the notes read from every system, drawn on the page)')
 
 
 def step_leadsheets(cfg, ctx):
@@ -341,6 +346,8 @@ def step_leadsheets(cfg, ctx):
             raise Stop('tools/svg_lead.py could not build the glyph catalogue (see above)')
     for lang in ctx['langs']:
         lead_lang(lang, nums, gen, ctx['force'])
+    if taps.REC_LANG not in ctx['langs']:       # the align step's reference where the melody differs from the tapped one
+        lead_lang(taps.REC_LANG, nums, gen, ctx['force'], pictures=False)
 
 
 # ---------------------------------------------------------------- mp3
